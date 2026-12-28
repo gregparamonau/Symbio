@@ -102,6 +102,11 @@ public class Circle extends GameObject{
 			if (Game.debug_mode) this.draw_border(g, pane, xin, yin, location);
 		}
 	}
+
+	public void contact_normal(Rectangle in) {
+		if (!this.collide_with(in, false)) return;
+		Game.player.collider.add_contact(Vector2.sub(in.clamp_within(this.pos), this.pos).norm(), this.id);
+	}
 	
 	public void draw_blank_object(Graphics g, Rectangle bounds) {
 		Vector2 temp_pos = new Vector2(

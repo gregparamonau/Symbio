@@ -19,6 +19,7 @@ import DataManager.DataManager;
 
 public class SBTerrain extends GameObject{
 	public  double radius;
+	public String file = "sb_test.txt", color = "ff0000";
 	
 	public SBTerrain() {}
 	
@@ -49,11 +50,15 @@ public class SBTerrain extends GameObject{
 	
 	
 	public static GameObject get_obj(String [] in, int id) {
-		return new SBTerrain(Double.parseDouble(in[1]), Double.parseDouble(in[2]), Double.parseDouble(in[3]), id);
+		SBTerrain out = new SBTerrain(Double.parseDouble(in[1]), Double.parseDouble(in[2]), Double.parseDouble(in[3]), id);
+		if (in.length > 4 && in[4].endsWith(".txt")) out.file = in[4];
+		if (in.length > 5) out.color = in[5];
+		return out;
 	}
 	
 	public void start() {		
-		this.sb = new SoftBody(new Vector2(this.pos), DataManager.DATA_FOLDER + "/sb_test.txt", id);
+		this.sb = new SoftBody(new Vector2(this.pos), DataManager.DATA_FOLDER + "/" + this.file, id);
+		this.sb.fill = Color.decode("#" + this.color);
 		this.pol = null;
 	}
 	
@@ -77,6 +82,8 @@ public class SBTerrain extends GameObject{
 	}
 	
 	public Vector2 displace_entity(Rectangle in, int direction) {
+		
+		if (in instanceof Enemies.Enemy) return this.sb.push_out(in);
 		
 		//vector2 to move player by
 		return Vector2.zero;
@@ -113,6 +120,10 @@ public class SBTerrain extends GameObject{
 		this.width *= in;
 		this.height *= in;
 	}
+
+	public void contact_normal(Rectangle in) {
+		this.contact_lines(this.sb.pol.sides, new Rectangle(in.pos.x, in.pos.y, in.width + 1.8, in.height + 1.8));
+	}
 	
 	public void draw_object(Graphics g, JPanel pane, double xin, double yin, String location) {
 		if (location.equals("game")) this.sb.draw(g, pane, xin, yin, location);
@@ -133,7 +144,7 @@ public class SBTerrain extends GameObject{
 	}
 	
 	public String toString() {
-		return "SBTerrain " + this.pos.x + " " + this.pos.y + " " + this.radius + " ";
+		return "SBTerrain " + this.pos.x + " " + this.pos.y + " " + this.radius + " " + this.file + " " + this.color + " ";
 	}
 	
 }

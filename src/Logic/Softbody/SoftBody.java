@@ -23,7 +23,7 @@ public class SoftBody {
 	
 	public Polygon pol;
 	
-	Color fill;
+	public Color fill;
 	
 	//'base_rest_pos' is the very default non-rotated mesh that the shape has --> immutable
 	//'rest_pos' is the rotated and moved mesh that the shape is actually pulled towards
@@ -124,7 +124,7 @@ public class SoftBody {
 			System.arraycopy(springs_t.toArray(), 0, this.springs, NS, springs_t.size());
 			
 			
-			this.substeps = Math.max((int)(max_k / 25), 1);
+			this.substeps = Math.max((int)Math.ceil(max_k / 12.5), 1);
 			
 			this.id = id;
 			
@@ -172,7 +172,7 @@ public class SoftBody {
 	}
 	public void apply_entity_forces() {
 		//apply to entities in the game
-		if (!Game.player.get_pol().intersect(this.pol)) return;
+		if (!(Game.player.object_intersect_id == this.id && Game.player.collider.col_down)) return;
 		
 		int idx = this.closest_side();
 		
@@ -202,7 +202,14 @@ public class SoftBody {
 		double closest_dist = 100000;
 		int idx = 0;
 		for (int x = 0; x<this.pol.sides.length; x++) {
-			double dist = Math.min(Vector2.dist(this.pol.sides[x].a, Game.player.pos), Vector2.dist(this.pol.sides[x].b, Game.player.pos));
+			Line sd = this.pol.sides[x];
+			Vector2 nn = sd.norm();
+
+			Vector2 corner = new Vector2(
+				Game.player.pos.x - Math.signum(Math.abs(nn.x) < 0.05 ? 0 : nn.x) * Game.player.width / 2,
+				Game.player.pos.y - Math.signum(Math.abs(nn.y) < 0.05 ? 0 : nn.y) * Game.player.height / 2);
+
+			double dist = Vector2.dist(Line.find_node_on_line(sd, corner), corner);
 			
 			if (dist < closest_dist) {
 				closest_dist = dist;
@@ -309,26 +316,59 @@ public class SoftBody {
 	
 	
 	public void displace_ground() {
-		
-		for (int x = 0; x<Game.current_room.objects.length; x++) {
-			if (x == this.id) continue;
-			if (Game.current_room.objects[x].pol == null) continue;
-			if (!Rectangle.intersect(this.pol.bounds, Game.current_room.objects[x].pol.bounds)) continue;
-			
+		for (int x = 0; x < Game.current_room.objects.length; x++) {
+			GameObject.GameObject o = Game.current_room.objects[x];
+			if (x == this.id || o.pol == null) continue;
+			if (!Rectangle.intersect(this.pol.bounds, o.pol.bounds)) continue;
+
+			boolean touched = false;
 			for (int y = 0; y < this.external_nodes; y++) {
-				if (Game.current_room.objects[x].pol.intersect(this.nodes[y].pos)) {
-					Game.current_room.objects[x].pol.displace(Vector2.ave(this.poss), this.nodes[y], false);
-					
-					if (Game.current_room.objects[x].object_handle != -1) {
-						for (int i = 0; i<this.frame_inds.length; i++)
-							this.poss[i].add(((Mover)Game.current_room.objects[Game.current_room.objects[x].object_handle]).move);
-						
-						this.nodes[y].vel.add(((Mover)Game.current_room.objects[Game.current_room.objects[x].object_handle]).move);
-					}
-						
-				}
+				if (!o.pol.intersect(this.nodes[y].pos)) continue;
+				o.pol.displace(Vector2.ave(this.poss), this.nodes[y], false);
+				touched = true;
+			}
+
+			// carry the whole body by however far the platform really moved
+			if (touched && o.object_handle != -1) {
+				GameObject.GameObject m = Game.current_room.objects[o.object_handle];
+				Vector2 d = Vector2.sub(m.pos, m.last_pos);
+				for (int y = 0; y < this.nodes.length; y++)
+					if (this.nodes[y].type.equals("node")) this.nodes[y].pos.add(d);
 			}
 		}
+	}
+
+	public Vector2 push_out(Rectangle in) {
+		Vector2 out = new Vector2();
+		int nx = (int)Math.ceil(in.width / 4), ny = (int)Math.ceil(in.height / 4);
+
+		for (int k = 0; k < 12; k++) {
+			double deepest = 0;
+			Vector2 push = null;
+
+			// check points all the way around the box, about 4px apart
+			for (int i = 0; i <= nx; i++) for (int j = 0; j <= ny; j++) {
+				if (i != 0 && i != nx && j != 0 && j != ny) continue;
+				Vector2 pt = new Vector2(
+					in.pos.x + out.x + ((double)i / nx - 0.5) * in.width,
+					in.pos.y + out.y + ((double)j / ny - 0.5) * in.height);
+				if (!this.pol.intersect(pt)) continue;
+
+				// find the nearest edge, skipping edges attached to a wall
+				double best = 1e9;
+				Vector2 n = null;
+				for (int e = 0; e < this.external_nodes; e++) {
+					if (this.nodes[e].type.equals("fixed")
+						&& this.nodes[(e + 1) % this.external_nodes].type.equals("fixed")) continue;
+					double d = Vector2.dist(Line.find_node_on_line(this.pol.sides[e], pt), pt);
+					if (d < best) { best = d; n = this.pol.sides[e].norm(); }
+				}
+				if (n != null && best > deepest) { deepest = best; push = n; }
+			}
+			if (push == null) break;
+			out.add(push._mult(Math.min(1, deepest + 0.05)));
+		}
+		return out;
 	}
 	//collide:
 		//with node

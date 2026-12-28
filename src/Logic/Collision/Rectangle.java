@@ -34,14 +34,14 @@ public class Rectangle {
 		this.pos = new Vector2(a, b);
 		this.width = c;
 		this.height = d;
-		this.sprite = new BufferedImage(1, 1, 1);
+		//this.sprite = new BufferedImage(1, 1, 1);
 		this.start_nodes();
 	}
 	public Rectangle(Rectangle in) {
 		this.pos = new Vector2(in.pos);
 		this.width = in.width;
 		this.height = in.height;
-		this.sprite = new BufferedImage(1, 1, 1);
+		//this.sprite = new BufferedImage(1, 1, 1);
 		this.start_nodes();
 	}
 	/*public Rectangle(Vector2 node, Vector2 add) {
@@ -118,8 +118,8 @@ public class Rectangle {
 		//full on slope detection
 		//if (Line.line_intersect(new Line(a, b), new Line(new Vector2(in.pos.x + in.width / 2, in.pos.y - in.height / 2), new Vector2(in.pos.x - in.width / 2, in.pos.y - in.height / 2)))) return true;
 		//if (Line.line_intersect(new Line(a, b), new Line(new Vector2(in.pos.x - in.width / 2, in.pos.y + in.height / 2), new Vector2(in.pos.x + in.width / 2, in.pos.y + in.height / 2)))) return true;
-		if (Line.line_intersect(new Line(a, b), new Line(new Vector2(in.pos.x - in.width / 2, in.pos.y - in.height / 2), new Vector2(in.pos.x - in.width / 2, in.pos.y + in.height / 2)))) return true;
-		if (Line.line_intersect(new Line(a, b), new Line(new Vector2(in.pos.x + in.width / 2, in.pos.y + in.height / 2), new Vector2(in.pos.x + in.width / 2, in.pos.y - in.height / 2)))) return true;
+		if (Line.line_intersect(new Line(a, b), new Line(new Vector2(in.pos.x - in.width / 2, in.pos.y - in.height / 2), new Vector2(in.pos.x + in.width / 2, in.pos.y + in.height / 2)))) return true;
+		if (Line.line_intersect(new Line(a, b), new Line(new Vector2(in.pos.x + in.width / 2, in.pos.y - in.height / 2), new Vector2(in.pos.x - in.width / 2, in.pos.y + in.height / 2)))) return true;
 		
 		return false;
 	}

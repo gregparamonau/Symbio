@@ -79,6 +79,10 @@ public class BezierTerrain extends GameObject{
 	public static GameObject get_obj(String [] in, int id) {
 		return new BezierTerrain(Double.parseDouble(in[1]), Utility.parse_array(Utility.sub_array(in, 2, in.length - 4)), Double.parseDouble(in[in.length - 4]), in[in.length - 3], in[in.length - 2], in[in.length - 1], id);
 	}
+
+	public void contact_normal(Rectangle in) {
+		if (Rectangle.intersect(this.shape.bounding_box, in)) this.contact_lines(this.shape.lines, in);
+	}
 	
 	public void scale(double in) {
 		this.pos.mult(in);;

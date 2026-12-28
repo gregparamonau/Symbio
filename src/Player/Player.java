@@ -34,7 +34,7 @@ public class Player extends Rectangle{
 	public Vector2 last_move = new Vector2(0, 0);
 	
 	//unlocked abilities
-	public boolean dash_unlock = true, wall_jump_unlock = false, slash_unlock = true, grab_unlock = true;
+	public boolean dash_unlock = true, diag_dash_unlock = true, wall_jump_unlock = false, slash_unlock = true, grab_unlock = true;
 	
 	//physics
 	public Vector2 vel = new Vector2(0, 0);
