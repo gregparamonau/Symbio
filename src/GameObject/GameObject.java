@@ -15,6 +15,7 @@ import LevelEdit.RoomEditor;
 import Logic.Vector2;
 import Logic.Collision.Polygon;
 import Logic.Collision.Rectangle;
+import Logic.Collision.Line;
 import Logic.Softbody.SoftBody;
 import Logic.Utilities.Utility;
 import Main.Game;
@@ -322,6 +323,25 @@ public class GameObject extends Rectangle{
 	public void move(Vector2 in) {
 		for (int x = 0; x<this.nodes.length; x++) this.nodes[x].add(in);
 		this.pos.add(in);
+
+		if (this.pol != null) this.pol = this.get_pol();
+	}
+
+	public void contact_normal(Rectangle in) {
+		if (!this.collide_with(in, false)) return;
+		
+		double dx = in.pos.x - this.pos.x, dy = in.pos.y - this.pos.y;
+		double gap_x = Math.abs(dx) - (this.width + in.width) / 2;
+		double gap_y = Math.abs(dy) - (this.height + in.height) / 2;
+		
+		if (gap_x > gap_y) Game.player.collider.add_contact(new Vector2(Utility.sign(dx), 0), this.id);
+		else Game.player.collider.add_contact(new Vector2(0, Utility.sign(dy)), this.id);
+	}
+
+	public void contact_lines(Line[] lines, Rectangle in) {
+		for (Line l: lines) {
+			if (Rectangle.intersect_line(in, l.a, l.b)) Game.player.collider.add_contact(l.norm(), this.id);
+		}
 	}
 	
 	public static GameObject[] add_to_arr(GameObject[] in, GameObject add) {		

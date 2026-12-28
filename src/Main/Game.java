@@ -32,7 +32,7 @@ public class Game {
 	public static Player player = new Player();
 	public static Camera cam = new Camera(0, 0);
 	public static Room current_room = new Room();
-	public static double speed_mult = 0.9; //fix this to some number which is satisfying yet fast enough for good combat
+	public static double speed_mult = 0.8; //fix this to some number which is satisfying yet fast enough for good combat
 	public static int frame_rate = 60;
 	
 	public static int level_num = 1;
@@ -129,7 +129,7 @@ public class Game {
 			//System.out.println("Used Heap Memory: " + (usedMemory / (1024 * 1024)) + " MB");
 			long temp = Math.max(1000/frame_rate - (b -     a), 0);
 			if (slow) try {Thread.sleep(500);}catch(Exception e) {e.printStackTrace();}
-			else try {Thread.sleep(Math.max(1000/frame_rate - (b -     a) - 1, 0)); }catch(Exception e) {e.printStackTrace();}
+			else try {Thread.sleep(Math.max(1000/frame_rate - (b -     a), 0)); }catch(Exception e) {e.printStackTrace();}
 			
 			long dd = System.nanoTime();
 			System.out.println("=============================" + (dd - cc) / 1000000.0 + " " + temp);

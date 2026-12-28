@@ -75,6 +75,12 @@ public class PlayerCombat {
 	
 	public void slash() {
 		System.out.println("SLASHING");
+
+		if (this.slash_direction_buffer > 0 && this.player.input.down && !this.player.collider.col_down) {
+			this.slash_dir.set(this.find_slash_dir());
+			this.slash_direction_buffer = 0;
+			this.slash_count = slash_length;
+		}
 		if (this.slash_direction_buffer > 0) {
 			this.slash_dir.set(this.find_slash_dir());
 			this.slash_direction_buffer--;

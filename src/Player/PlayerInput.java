@@ -25,10 +25,12 @@ public class PlayerInput {
 	//consts
 	public static final int max_buffer = 4, max_direction_buffer = 2;
 	public static final int max_key_buffer = 2;
+	public static final int max_wall_control_buffer = 5, max_wall_gain_buffer = 5; //5 frames of control loss, then full afterwards.
 	
 	//list of counters --> input buffers
 	public int jump_buffer = 0, dash_buffer = 0, slash_buffer = 0;
 	public int dash_direction_buffer = 0, wall_jump_direction_buffer = 0;
+	public int wall_control_buffer = 0, wall_gain_buffer = 0;
 	
 	public PlayerInput(Player in) {
 		this.player = in;
@@ -97,10 +99,16 @@ public class PlayerInput {
 	}
 	
 	public void update_counters() {
+		boolean temp = this.wall_control_buffer == 1;
+
 		//count the buffers
 		if (this.jump_buffer > 0) this.jump_buffer--;
 		if (this.dash_buffer > 0) this.dash_buffer--;
 		if (this.slash_buffer > 0) this.slash_buffer--;
+		if (this.wall_control_buffer > 0) this.wall_control_buffer--;
+		if (this.wall_gain_buffer > 0) this.wall_gain_buffer--;
+		
+		if (temp) this.wall_gain_buffer = max_wall_gain_buffer;
 		
 		//System.out.println(this.count_left + " " + this.count_right);
 		

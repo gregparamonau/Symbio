@@ -29,13 +29,14 @@ public class PlayerMovement {
 	public static final int bunny_hop_count = 3, wall_hop_count = 3;
 	
 	//dash
-	public static final int dash_frame_length = 10, dash_length = 80;
+	public static final int dash_frame_length = 8, dash_length = 64;
 	public static final int dash_cooldown_max = 15;
 	public static final double dash_end_mult = 0.8;
 	
 	//wall slide
-	public static final double wall_slide_speed = 0.5, wall_jump_force = 8.5, vert_wall_jump_mult = 0.67;
+	public static final double wall_slide_speed = 0.5, wall_jump_force = 6, vert_wall_jump_mult = 0.67;
 	public static final int wall_jump_max = 2;
+	public static Vector2 wall_jump_force_dir = new Vector2(0.447, 0.894);
 	
 	//gravity, drag, momentum_dec
 	
@@ -113,7 +114,8 @@ displaced rect: (-142.55720079832, 461.6706041925653) LINE: (-55.6367095600847, 
 		if (this.player.combat.hit && this.player.combat.pogo) this.gravity = Math.min(this.gravity, PlayerCombat.pogo_gravity);
 		
 		//gravity --> y
-		this.player.vel.y -= this.gravity * Game.speed_mult;
+		if (this.player.input.wall_gain_buffer == 0 || !this.player.input.jump)
+			this.player.vel.y -= this.gravity * Game.speed_mult;
 		if (player.vel.y < -this.max_fall) this.player.vel.y = -this.max_fall;
 		
 		//apply x
@@ -132,7 +134,8 @@ displaced rect: (-142.55720079832, 461.6706041925653) LINE: (-55.6367095600847, 
 				player.vel.x = Utility.move_toward(player.vel.x, 0, air_accel * Game.speed_mult);
 			}*/
 		double target = (this.player.input.right ? 1 : (this.player.input.left ? -1 : 0)) * max_x_speed;
-		this.player.vel.x = Utility.move_toward(this.player.vel.x, target, this.x_accel * Game.speed_mult);
+		if (this.player.input.wall_control_buffer == 0)
+			this.player.vel.x = Utility.move_toward(this.player.vel.x, target, this.x_accel * Game.speed_mult);
 		
 		//scale momentum
 		this.player.momentum.scale_to_length(Math.max(0, this.player.momentum.l() - this.momentum_decel * Game.speed_mult));
@@ -173,26 +176,27 @@ displaced rect: (-142.55720079832, 461.6706041925653) LINE: (-55.6367095600847, 
 	
 	public void wall_jump(int in) {
 		if (in == -1) {
-			this.player.vel.set(Vector2.mult(Vector2.up_left, wall_jump_force));
+			this.player.vel.set(Vector2.mult(Vector2.invert_x(wall_jump_force_dir), wall_jump_force));
 		}
 		if (in == 1) {
-			this.player.vel.set(Vector2.mult(Vector2.up_right, wall_jump_force));
+			this.player.vel.set(Vector2.mult(wall_jump_force_dir, wall_jump_force));
 		}
 		if (in == 0) {
-			this.player.vel.set(Vector2.mult(Vector2.up, wall_jump_force * vert_wall_jump_mult));
+			System.out.println("WHAT???: player movement 184");
 		}
 		
 		//TODO: make this line work...?
 		//this.player.momentum.x = Math.abs(this.player.momentum.x) * -in;
 		
 		//this.player.momentum.set(this.player.vel.norm().mult_r(this.player.momentum.l()));
-		
+		this.gravity = gravity_normal;
+		this.player.input.wall_control_buffer = PlayerInput.max_wall_control_buffer;
 		this.jumped = true;
 		this.player.input.wall_jump_direction_buffer = 0;
 	}
 	
 	public void dash() {
-		this.dash_dir = new Vector2(this.player.input.face_dir);
+		this.dash_dir = get_dash_dir();
 		this.dash_counter = dash_frame_length;
 		this.dash_num--;
 		
@@ -201,6 +205,13 @@ displaced rect: (-142.55720079832, 461.6706041925653) LINE: (-55.6367095600847, 
 		
 		Game.cam.screen_shake(this.dash_dir);
 		this.dashed = true;
+	}
+
+	public Vector2 get_dash_dir() {
+		Vector2 temp = this.player.input.face_dir;
+
+		if (this.player.diag_dash_unlock && temp.y > 0) return new Vector2(this.player.input.last_dir * 0.71, 0.71);
+		return new Vector2(this.player.input.last_dir, 0);
 	}
 	
 	public void end_dash() {
@@ -213,8 +224,13 @@ displaced rect: (-142.55720079832, 461.6706041925653) LINE: (-55.6367095600847, 
 	}
 	
 	public void knockback(Vector2 dir) {
-		this.player.vel.set(dir._mult(dir.x != 0 ? this.player.combat.slash_h_knockback : this.player.combat.slash_v_knockback));
-		this.player.momentum.set(Vector2.zero);
+		if (dir.x != 0) {
+			this.player.vel.x = dir.x * this.player.combat.slash_h_knockback;
+			this.player.momentum.x = 0;
+		} else {
+			this.player.vel.y = dir.y * this.player.combat.slash_v_knockback;
+			this.player.momentum.y = 0;
+		}
 	}
 	
 	//CLASSES
@@ -253,7 +269,7 @@ displaced rect: (-142.55720079832, 461.6706041925653) LINE: (-55.6367095600847, 
 			if ((input.jump || input.jump_buffer > 0) &&
 				!player.movement.jumped) {
 				
-				player.movement.jump(player.collider.frames_grounded > bunny_hop_count);
+				player.movement.jump(player.collider.frames_grounded <= bunny_hop_count);
 				player.movement.set_state(new Air());
 				return;
 			}
@@ -282,6 +298,7 @@ displaced rect: (-142.55720079832, 461.6706041925653) LINE: (-55.6367095600847, 
 
 		@Override
 		public void enter(Player player) {
+			
 			player.movement.gravity = gravity_normal;
 			player.movement.x_accel = air_accel;
 			player.movement.momentum_decel = momentum_drag;
@@ -316,7 +333,7 @@ displaced rect: (-142.55720079832, 461.6706041925653) LINE: (-55.6367095600847, 
 				
 				//wall jump
 				else if (player.collider.wall_coyote > 0) {
-					player.movement.wall_jump(input.last_dir);
+					player.movement.wall_jump(-player.collider.last_wall_dir);
 				}
 			}
 			
@@ -448,25 +465,13 @@ displaced rect: (-142.55720079832, 461.6706041925653) LINE: (-55.6367095600847, 
 			if (player.input.wall_jump_direction_buffer == 0 && 
 				(input.jump || input.jump_buffer > 0) && 
 				!player.movement.jumped) {
-				
-				int input_dir = (input.left ? -1 : input.right ? 1 : 0);
-				int col_dir = (player.collider.col_left ? -1 : player.collider.col_right ? 1 : 0);
-				
-				int jump_dir = 0;
-				
-				if (input_dir == 0) jump_dir = 0;
-				else if (input_dir == col_dir) {
-					if (!momentum_cleared) {
-						jump_dir = input_dir;
-					}
-					else jump_dir = 0;
-				}
-				else jump_dir = input_dir;
+
+				int col_dir = (player.collider.col_left ? -1 : 1);
 				
 				//System.out.println("JUMP_dir " + jump_dir);
 				
 				//THIS LINE HERE THIS ONE THIS OEN
-				player.movement.wall_jump(input.last_dir);//(input.left ? -1 : input.right ? 1 : 0);//(jump_dir);//(input.left ? -1 : input.right ? 1 : 0);
+				player.movement.wall_jump(-col_dir);//(input.left ? -1 : input.right ? 1 : 0);//(jump_dir);//(input.left ? -1 : input.right ? 1 : 0);
 				player.movement.set_state(new Air());
 				return;
 			}

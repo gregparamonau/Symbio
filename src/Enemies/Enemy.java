@@ -20,7 +20,7 @@ public class Enemy extends Rectangle{
 	
 	public int health;
 	public int damage_cooldown = 0;
-	static int damage_cooldown_max = 5;
+	static int damage_cooldown_max = 10;
 	public double mass = 1;
 	static double ground_drag = 0.5;
 	
@@ -54,6 +54,7 @@ public class Enemy extends Rectangle{
 			Vector2 disp = Game.current_room.objects[x].displace_entity(this, 0);
 			if (disp.x != 0 || disp.y != 0) {
 				this.pos.add(disp);
+				if (disp.y > Math.abs(disp.x) && this.vel.y < 0) this.vel.y = 0;
 				//this.vel.set(new Vector2());
 				return disp;
 			}

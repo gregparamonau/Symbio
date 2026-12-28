@@ -18,6 +18,11 @@ public class PlayerCollision {
 	public int frames_grounded = 0, frames_on_wall = 0;
 	public int ground_coyote = 0, wall_coyote = 0;
 	public static final int coyote_max = 8;
+
+	//wall jump dir
+	public int last_wall_dir = -1;
+
+	public static final double floor_limit = 0.6; //collision.
 	
 	
 	public PlayerCollision(Player in) {
@@ -25,19 +30,29 @@ public class PlayerCollision {
 	}
 	
 	public void update() {
+		this.col_left = this.col_right = this.col_up = this.col_down = false;
+		this.player.object_intersect_id = -1;
 		
-		this.col_left = this.collide(new Vector2(-0.2, 0), true);
-		this.col_right = this.collide(new Vector2(0.2, 0), true);
+		//player's box, 0.3px bigger on every side
+		Rectangle near = new Rectangle(this.player.pos.x, this.player.pos.y, this.player.width + 0.6, this.player.height + 0.6);
 		
-		this.col_up = this.collide(new Vector2(0, 0.2), true);
-		this.col_down = this.collide(new Vector2(0, -0.2), true);
+		for (GameObject obj: Game.current_room.objects) {
+			if (obj.solid || obj.sb != null) obj.contact_normal(near);
+		}
 		
-		//this.player.wall_slide = (this.player.col_left || this.player.col_right) && ((!this.player.col_down && !this.player.col_up));
 		this.col = this.col_left || this.col_right || this.col_up || this.col_down;
 		
 		this.update_counters();
-		
-		//System.out.println("FW: " + this.frames_on_wall);
+	}
+
+	public void add_contact(Vector2 n, int id) {
+		if (n.y > floor_limit) {
+			this.col_down = true;
+			this.player.object_intersect_id = id;
+		}
+		else if (n.y < -floor_limit) this.col_up = true;
+		else if (n.x > 0) this.col_left = true;
+		else if (n.x < 0) this.col_right = true;
 	}
 	
 	public void update_counters() {
@@ -54,6 +69,10 @@ public class PlayerCollision {
 		
 		if (!this.col_up && (this.col_left || this.col_right)) this.wall_coyote = coyote_max;
 		else if (this.wall_coyote > 0) this.wall_coyote--;
+
+		//additional
+		if (this.frames_on_wall > 0) this.last_wall_dir = this.col_left ? -1 : 1;
+		else if (this.wall_coyote == 0) this.last_wall_dir = -this.player.input.last_dir;
 		
 	}
 
@@ -143,11 +162,18 @@ public class PlayerCollision {
 			if (!Game.current_room.objects[x].solid && !(sb && find_collide)) continue;
 			
 			//System.out.println("	COLLIDE_CHECK_393: " + Game.current_room.objects[x].toString());
-			if (Game.current_room.objects[x].collide_with(new Rectangle(this.player.pos.x + move.x, this.player.pos.y + move.y, this.player.width + (sb ? 2 : 0), this.player.height + (sb ? 2 : 0)), false)) {
+			//this fix is necessary for softbody proper collisions.
+			if (Game.current_room.objects[x].collide_with(new Rectangle(this.player.pos.x + move.x * (sb ? 6 : 1), this.player.pos.y + move.y * (sb ? 6 : 1), this.player.width, this.player.height), false)) {
 				if (find_collide) this.player.object_intersect_id = x;
 				return true;
 			}
 		}
+
+		// let every gameobject handle its own collisitions through a col() method, this also sets the player's 
+		// col flags themselves, instead of delegating that to the return of this function.
+		// for rectangles, can do the regular collision using move.
+		// for softbodies, do the move,
+		// for circles and Beziers, get normal (pos) method, and then get angle from vertical.
 		return false;
 	}
 	

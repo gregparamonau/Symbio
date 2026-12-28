@@ -95,6 +95,10 @@ public class Slope extends GameObject{
 		//System.out.println("SLOPE_TIME: " + (double)(b-a) / 1000000);
 		
 	}
+
+	public void contact_normal(Rectangle in) {
+		this.contact_lines(new Line[] {new Line(this.a, this.b)}, in);
+	}
 	
 	//rendering
 	public void draw_object(Graphics g, JPanel pane, double xin, double yin, String location) {

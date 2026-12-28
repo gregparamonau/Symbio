@@ -55,7 +55,7 @@ public class Scuttler extends Enemy{
 	public Vector2 ai() {
 		Vector2 out = new Vector2(this.dir * velx, 0);
 		
-		if (this.collide(out) ||  (!this.collide(Vector2.add(out, new Vector2(this.dir * this.width, -1.2))) && this.collide(new Vector2(0, -1.2)))) {
+		if (this.collide(Vector2.add(out, new Vector2(0, 3))) || (!this.collide(Vector2.add(out, new Vector2(this.dir * this.width, -6))) && this.collide(new Vector2(0, -1.2)))) {
 			dir *= -1;
 		}
 		
@@ -72,7 +72,7 @@ public class Scuttler extends Enemy{
 	
 	public boolean collide(Vector2 move) {
 		for (int x = 0; x<Game.current_room.objects.length; x++) {
-			if (!Game.current_room.objects[x].solid) continue;
+			if (!Game.current_room.objects[x].solid && Game.current_room.objects[x].sb == null) continue;
 			if (Game.current_room.objects[x].collide_with(new Rectangle(this.pos.x + move.x, this.pos.y + move.y, this.width, this.height), false)) {
 				return true;
 			}
