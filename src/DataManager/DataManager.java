@@ -15,7 +15,7 @@ import Logic.Collision.Rectangle;
 
 public class DataManager {
 	static int room_num;
-	public static String DATA_FOLDER = System.getProperty("user.home") + File.separator + "DATA_FILES";
+	public static String DATA_FOLDER = "res/save_data";
 	public static String DATA_FILE = DATA_FOLDER + File.separator + "save_game.txt";
 	public static String BACKUP = DATA_FOLDER + File.separator + "backup.txt";
 

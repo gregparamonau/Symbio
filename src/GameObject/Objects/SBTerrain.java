@@ -20,6 +20,8 @@ import DataManager.DataManager;
 public class SBTerrain extends GameObject{
 	public  double radius;
 	public String file = "sb_test.txt", color = "ff0000";
+
+	public static String sb_folder = "res/sbs";
 	
 	public SBTerrain() {}
 	
@@ -35,7 +37,7 @@ public class SBTerrain extends GameObject{
 		};
 		
 		System.out.println("STARTING SB");
-		this.sb = new SoftBody(new Vector2(this.pos), DataManager.DATA_FOLDER + "/sb_test.txt", id);
+		// this.sb = new SoftBody(new Vector2(this.pos), sb_folder + "/sb_test.txt", id);
 		//this.sb = new SoftBody(new Vector2(x, y), r, id);
 		
 		this.start_nodes();
@@ -57,7 +59,7 @@ public class SBTerrain extends GameObject{
 	}
 	
 	public void start() {		
-		this.sb = new SoftBody(new Vector2(this.pos), DataManager.DATA_FOLDER + "/" + this.file, id);
+		this.sb = new SoftBody(new Vector2(this.pos), sb_folder + "/" + this.file, id);
 		this.sb.fill = Color.decode("#" + this.color);
 		this.pol = null;
 	}

@@ -214,7 +214,7 @@ displaced rect: (-142.55720079832, 461.6706041925653) LINE: (-55.6367095600847, 
 		this.dash_counter = dash_frame_length;
 		this.dash_num--;
 		
-		player.vel.set(Vector2.mult(this.dash_dir.norm(), dash_length / dash_frame_length + this.dash_mom.l()));
+		player.vel.set(Vector2.mult(this.dash_dir.norm(), dash_length / dash_frame_length + Math.max(0, Vector2.dot(this.dash_mom, this.dash_dir.norm()))));
 		player.input.dash_buffer = 0;
 		
 		Game.cam.screen_shake(this.dash_dir);
