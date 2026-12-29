@@ -24,6 +24,12 @@ public class SoftBody {
 	public Polygon pol;
 	
 	public Color fill;
+
+	//'catch' and throw player.
+	public static double bounce_mult = 0.5, angle_mult = 2, max_angle = Math.toRadians(75);
+	public Vector2 bounce_dir = new Vector2(), bounce_inc = new Vector2();
+	public double bounce_vel = 0;
+	public int bounce_buffer = 0, bounce_jump_buffer = 0;
 	
 	//'base_rest_pos' is the very default non-rotated mesh that the shape has --> immutable
 	//'rest_pos' is the rotated and moved mesh that the shape is actually pulled towards
@@ -141,8 +147,8 @@ public class SoftBody {
 		//shape
 	//update (nodes, springs, etc.)
 	//rewrite this completely
-	public void update() {		
-		
+	public void update() {
+		this.bounce();
 		for (int x = 0; x<this.substeps; x++) {
 			this.apply_global_forces(); 
 			this.apply_entity_forces();
@@ -169,6 +175,7 @@ public class SoftBody {
 		//update springs
 		//move nodes
 		//
+
 	}
 	public void apply_entity_forces() {
 		//apply to entities in the game
@@ -253,8 +260,51 @@ public class SoftBody {
 			count++;
 		}
 	}*/
+
+	public void bounce() {
+		if (this.bounce_vel == 0) return;
+		this.bounce_buffer--;
+
+		if (this.bounce_buffer < -4) {
+			this.bounce_vel = 0;
+			return;
+		}
+
+		if (Game.player.movement.just_jumped > 0) {
+			Vector2 along = new Vector2(this.bounce_dir.y, -this.bounce_dir.x);
+
+
+			double angle = Math.atan2(Vector2.dot(this.bounce_inc, along), -Vector2.dot(this.bounce_inc, this.bounce_dir));
+			angle = Math.max(-max_angle, Math.min(max_angle, angle * angle_mult));
+
+			double v2 = this.bounce_vel * bounce_mult;
+			Game.player.momentum.add(this.bounce_dir._mult(Math.cos(angle) * v2));
+			Game.player.momentum.add(along._mult(Math.sin(angle) * v2));
+			this.bounce_vel = 0;
+
+			this.bounce_jump_buffer = 0;
+		}
+
+		if (this.bounce_jump_buffer > 0) this.bounce_jump_buffer--;
+	}
 	
 	public void displace_player() {
+
+		//if dashing and not yet recorded a velocity, get it, and save it.
+		//dasg gets ende don its own
+		if (this.bounce_vel == 0 && (Game.player.movement.dash_cooldown > 10 || Game.player.movement.dash_counter > 0)) {
+			Vector2 inc = Vector2.add(Game.player.vel, Game.player.momentum);
+			Vector2 dir = this.pol.sides[this.closest_side()].norm();
+
+			if (-Vector2.dot(inc, dir) > 2) { //only if really going into it
+				this.bounce_inc = inc;
+				this.bounce_dir = dir;
+				this.bounce_vel = Math.min(inc.l(), 12); //cap for chains
+				if (Game.player.movement.dash_counter > 1) Game.player.movement.dash_counter = 1;
+			}
+		}
+		this.bounce_buffer = 2;
+
 	    if (!Game.player.get_pol().intersect(this.pol)) return;
 
 	    int count = 0;
@@ -540,6 +590,7 @@ public class SoftBody {
 	
 	//draw TODO: make this work with proper texture rendering
 	public void draw(Graphics g, JPanel pane, double xpos, double ypos, String location) {
+		if (!Rectangle.intersect(this.pol.bounds, Game.cam.bounds)) return;
 		//if (!(this.id == 2 || this.id == 3 || this.id == 4 || this.id == 6 || this.id == 14)) return;
 		
 		int[][] temp = this.to_polygon(pane, xpos, ypos, location);

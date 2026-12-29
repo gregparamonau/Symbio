@@ -50,6 +50,15 @@ public class Animation {
 		this.persistent = persistent;
 		this.file_name = file;
 		try {
+			if (anim_dict.containsKey(file)) {
+				Integer[] temparr = anim_dict.get(file);
+				this.index_start = temparr[0];
+				this.length = temparr[1];
+				this.frequency = temparr[2];
+				this.repeating = temparr[3] == 1;
+				anims.add(this);
+				return;
+			}
 			BufferedImage temp = ImageIO.read(getClass().getResource(file));
 			
 			//first column of sprite sheet contains info about frequency, and length of an animation.
@@ -59,14 +68,8 @@ public class Animation {
 			
 			this.index_start = global_sprites.length;
 			
-			if (anim_dict.containsKey(file)) {
-				this.index_start = anim_dict.get(file)[0];
-				anims.add(this);
-				return;
-			}
-			
 			if (!anim_dict.containsKey(file)) {
-				anim_dict.put(file, new Integer[] {this.index_start, this.length});
+				anim_dict.put(file, new Integer[] {this.index_start, this.length, this.frequency, this.repeating ? 1 : 0});
 				location_dict.put(this.index_start, file);
 				anims.add(this);
 			}
@@ -107,6 +110,11 @@ public class Animation {
 	}
 	public void end() {
 		//kill_animation(this);
+	}
+	public void restart() {
+		this.counter = 0;
+		this.frame = 0;
+		this.ended = false;
 	}
 	public boolean interrupt() {
 	    if (this.ended) return true;
@@ -156,7 +164,7 @@ public class Animation {
 		for (String key: anim_dict.keySet()) {
 			int temp = anim_dict.get(key)[0];
 			if (temp > start) {
-				anim_dict.put(key, new Integer[] {temp - length, anim_dict.get(key)[1]});
+				anim_dict.put(key, new Integer[] {temp - length, anim_dict.get(key)[1], anim_dict.get(key)[2], anim_dict.get(key)[3]});
 				location_dict.remove(temp);
 				location_dict.put(temp - length, key);
 			}	

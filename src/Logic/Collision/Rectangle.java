@@ -127,6 +127,9 @@ public class Rectangle {
 		Vector2 temp = in.clamp_within(center);
 		return Vector2.dist(temp, center) < radius;
 	}
+	public boolean contains(Vector2 in) {
+		return (this.pos.x - this.width / 2 <= in.x) && (this.pos.x + this.width / 2 >= in.x) && (this.pos.y - this.height / 2 <= in.y) && (this.pos.y + this.height / 2 >= in.y);
+	}
 	
 	public Vector2[] to_polygon() {
 		return new Vector2[] {new Vector2(this.pos.x - this.width / 2, this.pos.y - this.height / 2),

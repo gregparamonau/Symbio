@@ -7,6 +7,8 @@ import java.awt.image.DataBufferInt;
 import java.io.BufferedWriter;
 import java.io.IOException;
 
+import java.util.Arrays;
+
 import javax.imageio.ImageIO;
 
 import Enemies.Enemy;
@@ -96,7 +98,7 @@ public class Room extends Rectangle{
 	
 	public void generate_terrain_sprites(String in) {
 		
-		int bump_depth = 15;
+		int bump_depth = 15, fade_depth = 36; //16 pixels to fade completely.
 		int shear_offset = 0;//if you want sheared art, do this --> -2 looks good!
 		
 		//BufferedImage terr = new BufferedImage((int)this.max_bounds.width + 2 * bump_depth, (int)this.max_bounds.height + 2 * bump_depth, BufferedImage.TYPE_INT_ARGB);
@@ -142,6 +144,7 @@ public class Room extends Rectangle{
 			else this.objects[x].draw_blank_object(gs[0], new Rectangle(this.max_bounds.pos.x, this.max_bounds.pos.y, this.max_bounds.width + 2 * bump_depth, this.max_bounds.height + 2 * bump_depth));
 		}
 		
+		//make bumps
 		for (int j = 0; j<terr.length; j++) {
 			if (terr[j] == null) continue;
 			
@@ -180,9 +183,11 @@ public class Room extends Rectangle{
 			double chance_sub = 0.5, chance_sub_empty = 0.9, chance_cluster = 1.2e-2;
 			
 			
+			//make bumps
 			for (int col = 1; col < 5; col++) {
 				int color_to_paint = cols[col], painter_color = cols[col - 1], rare_color = cols[clamp(col + 1, 0, 4)];
 				for (int x = 0; x<pixels.length; x++) {
+
 					if (painter_color == 0 && pixels[x] == background_col && Math.random() < chance_cluster) {
 						pixels[x] = cols[1];
 						continue;
@@ -234,110 +239,37 @@ public class Room extends Rectangle{
 					}
 				}
 			}
-		}
-		
-		/*int[] pixels = ((DataBufferInt) terr.getRaster().getDataBuffer()).getData();
-		int w = (int)terr.getWidth() + shear_offset, h = (int)terr.getHeight(), l = pixels.length;
-		
-		g.setColor(new Color(cols[5]));
-		
-		double chance_bump = 0.15;
-		
-		for (int y = 0; y < bump_depth; y++) {
-			for (int x = 0; x < pixels.length; x++) {
-				if (pixels[x] == 0) continue;
-				
-				boolean a = x + w < l, b = x - w >= 0, c = x + 1 < l, d = x - 1 >= 0;
-				
-				if (a && pixels[x + w] == 0 ||
-					b && pixels[x - w] == 0 ||
-					c && pixels[x + 1] == 0 ||
-					d && pixels[x - 1] == 0) {
-					double r = Math.random();
-					if (r < chance_bump) {
-						if (a) pixels[x + w] = cols[5];
-						if (b) pixels[x - w] = cols[5];
-						if (c) pixels[x + 1] = cols[5];
-						if (d) pixels[x - 1] = cols[5];
-						//if ()
-						//g.fillOval(x % w, x / w, bump_r, bump_r);
-					}
-				}
 
-			}
-		}
-		
-		System.out.println("PL: " + pixels.length);*/
-		
-		//BezierTerrain.write_image("/Users/gregoryparamonau/Downloads/BEZIER_IMAGE.png", terr);
-		
-		//System.exit(0);
-		
-		/*int background_col = cols[5], band_width = 3;
-		double chance_sub = 0.5, chance_sub_empty = 0.9, chance_cluster = 1.2e-2;
-		
-		
-		for (int col = 1; col < 5; col++) {
-			int color_to_paint = cols[col], painter_color = cols[col - 1], rare_color = cols[clamp(col + 1, 0, 4)];
-			for (int x = 0; x<pixels.length; x++) {
-				if (painter_color == 0 && pixels[x] == background_col && Math.random() < chance_cluster) {
-					pixels[x] = cols[1];
+			int[] depth = new int[l];
+
+			int deep = dim(cols[5], 0xFF000000, 0.86);
+			int off_x = (int)(this.pos.x - this.max_bounds.pos.x);
+			int off_y = (int)(this.max_bounds.pos.y - this.pos.y);
+
+			int left = (int)(w / 2 - this.width / 2 + 1) + off_x, right = (int)(w / 2 + this.width / 2 - 1) + off_x;
+			int bottom = (int)(l / w / 2 + this.height / 2 - 1) + off_y, top = (int)(l / w / 2 - this.height / 2 + 1) + off_y;
+
+			for (int x = 0; x<l; x++) {
+				int cx = x % w, cy = x / w;
+				if (pixels[x] == 0) {
+					depth[x] = (in_bounds(cx, cy, left, right, top, bottom) ? 0 : fade_depth);
 					continue;
 				}
-				else if (pixels[x] != painter_color) continue;
-				
-				for (int i = 0; i < band_width; i++) {
-					double rand = Math.random();
-					
-					if (x - (w + 1) * i  >= 0 && pixels[x - (w + 1) * i ] == background_col) {
-						if (rand > chance_sub) pixels[x - (w + 1) * i ] = rare_color;
-						else pixels[x - (w + 1) * i ] = color_to_paint;
-					}
-					if (x - w * i  >= 0 && pixels[x - w * i ] == background_col) {
-						rand = Math.random();
-						if (rand > chance_sub) pixels[x - w * i ] = rare_color;
-						else pixels[x - w * i ] = color_to_paint;
-					}
-					if (x - (w - 1) * i  >= 0 && pixels[x - (w - 1) * i ] == background_col) {
-						rand = Math.random();
-						if (rand > chance_sub) pixels[x - (w - 1) * i ] = rare_color;
-						else pixels[x - (w - 1) * i ] = color_to_paint;
-					}
-					if (x - i >= 0 && pixels[x - i] == background_col) {
-						rand = Math.random();
-						if (rand > chance_sub) pixels[x - i] = rare_color;
-						else pixels[x - i] = color_to_paint;
-					}
-					if (x + i < l && pixels[x + i] == background_col) {
-						rand = Math.random();
-						if (rand > chance_sub) pixels[x + i] = rare_color;
-						else pixels[x + i] = color_to_paint;
-					}
-					if (x + (w - 1) * i  < l && pixels[x + (w - 1) * i ] == background_col) {
-						rand = Math.random();
-						if (rand > chance_sub) pixels[x + (w - 1) * i ] = rare_color;
-						else pixels[x + (w - 1) * i ] = color_to_paint;
-					}
-					if (x + w * i  < l && pixels[x + w * i ] == background_col) {
-						rand = Math.random();
-						if (rand > chance_sub) pixels[x + w * i ] = rare_color;
-						else pixels[x + w * i ] = color_to_paint;
-					}
-					if (x + (w + 1) * i  < l && pixels[x + (w + 1) * i ] == background_col) {
-						rand = Math.random();
-						if (rand > chance_sub) pixels[x + (w + 1) * i ] = rare_color;
-						else pixels[x + (w + 1) * i ] = color_to_paint;
-					}
-				}
+				depth[x] = 1 + Math.min(x >= 1 ? depth[x - 1] : 0, x >= w ? depth[x - w] : 0);
 			}
-		}*/
-		
-		//this line is responsible for transparency in the texture, so I prefer to remove it I think
-		//for (int x = 0; x<pixels.length; x++) if (pixels[x] == cols[1] && Math.random() > chance_sub_empty) pixels[x] = 0;
-		
-		//THIS FOR LOOP HERE CRASHES THE GAME AND FORCES ME TO RESTART MY COMPUTER
-		
-		
+
+			for (int x = l - 1; x >= 0; x--) {
+				if (pixels[x] == 0) continue;
+				depth[x] = Math.min(depth[x], 1 + Math.min(x + 1 < l ? depth[x + 1] : 0, x + w < l ? depth[x + w] : 0));
+			}
+
+			for (int x = 0; x<pixels.length; x++) {
+				double t = Math.min(1.0, (double)depth[x] / fade_depth);
+				pixels[x] = dim(pixels[x], deep, Math.round(10 * t * t * (3 - 2 * t)) / 10.0);
+			}
+		}
+
+		//sample it for platforms.
 		try {
 		System.out.println(this);
 		for (int x = 0; x < this.objects.length; x++) {
@@ -374,7 +306,7 @@ public class Room extends Rectangle{
 		    // clip to terr bounds
 		    int ix0 = Math.max(0, sx);
 		    int iy0 = Math.max(0, sy);
-		    int ix1 = Math.min(terr[sample_terr].getWidth(),  sx + sw);
+		    int ix1 = Math.min(terr[sample_terr].getWidth(), sx + sw);
 		    int iy1 = Math.min(terr[sample_terr].getHeight(), sy + sh);
 
 		    int cw = ix1 - ix0;
@@ -414,6 +346,19 @@ public class Room extends Rectangle{
 		//System.out.println("TIME TO GENERATE ROOM SPRITE: " + (double)(b - a) / 1000000);
 		
 		//BezierTerrain.write_image("/Users/gregoryparamonau/Downloads/BEZIER_IMAGE.png", terr);
+	}
+
+	boolean in_bounds(int x, int y, int left, int right, int top, int bottom) {
+		return (left <= x && x <= right) && (top <= y && y <= bottom);
+	}
+
+	int dim(int color, int color_ref, double dim) {
+		int r = (int)((color >> 16 & 0xFF) * (1 - dim) + (color_ref >> 16 & 0xFF) * dim);
+		int g = (int)((color >> 8 & 0xFF) * (1 - dim) + (color_ref >> 8 & 0xFF) * dim);
+		int b = (int)((color & 0xFF) * (1 - dim) + (color_ref & 0xFF) * dim);
+
+		int out = (0xFF000000 & color) | (0xFF0000 & r<<16) | (0xFF00 & g<<8) | (0xFF & b);
+		return out;
 	}
 	
 	int clamp(int in, int min, int max) {

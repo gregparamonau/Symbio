@@ -130,11 +130,11 @@ public class Acid extends GameObject{
 	void update_bubbles() {
 		long a = System.nanoTime();
 		for (int x = 0; x<this.bubbles.length; x++) {
+			if (!Game.cam.bounds.contains(Vector2.add(this.bubbles[x], this.pos))) continue;
 			
 			if (this.bubble_anims[x].ended) {
 				this.respawn_bubble(x);
-				this.bubble_anims[x] = new Animation(bubble, this.bubbles[x], false, false);
-				this.bubble_anims[x].start();
+				this.bubble_anims[x].restart();
 				continue;
 			}
 			
@@ -153,10 +153,11 @@ public class Acid extends GameObject{
 			}
 		}
 		long b = System.nanoTime();
-		System.out.println("	UB: " + (double)(b - a) / 1000000);
+		// System.out.println("	UB: " + (double)(b - a) / 1000000);
 	}
 	void draw_bubbles(Graphics g, JPanel pane, double xin, double yin, String location) {
 		for (int x = 0; x<this.bubbles.length; x++) {
+			if (!Game.cam.bounds.contains(Vector2.add(this.bubbles[x], this.pos))) continue;
 			this.bubble_anims[x].play(true, Vector2.add(this.pos, this.bubbles[x]), false, g, pane, xin, yin, location);
 		}
 	}
