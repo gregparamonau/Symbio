@@ -32,7 +32,7 @@ public class Game {
 	public static Player player = new Player();
 	public static Camera cam = new Camera(0, 0);
 	public static Room current_room = new Room();
-	public static double speed_mult = 0.8; //fix this to some number which is satisfying yet fast enough for good combat
+	public static double speed_mult = 0.7; //fix this to some number which is satisfying yet fast enough for good combat
 	public static int frame_rate = 60;
 	
 	public static int level_num = 1;
@@ -54,7 +54,8 @@ public class Game {
 		add_key_listener();
 
 		double delta_time = 0;
-		
+		long next = System.nanoTime();
+
 		do {
 			long cc = System.nanoTime();
 			long start = System.nanoTime();
@@ -129,7 +130,17 @@ public class Game {
 			//System.out.println("Used Heap Memory: " + (usedMemory / (1024 * 1024)) + " MB");
 			long temp = Math.max(1000/frame_rate - (b -     a), 0);
 			if (slow) try {Thread.sleep(500);}catch(Exception e) {e.printStackTrace();}
-			else try {Thread.sleep(Math.max(1000/frame_rate - (b -     a), 0)); }catch(Exception e) {e.printStackTrace();}
+			else {
+				next += 1_000_000_000L / frame_rate;
+				if (System.nanoTime() > next) next = System.nanoTime(); //fell behind, don't try to catch up
+
+				//sleep in small steps, leave the last 2ms
+				while (next - System.nanoTime() > 2_000_000) {
+					try {Thread.sleep(1);} catch(Exception e) {e.printStackTrace();}
+				}
+				//wait out the rest exactly
+				while (System.nanoTime() < next) Thread.onSpinWait();
+			}
 			
 			long dd = System.nanoTime();
 			System.out.println("=============================" + (dd - cc) / 1000000.0 + " " + temp);
@@ -147,8 +158,9 @@ public class Game {
 		player.combat.respawn_point = new Vector2(player.pos);
 		
 		//start camera
-		cam.set_position(player.pos);
+		cam.pos.set(player.pos);
 		Camera.HUD_offset = new Vector2(-Camera.res_width / 2 + Camera.tile_size, Camera.res_height / 2 - Camera.tile_size);
+		cam.get_screen();
 		cam.recalculate_bounds();
 	}
 	public static void add_key_listener() {

@@ -21,7 +21,8 @@ import Player.Player;
 import Player.PlayerRender;
 
 public class Camera {
-	public Vector2 pos, last_pos;
+	public Rectangle bounds = new Rectangle();
+	public Vector2 pos = new Vector2(), last_pos = new Vector2();
 	int max_x, min_x, max_y, min_y;
 	public BufferedImage back;
 	public BufferedImage[] parallax = new BufferedImage[3];
@@ -45,8 +46,10 @@ public class Camera {
 	
 	public Camera() {}
 	public Camera(double a, double b) {
-		this.pos = new Vector2(a, b);
+		this.pos.set(new Vector2(a, b));
 		this.start_sprite();
+
+		this.bounds.pos = this.pos; //connect together.
 	}
 	
 	public void draw_view(Graphics2D g, int delta_time) {
@@ -68,6 +71,8 @@ public class Camera {
 			if (Game.current_room.objects[x].pol != null) 
 				Game.current_room.objects[x].pol.draw(g);
 		}
+
+		Text.draw_string(g, Start.pane, this.pos.x, this.pos.y, "game", "DT: " + delta_time, new Rectangle(Game.player.pos.x + 80, Game.player.pos.y + 60, 40, 10), 0);
 		
 		
 		if (Game.debug_mode) {
@@ -156,6 +161,10 @@ public class Camera {
 		this.min_y = (int)(Game.current_room.pos.y - Game.current_room.height / 2 + tile_size);
 		this.max_y = (int)(Game.current_room.pos.y + Game.current_room.height / 2 - tile_size);
 	}
+	public void get_screen() {
+		this.bounds.width = res_width;
+		this.bounds.height = res_height;
+	}
 	public void move() {
 		//instead of using arctan (which is relatively expensive to compute, try x / (1+x) or better yet (x / (1+x))^3, 
 		//which are the same general shape, but more cost-efficietn
@@ -186,11 +195,6 @@ public class Camera {
 			this.pos.y += (Math.random() * screen_shake_strength * 2 - screen_shake_strength) * this.screen_shake_dir.y;
 			this.screen_shake_count--;
 		}
-	}
-	
-	//LOGIC
-	public void set_position(Vector2 in) {
-		this.pos = new Vector2(in);
 	}
 	
 	//RENDER

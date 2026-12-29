@@ -16,7 +16,7 @@ public class PlayerMovement {
 	public static final double gravity_normal = 0.36, gravity_heavy = 0.6, gravity_light = 0.16;
 	public static final double max_fall_normal = 5.6, max_fall_fast = 9.6, max_fall_slow = 4.0;
 	
-	public static final double air_accel = 0.6, momentum_drag = 0.4; //also decel
+	public static final double air_accel = 0.6, momentum_drag = 0.4, momentum_cap = 15; //also decel
 	public static final double max_x_speed = 2.4;
 	
 	public static final double float_threshold = 1.2;
@@ -25,7 +25,7 @@ public class PlayerMovement {
 	public static final double ground_accel = 1.0; //also decel
 	
 	//jump
-	public static final double jump_force = 5.5, bunny_hop_mult = 1.2;
+	public static final double jump_force = 5.5, bunny_hop_mult = 1.5;
 	public static final int bunny_hop_count = 3, wall_hop_count = 3;
 	
 	//dash
@@ -46,10 +46,10 @@ public class PlayerMovement {
 	public double x_accel = air_accel, momentum_decel = momentum_drag;
 	
 	//jump
-	public int jump_keep = 1, jump_num = jump_keep;
+	public int jump_keep = 1, jump_num = jump_keep, just_jumped = 0;
 	
 	//dash
-	public Vector2 dash_dir;
+	public Vector2 dash_dir, dash_mom = new Vector2();
 	public int dash_keep = 1, dash_num = dash_keep;
 	public int dash_counter = 0;
 	public int dash_cooldown = 0;
@@ -106,6 +106,7 @@ displaced rect: (-142.55720079832, 461.6706041925653) LINE: (-55.6367095600847, 
 		
 		
 		if (this.dash_cooldown > 0) this.dash_cooldown--;
+		if (this.just_jumped > 0) this.just_jumped--;
 		
 		this.wall_slide = this.state instanceof WallSlide;
 	}
@@ -116,7 +117,7 @@ displaced rect: (-142.55720079832, 461.6706041925653) LINE: (-55.6367095600847, 
 		//gravity --> y
 		if (this.player.input.wall_gain_buffer == 0 || !this.player.input.jump)
 			this.player.vel.y -= this.gravity * Game.speed_mult;
-		if (player.vel.y < -this.max_fall) this.player.vel.y = -this.max_fall;
+		if (player.vel.y < -this.max_fall && this.dash_counter == 0) this.player.vel.y = -this.max_fall;
 		
 		//apply x
 		//test this, mayve this is better:
@@ -138,7 +139,7 @@ displaced rect: (-142.55720079832, 461.6706041925653) LINE: (-55.6367095600847, 
 			this.player.vel.x = Utility.move_toward(this.player.vel.x, target, this.x_accel * Game.speed_mult);
 		
 		//scale momentum
-		this.player.momentum.scale_to_length(Math.max(0, this.player.momentum.l() - this.momentum_decel * Game.speed_mult));
+		this.player.momentum.scale_to_length(Math.max(0, Math.min(this.player.momentum.l() - this.momentum_decel * Game.speed_mult, momentum_cap)));
 		
 		//move player
 		this.player.collider.move(Vector2.mult(Vector2.add(this.player.vel, this.player.momentum), Game.speed_mult));
@@ -157,6 +158,7 @@ displaced rect: (-142.55720079832, 461.6706041925653) LINE: (-55.6367095600847, 
 		this.gravity = gravity_normal;
 		this.player.input.jump_buffer = 0;
 		this.jumped = true;
+		this.just_jumped = 4;
 		
 		if (hop) this.player.momentum.x *= bunny_hop_mult;
 	}
@@ -175,6 +177,18 @@ displaced rect: (-142.55720079832, 461.6706041925653) LINE: (-55.6367095600847, 
 	}
 	
 	public void wall_jump(int in) {
+		//vault: still carrying speed into the wall and holding towards it
+		int wall_dir = -in;
+		boolean holding = wall_dir == 1 ? this.player.input.right : this.player.input.left;
+
+		if (holding && this.player.momentum.x * wall_dir > 1) {
+			this.player.vel.set(new Vector2(wall_dir * max_x_speed, wall_jump_force));
+			this.gravity = gravity_normal;
+			this.jumped = true;
+			this.player.input.wall_jump_direction_buffer = 0;
+			return;
+		}
+
 		if (in == -1) {
 			this.player.vel.set(Vector2.mult(Vector2.invert_x(wall_jump_force_dir), wall_jump_force));
 		}
@@ -200,7 +214,7 @@ displaced rect: (-142.55720079832, 461.6706041925653) LINE: (-55.6367095600847, 
 		this.dash_counter = dash_frame_length;
 		this.dash_num--;
 		
-		player.vel.set(Vector2.add(Vector2.mult(this.dash_dir.norm(), dash_length / dash_frame_length), player.momentum));
+		player.vel.set(Vector2.mult(this.dash_dir.norm(), dash_length / dash_frame_length + this.dash_mom.l()));
 		player.input.dash_buffer = 0;
 		
 		Game.cam.screen_shake(this.dash_dir);
@@ -210,7 +224,9 @@ displaced rect: (-142.55720079832, 461.6706041925653) LINE: (-55.6367095600847, 
 	public Vector2 get_dash_dir() {
 		Vector2 temp = this.player.input.face_dir;
 
-		if (this.player.diag_dash_unlock && temp.y > 0) return new Vector2(this.player.input.last_dir * 0.71, 0.71);
+		if (this.player.diag_dash_unlock && temp.y != 0) {
+			return new Vector2(this.player.input.last_dir * 0.71, Math.signum (temp.y) * 0.71);
+		}
 		return new Vector2(this.player.input.last_dir, 0);
 	}
 	
@@ -273,7 +289,7 @@ displaced rect: (-142.55720079832, 461.6706041925653) LINE: (-55.6367095600847, 
 				player.movement.set_state(new Air());
 				return;
 			}
-			if (!player.collider.col) {
+			if (!player.collider.col_down) {
 				player.movement.set_state(new Air());
 				return;
 			}
@@ -326,7 +342,7 @@ displaced rect: (-142.55720079832, 461.6706041925653) LINE: (-55.6367095600847, 
 				//jump
 				if (player.collider.ground_coyote > 0) {
 					if (player.movement.jump_num > 0) {
-						player.movement.jump(player.collider.frames_grounded < bunny_hop_count);
+						player.movement.jump(false);
 					}
 				} //else if (player.collider.ground_coyote == 0) player.movement.jump_num = 0;
 				
@@ -364,8 +380,8 @@ displaced rect: (-142.55720079832, 461.6706041925653) LINE: (-55.6367095600847, 
 			//when dashing, all conditions conserved
 			player.movement.gravity = 0;
 			player.movement.x_accel = 0;
+			player.movement.dash_mom.set(player.momentum);
 			player.momentum.set(Vector2.zero);
-			//player.movement.momentum_decel = 0;
 			
 			//set velocity to zero when deciding direction
 			player.vel.set(Vector2.zero);
