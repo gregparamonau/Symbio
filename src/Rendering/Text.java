@@ -35,14 +35,14 @@ public class Text {
 	public static Color font_color = Color.red;
 	
 	//draw logic
-	public static void draw_string(Graphics g, JPanel pane, double xin, double yin, String location, String in, Rectangle bounds, int padding) {
+	public static void draw_string(Graphics g, double xin, double yin, String location, String in, Rectangle bounds, int padding) {
 		
 		if (in == null) return;
 		
-		bounds.draw(g, pane, xin, yin, location, false);
+		bounds.draw(g, xin, yin, false);
 		String[] sep = Utility.separate((in + " ").toLowerCase());
 		
-		Vector2 conv_pos = Vector2.converted_pos(bounds.pos, pane, xin, yin, location);
+		Vector2 conv_pos = Vector2.converted_pos(bounds.pos, xin, yin);
 		Rectangle conv = new Rectangle(conv_pos.x, conv_pos.y, bounds.width, bounds.height);
 		
 		Vector2 place = new Vector2((int)(conv.pos.x - conv.width / 2 + padding), (int)(conv.pos.y - conv.height / 2 + padding));
@@ -53,7 +53,7 @@ public class Text {
 			}
 			
 			for (int y = 0; y<sep[x].length(); y++) {
-				g.drawImage(symbio_font[char_match(sep[x].charAt(y))].getScaledInstance(text_width * (location.equals("edit") ? EDIT_MULT : 1), text_height * (location.equals("edit") ? EDIT_MULT : 1), Image.SCALE_DEFAULT), (int)place.x, (int)place.y, Start.pane);
+				g.drawImage(symbio_font[char_match(sep[x].charAt(y))].getScaledInstance(text_width * (location.equals("edit") ? EDIT_MULT : 1), text_height * (location.equals("edit") ? EDIT_MULT : 1), Image.SCALE_DEFAULT), (int)place.x, (int)place.y, null);
 				place.x += (text_width + h_spacing) * (location.equals("edit") ? EDIT_MULT : 1);
 			}
 			place.x += (text_width + h_spacing) * (location.equals("edit") ? EDIT_MULT : 1);

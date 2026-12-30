@@ -88,18 +88,18 @@ public class Circle extends GameObject{
 	}
 	
 	//graphics & rendering
-	public void draw_object(Graphics g, JPanel pane, double xin, double yin, String location) {
+	public void draw_object(Graphics g, double xin, double yin, String location) {
 		if (location.equals("edit")) {
-			this.draw(g, pane, xin, yin, location);
-			this.draw_border(g, pane, xin, yin, location);
-			this.draw_nodes(g, pane, xin, yin, location);
+			this.draw(g, xin, yin);
+			this.draw_border(g, xin, yin);
+			this.draw_nodes(g, xin, yin);
 			//this.nodes[0].draw_node(g, pane, xin, yin, location, Color.magenta);
 			//this.nodes[1].draw_node(g, pane, xin, yin, location, Color.magenta);
 		}
 		if (location.equals("game")) {
 			//this.draw(g, pane, xin, yin, location);
-			this.draw_with_sprite(g, pane, xin, yin, this.sprite, location);
-			if (Game.debug_mode) this.draw_border(g, pane, xin, yin, location);
+			this.draw_with_sprite(g, xin, yin, this.sprite);
+			if (Game.debug_mode) this.draw_border(g, xin, yin);
 		}
 	}
 
@@ -116,17 +116,14 @@ public class Circle extends GameObject{
 		
 		g.fillOval((int)(temp_pos.x - this.width / 2), (int)(temp_pos.y - this.height / 2), (int)this.width, (int)this.height);
 	}
-	public boolean on_screen(Vector2 cam_pos) {
-		return Rectangle.intersect_circle(new Rectangle(cam_pos.x, cam_pos.y, Start.pane.getWidth() / Camera.pixel_size, Start.pane.getHeight() / Camera.pixel_size), this.pos, this.radius);
-	}
 	
-	public void draw(Graphics g, JPanel in, double xin, double yin, String location) {	
+	public void draw(Graphics g, double xin, double yin) {	
 		g.setColor(this.fill);
-		g.fillOval((int)(Vector2.converted_pos(this.pos, in, xin, yin, location).x - this.radius), (int)(Vector2.converted_pos(this.pos, in, xin, yin, location).y - this.radius), (int)(this.radius * 2), (int)(this.radius * 2));
+		g.fillOval((int)(Vector2.converted_pos(this.pos, xin, yin).x - this.radius), (int)(Vector2.converted_pos(this.pos, xin, yin).y - this.radius), (int)(this.radius * 2), (int)(this.radius * 2));
 	}
-	public void draw_border(Graphics g, JPanel in, double xin, double yin, String location) {
+	public void draw_border(Graphics g, double xin, double yin) {
 		g.setColor(Color.magenta);
-		g.drawOval((int)(Vector2.converted_pos(this.pos, in, xin, yin, location).x - this.radius), (int)(Vector2.converted_pos(this.pos, in, xin, yin, location).y - this.radius), (int)(this.radius * 2), (int)(this.radius * 2));
+		g.drawOval((int)(Vector2.converted_pos(this.pos, xin, yin).x - this.radius), (int)(Vector2.converted_pos(this.pos, xin, yin).y - this.radius), (int)(this.radius * 2), (int)(this.radius * 2));
 	}
 	
 	

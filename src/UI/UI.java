@@ -1,7 +1,6 @@
 package UI;
 
 import java.awt.Color;
-import java.awt.Cursor;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.MouseInfo;
@@ -17,11 +16,9 @@ import javax.imageio.ImageIO;
 import LevelEdit.LevelEditor;
 import Logic.Vector2;
 import Logic.Collision.Rectangle;
-import Logic.Utilities.Utility;
 import Main.Game;
 import Main.Start;
 import Rendering.Camera;
-import Rendering.Text;
 
 public class UI {
 	//logic
@@ -61,14 +58,14 @@ public class UI {
 		Start.count = 0;
 		do {
 			long a = System.currentTimeMillis();
-			current_mouse_pos = convert_mouse_pos(current_mouse_pos(), Start.cam.pos);
+			// current_mouse_pos = convert_mouse_pos(current_mouse_pos(), Start.cam.pos);
 			
 			hovering();
 			//for (int x = 0; x<buttons.length; x++) buttons[x].on_button(current_mouse_pos);
 			
 			//draw & update script
 			draw_main(Start.gs[Start.count % 2]);
-			Start.pane.repaint();
+			Game.paint_frame();
 			//Start.g.drawImage(Start.op.filter(Start.imgs[Start.count % 2], null), 0, 0, Start.pane);
 			Start.count++;
 			
@@ -78,7 +75,8 @@ public class UI {
 			
 		}while(in_main_menu);
 		
-		Start.frame.removeMouseListener(mouse_listener);
+		//TODO: remember
+		// Start.frame.removeMouseListener(mouse_listener);
 		
 		if (Start.choice == 0) {
 			Start.in_game = true;
@@ -87,7 +85,7 @@ public class UI {
 		}
 		if (Start.choice == 1) {
 			Camera.pixel_size = Camera.pixel_size_edit;
-			Start.pane.setSize(Start.pane.getWidth() * Camera.tile_size * 200, 200 * Start.pane.getHeight() * Camera.tile_size);
+			// Start.pane.setSize(Start.pane.getWidth() * Camera.tile_size * 200, 200 * Start.pane.getHeight() * Camera.tile_size);
 			
 			LevelEditor.level_editor();
 		}
@@ -108,34 +106,34 @@ public class UI {
 		pause_init();
 	}
 	public static void update_pause_menu() {
-		current_mouse_pos = convert_mouse_pos(current_mouse_pos(), Game.cam.pos);
+		// current_mouse_pos = convert_mouse_pos(current_mouse_pos(), Start.cam.pos);
 	}
 	public static void end_pause_menu() {
-		Start.frame.removeMouseListener(mouse_listener);
+		// Start.frame.removeMouseListener(mouse_listener);
 		
 		in_pause_menu = false;
 	}
 	
 	//visual
 	public static void draw_main(Graphics g) {
-		new Rectangle(0, 0, 0, 0).draw_with_sprite(g, Start.pane, Start.cam.pos.x, Start.cam.pos.y, Start.cam.back, "game");
+		new Rectangle(0, 0, 0, 0).draw_with_sprite(g, Start.cam.pos.x, Start.cam.pos.y, Start.cam.back);
 		//TODO: draw background
 		
-		new Rectangle(title_offset.x, title_offset.y, 0, 0).draw_with_sprite(g, Start.pane, Start.cam.pos.x, Start.cam.pos.y, title, "game");
+		new Rectangle(title_offset.x, title_offset.y, 0, 0).draw_with_sprite(g, Start.cam.pos.x, Start.cam.pos.y, title);
 		
-		for (int x = 0; x<buttons.length; x++) buttons[x].draw_button(g, Start.pane, Start.cam.pos.x, Start.cam.pos.y, "game");
+		for (int x = 0; x<buttons.length; x++) buttons[x].draw_button(g, Start.cam.pos.x, Start.cam.pos.y, "game");
 		
 		if (!cursor_hover_state) {
-			new Rectangle(current_mouse_pos.x + 4, current_mouse_pos.y - 4, 0, 0).draw_with_sprite(g, Start.pane, Start.cam.pos.x, Start.cam.pos.y, cursor, "game");
+			new Rectangle(current_mouse_pos.x + 4, current_mouse_pos.y - 4, 0, 0).draw_with_sprite(g, Start.cam.pos.x, Start.cam.pos.y, cursor);
 		}
 		if (cursor_hover_state) {
-			new Rectangle(current_mouse_pos.x + 4, current_mouse_pos.y - 4, 0, 0).draw_with_sprite(g, Start.pane, Start.cam.pos.x, Start.cam.pos.y, cursor_hover, "game");
+			new Rectangle(current_mouse_pos.x + 4, current_mouse_pos.y - 4, 0, 0).draw_with_sprite(g, Start.cam.pos.x, Start.cam.pos.y, cursor_hover);
 		}
 		
 		
-		new Rectangle(0, 0, 0, 0).draw_with_sprite(g, Start.pane, Start.cam.pos.x, Start.cam.pos.y, rotateImageByDegrees(title, (System.currentTimeMillis() % 5000) / 5000.0 * 360), "game");
+		new Rectangle(0, 0, 0, 0).draw_with_sprite(g, Start.cam.pos.x, Start.cam.pos.y, rotateImageByDegrees(title, (System.currentTimeMillis() % 5000) / 5000.0 * 360));
 		
-		//current_mouse_pos.draw_node(g, Start.pane, Start.cam.pos.x, Start.cam.pos.y, "game", Color.green);
+		//current_mouse_pos.draw_node(g, Start.cam.pos.x, Start.cam.pos.y, Color.green);
 		
 		//TODO: draw title screen + other text
 	}
@@ -175,22 +173,22 @@ public class UI {
 		g.setColor(new Color(39, 65, 86, 192));
 		g.fillRect(0, 0, Camera.res_width, Camera.res_height + 2);
 		
-		for (int x = 0; x<buttons.length; x++) buttons[x].draw_button(g, Start.pane, Game.cam.pos.x, Game.cam.pos.y, "game");
+		for (int x = 0; x<buttons.length; x++) buttons[x].draw_button(g, Start.cam.pos.x, Start.cam.pos.y, "game");
 		
 		if (!cursor_hover_state) {
-			new Rectangle(current_mouse_pos.x + 4, current_mouse_pos.y - 4, 0, 0).draw_with_sprite(g, Start.pane, Game.cam.pos.x, Game.cam.pos.y, cursor, "game");
+			new Rectangle(current_mouse_pos.x + 4, current_mouse_pos.y - 4, 0, 0).draw_with_sprite(g, Start.cam.pos.x, Start.cam.pos.y, cursor);
 		}
 		if (cursor_hover_state) {
-			new Rectangle(current_mouse_pos.x + 4, current_mouse_pos.y - 4, 0, 0).draw_with_sprite(g, Start.pane, Game.cam.pos.x, Game.cam.pos.y, cursor_hover, "game");
+			new Rectangle(current_mouse_pos.x + 4, current_mouse_pos.y - 4, 0, 0).draw_with_sprite(g, Start.cam.pos.x, Start.cam.pos.y, cursor_hover);
 		}
 		
-		//current_mouse_pos.draw_node(g, Start.pane, Game.cam.pos.x, Game.cam.pos.y, "game", Color.red);
+		//current_mouse_pos.draw_node(g, Start.cam.pos.x, Start.cam.pos.y, Color.red);
 	}
 	
 	//start assets
 	public static void main_init() {
 		start_sprites();
-		start_mouse_listener();
+		// start_mouse_listener();
 		corner_offset = new Vector2(-Camera.res_width / 2 + padding, Camera.res_height / 2 - padding);
 		title_offset = new Vector2(corner_offset.x + title.getWidth() / 2, corner_offset.y - title.getHeight() / 2);
 		
@@ -204,55 +202,55 @@ public class UI {
 	}
 	public static void pause_init() {
 		start_sprites();
-		start_mouse_listener();
-		corner_offset = new Vector2(Game.cam.pos.x - Camera.res_width / 2 + padding, Game.cam.pos.y + Camera.res_height / 2 - padding);
+		// start_mouse_listener();
+		corner_offset = new Vector2(Start.cam.pos.x - Camera.res_width / 2 + padding, Start.cam.pos.y + Camera.res_height / 2 - padding);
 		title_offset = new Vector2(corner_offset.x + title.getWidth() / 2, corner_offset.y - title.getHeight() / 2);
 		
 		//pause menu setup
 		buttons = new Button[] {
-				new Button(Game.cam.pos.x, Game.cam.pos.y + button_dimensions.y + button_spacing, button_dimensions.x, button_dimensions.y, "play ", Button::pause_play_function),
-				new Button(Game.cam.pos.x, Game.cam.pos.y + 0, button_dimensions.x, button_dimensions.y, "options ", Button::pause_options_function),
-				new Button(Game.cam.pos.x, Game.cam.pos.y - button_dimensions.y - button_spacing, button_dimensions.x, button_dimensions.y, "quit ", Button::pause_quit_function)
+				new Button(Start.cam.pos.x, Start.cam.pos.y + button_dimensions.y + button_spacing, button_dimensions.x, button_dimensions.y, "play ", Button::pause_play_function),
+				new Button(Start.cam.pos.x, Start.cam.pos.y + 0, button_dimensions.x, button_dimensions.y, "options ", Button::pause_options_function),
+				new Button(Start.cam.pos.x, Start.cam.pos.y - button_dimensions.y - button_spacing, button_dimensions.x, button_dimensions.y, "quit ", Button::pause_quit_function)
 		};
 	}
-	public static void start_mouse_listener() {
-		mouse_listener = new MouseListener() {
+	// public static void start_mouse_listener() {
+	// 	mouse_listener = new MouseListener() {
 
-			@Override
-			public void mouseClicked(MouseEvent e) {}
+	// 		@Override
+	// 		public void mouseClicked(MouseEvent e) {}
 
-			@Override
-			public void mousePressed(MouseEvent e) {
+	// 		@Override
+	// 		public void mousePressed(MouseEvent e) {
 				
-				if (e.getButton() == 3) System.exit(0);
-				//code here
-				for (int x = 0; x<buttons.length; x++) buttons[x].button_clicked(current_mouse_pos);
-			}
+	// 			if (e.getButton() == 3) System.exit(0);
+	// 			//code here
+	// 			for (int x = 0; x<buttons.length; x++) buttons[x].button_clicked(current_mouse_pos);
+	// 		}
 
-			@Override
-			public void mouseReleased(MouseEvent e) {
-				//code here
-			}
+	// 		@Override
+	// 		public void mouseReleased(MouseEvent e) {
+	// 			//code here
+	// 		}
 
-			@Override
-			public void mouseEntered(MouseEvent e) {
-				//removing cursor
-				Start.frame.setCursor(Start.frame.getToolkit().createCustomCursor(new BufferedImage(1, 1, BufferedImage.TYPE_INT_ARGB), new Point(), ""));
-			}
+	// 		@Override
+	// 		public void mouseEntered(MouseEvent e) {
+	// 			//removing cursor
+	// 			Start.frame.setCursor(Start.frame.getToolkit().createCustomCursor(new BufferedImage(1, 1, BufferedImage.TYPE_INT_ARGB), new Point(), ""));
+	// 		}
 
-			@Override
-			public void mouseExited(MouseEvent e) {}
+	// 		@Override
+	// 		public void mouseExited(MouseEvent e) {}
 			
-		};
+	// 	};
 		
-		Start.frame.addMouseListener(mouse_listener);
-	}
-	public static Vector2 current_mouse_pos() {
-		return new Vector2(MouseInfo.getPointerInfo().getLocation().getX() - Start.frame.getLocationOnScreen().getX(), MouseInfo.getPointerInfo().getLocation().getY() - Start.frame.getLocationOnScreen().getY() - Start.frame.getInsets().top);
-	}
+	// 	Start.frame.addMouseListener(mouse_listener);
+	// }
+	// public static Vector2 current_mouse_pos() {
+	// 	return new Vector2(MouseInfo.getPointerInfo().getLocation().getX() - Start.frame.getLocationOnScreen().getX(), MouseInfo.getPointerInfo().getLocation().getY() - Start.frame.getLocationOnScreen().getY() - Start.frame.getInsets().top);
+	// }
 	public static Vector2 convert_mouse_pos(Vector2 in, Vector2 pos) {
-		return new Vector2(pos.x - (Start.pane.getWidth() / 2 - in.x) / Camera.pixel_size, pos.y - (in.y - Start.pane.getHeight() / 2) / Camera.pixel_size);
-		//return new Vector2((int)(Game.cam.pos.x + in.x - Game.pane.getWidth()/2) / Camera.pixel_size, (int)(Game.pane.getHeight()/2 + Game.cam.pos.y - in.y) / Camera.pixel_size);
+		return new Vector2(pos.x - (Start.mode.width() / 2 - in.x) / Camera.pixel_size, pos.y - (in.y - Start.mode.height() / 2) / Camera.pixel_size);
+		//return new Vector2((int)(Start.cam.pos.x + in.x - Game.pane.getWidth()/2) / Camera.pixel_size, (int)(Game.pane.getHeight()/2 + Start.cam.pos.y - in.y) / Camera.pixel_size);
 	}
 	
 	public static void start_sprites() {

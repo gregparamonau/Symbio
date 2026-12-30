@@ -101,19 +101,19 @@ public class Slope extends GameObject{
 	}
 	
 	//rendering
-	public void draw_object(Graphics g, JPanel pane, double xin, double yin, String location) {
+	public void draw_object(Graphics g, double xin, double yin, String location) {
 		//draw_object(Graphics g, JPanel pane, double xin, double yin, String location)
 		if (location.equals("edit")) {
-			this.draw(g, pane, xin, yin, location, true);
-			new Line(this.a, this.b).draw_line(g, Color.magenta, pane, xin, yin, location, true);
-			this.a.draw_node(g, pane, xin, yin, location, Color.green);
-			this.b.draw_node(g, pane, xin, yin, location, Color.red);
+			this.draw(g, xin, yin, true);
+			new Line(this.a, this.b).draw_line(g, Color.magenta, xin, yin, true);
+			this.a.draw_node(g, xin, yin, Color.green);
+			this.b.draw_node(g, xin, yin, Color.red);
 		}
 		if (location.equals("game")) {
-			new Rectangle((this.a.x + this.b.x) / 2, (this.a.y + this.b.y) / 2, 0, 0).draw_with_sprite(g, pane, xin, yin, this.sprite, location);
+			new Rectangle((this.a.x + this.b.x) / 2, (this.a.y + this.b.y) / 2, 0, 0).draw_with_sprite(g, xin, yin, this.sprite);
 			if (Game.debug_mode)  {
-				new Line(this.a, this.b).draw_line(g, Color.magenta, pane, xin, yin, location, true);
-				this.draw_border(g, pane, xin, yin, location);
+				new Line(this.a, this.b).draw_line(g, Color.magenta, xin, yin, true);
+				this.draw_border(g, xin, yin);
 			}			
 		}
 	}
@@ -132,10 +132,6 @@ public class Slope extends GameObject{
 		};
 		
 		g.fillPolygon(x_poss, y_poss, 3);
-	}
-	
-	public boolean on_screen(Vector2 cam_pos) {
-		return Rectangle.intersect(new Rectangle(cam_pos.x, cam_pos.y, Start.pane.getWidth() / Camera.pixel_size, Start.pane.getHeight() / Camera.pixel_size), new Rectangle((this.a.x + this.b.x) / 2, (this.a.y + this.b.y) / 2, Math.abs(this.a.x - this.b.x), Math.abs(this.a.y - this.b.y)));
 	}
 	
 	public boolean vis_intersect(Rectangle in) {

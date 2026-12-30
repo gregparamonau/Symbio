@@ -75,9 +75,9 @@ public class Button extends Rectangle{
 	}
 	
 	//visual
-	public void draw_button(Graphics g, JPanel pane, double xin, double yin, String location) {
-		this.draw(g, pane, xin, yin, location, false);		
-		Text.draw_string(g, pane, xin, yin, location, this.text, this, padding);
+	public void draw_button(Graphics g, double xin, double yin, String location) {
+		this.draw(g, xin, yin, false);		
+		Text.draw_string(g, xin, yin, location, this.text, this, padding);
 	}
 	
 	//logic

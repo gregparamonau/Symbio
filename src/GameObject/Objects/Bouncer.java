@@ -20,6 +20,7 @@ import Main.Game;
 import Player.Player;
 import Player.PlayerMovement;
 import Rendering.Camera;
+import Rendering.Text;
 
 public class Bouncer extends GameObject{
 	public Vector2 dir;
@@ -132,16 +133,16 @@ public class Bouncer extends GameObject{
 			e.printStackTrace();
 		}
 	}
-	public void draw_object(Graphics g, JPanel pane, double xin, double yin, String location) {
+	public void draw_object(Graphics g, double xin, double yin, String location) {
 		if (location.equals("game")) {
 			//this.draw(g, pane, xin, yin, location);
-			this.draw_with_sprite(g, pane, xin, yin, this.sprite, location);
+			this.draw_with_sprite(g, xin, yin, this.sprite);
 			if (Game.debug_mode) {
-				g.setColor(Color.white);
-				g.drawString(this.id + "", (int)(this.pos.x + pane.getWidth()/2 - xin), (int)(pane.getHeight() - (this.pos.y - yin + pane.getHeight()/2)));
-				this.draw_border(g, pane, xin, yin, location);
+
+				Text.draw_string(g, xin, yin, location, this.id + "", this, 0);
+				this.draw_border(g, xin, yin);
 			}
 		}
-		if (location.equals("edit")) this.draw(g, pane, xin, yin, location, true);
+		if (location.equals("edit")) this.draw(g, xin, yin, true);
 	}
 }

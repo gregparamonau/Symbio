@@ -11,7 +11,10 @@ public class SBTerrainEdit extends SBTerrain{
 	}
 
 	public static GameObject get_obj(String[] in, int id) {
-		return new SBTerrainEdit(Double.parseDouble(in[1]), Double.parseDouble(in[2]), Double.parseDouble(in[3]), id);
+		SBTerrainEdit out = new SBTerrainEdit(Double.parseDouble(in[1]), Double.parseDouble(in[2]), Double.parseDouble(in[3]), id);
+		if (in.length > 4 && in[4].endsWith(".txt")) out.file = in[4];
+		if (in.length > 5) out.color = in[5];
+		return out;
 	}
 	
 	public static GameObject default_object(Vector2 loc) {

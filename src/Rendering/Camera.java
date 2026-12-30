@@ -21,6 +21,8 @@ import Player.Player;
 import Player.PlayerRender;
 
 public class Camera {
+	public GPU gpu;
+
 	public Rectangle bounds = new Rectangle();
 	public Vector2 pos = new Vector2(), last_pos = new Vector2();
 	int max_x, min_x, max_y, min_y;
@@ -32,7 +34,7 @@ public class Camera {
 	public static Vector2 HUD_offset;
 	public Animation health_sprite;
 	
-	public static final double pixel_size_game = 5, pixel_size_edit = 4;
+	public static final double pixel_size_game = 5, pixel_size_edit = 5;
 	
 	public static final int tile_size = 8;
 	public static double pixel_size = pixel_size_game;
@@ -59,31 +61,31 @@ public class Camera {
 		this.draw_background(g);
 		//this.draw_grid(g);
 		
-		for (int x = 0; x<Game.current_room.objects.length; x++) if (Game.current_room.objects[x] instanceof SBTerrain) Game.current_room.objects[x].draw_object(g, Start.pane, this.pos.x, this.pos.y, "game");
+		for (int x = 0; x<Game.current_room.objects.length; x++) if (Game.current_room.objects[x] instanceof SBTerrain) Game.current_room.objects[x].draw_object(g, this.pos.x, this.pos.y, "game");
 		
-		Game.player.render.draw_player(g, Start.pane, this.pos.x, this.pos.y, "game");
+		Game.player.render.draw_player(g, this.pos.x, this.pos.y);
 		
-		for (int x = 0; x<Game.current_room.enemies.length; x++) Game.current_room.enemies[x].draw_enemy(g, Start.pane, this.pos.x, this.pos.y, "game");
+		for (int x = 0; x<Game.current_room.enemies.length; x++) Game.current_room.enemies[x].draw_enemy(g, this.pos.x, this.pos.y);
 		
 		for (int x = 0; x<Game.current_room.objects.length; x++) {
 			if (Game.current_room.objects[x] instanceof SBTerrain) continue;
-			Game.current_room.objects[x].draw_object(g, Start.pane, this.pos.x, this.pos.y, "game");
+			Game.current_room.objects[x].draw_object(g, this.pos.x, this.pos.y, "game");
 			if (Game.current_room.objects[x].pol != null) 
 				Game.current_room.objects[x].pol.draw(g);
 		}
 
-		Text.draw_string(g, Start.pane, this.pos.x, this.pos.y, "game", "DT: " + delta_time, new Rectangle(Game.player.pos.x + 80, Game.player.pos.y + 60, 40, 10), 0);
+		Text.draw_string(g, this.pos.x, this.pos.y, "game", "DT: " + delta_time, new Rectangle(Game.player.pos.x + 80, Game.player.pos.y + 60, 40, 10), 0);
 		
 		
 		if (Game.debug_mode) {
-			for (int x = 0; x<Game.current_room.objects.length; x++) Game.current_room.objects[x].draw_border(g, Start.pane, this.pos.x, this.pos.y, "game");
-			new Vector2(Game.player.combat.respawn_point).draw_node(g, Start.pane, this.pos.x, this.pos.y, "game", Color.green);
+			for (int x = 0; x<Game.current_room.objects.length; x++) Game.current_room.objects[x].draw_border(g, this.pos.x, this.pos.y);
+			new Vector2(Game.player.combat.respawn_point).draw_node(g, this.pos.x, this.pos.y, Color.green);
 			
-			new Line(Game.player.pos, Vector2.add(Game.player.pos, Vector2.mult(Game.player.vel, 5))).draw_line(g, Color.red, Start.pane, this.pos.x, this.pos.y, "game", false);
-			new Line(Game.player.pos, Vector2.add(Game.player.pos, Vector2.mult(Game.player.momentum, 5))).draw_line(g, Color.green, Start.pane, this.pos.x, this.pos.y, "game", false);
-			new Line(Game.player.pos, Vector2.add(Vector2.add(Game.player.pos, Vector2.mult(Game.player.momentum, 5)), Vector2.mult(Game.player.vel, 5))).draw_line(g, Color.blue, Start.pane, this.pos.x, this.pos.y, "game", false);
+			new Line(Game.player.pos, Vector2.add(Game.player.pos, Vector2.mult(Game.player.vel, 5))).draw_line(g, Color.red, this.pos.x, this.pos.y, false);
+			new Line(Game.player.pos, Vector2.add(Game.player.pos, Vector2.mult(Game.player.momentum, 5))).draw_line(g, Color.green, this.pos.x, this.pos.y, false);
+			new Line(Game.player.pos, Vector2.add(Vector2.add(Game.player.pos, Vector2.mult(Game.player.momentum, 5)), Vector2.mult(Game.player.vel, 5))).draw_line(g, Color.blue, this.pos.x, this.pos.y, false);
 			
-			Game.player.draw_border(g, Start.pane, this.pos.x, this.pos.y, "game");
+			Game.player.draw_border(g, this.pos.x, this.pos.y);
 			
 			draw_debug_menu(g, delta_time, Game.player);
 
@@ -101,17 +103,18 @@ public class Camera {
 	public void draw_background(Graphics g) {
 		
 		//rework parallax please, to include sprites and background objects, not just tiling background
-		new Rectangle(this.pos.x, this.pos.y, res_width, res_height).draw_with_sprite(g, Start.pane, this.pos.x, this.pos.y, back, "game");
+		new Rectangle(this.pos.x, this.pos.y, res_width, res_height).draw_with_sprite(g, this.pos.x, this.pos.y, back);
 		for (int x = 0; x<this.parallax.length; x++) {
 			Rectangle temp = new Rectangle(this.pos.x * (1 - 0.05 * (x + 1)), this.pos.y * (1 - 0.025 * (x + 1)) - this.back.getHeight()/2 + this.parallax[x].getHeight()/2, this.parallax[x].getWidth(), this.parallax[x].getHeight());
 			
-			while (!Utility.on_screen(temp, this.pos)) temp.pos.x += Utility.sign(this.pos.x - temp.pos.x) * this.parallax[x].getWidth();
+			while (Math.abs(temp.pos.x - this.pos.x) > temp.width / 2) 
+				temp.pos.x += Utility.sign(this.pos.x - temp.pos.x) * this.parallax[x].getWidth();
 			
-			temp.draw_with_sprite(g, Start.pane, this.pos.x, this.pos.y, this.parallax[x], "game");
+			temp.draw_with_sprite(g, this.pos.x, this.pos.y, this.parallax[x]);
 			
 			temp.pos.x += Utility.sign(this.pos.x - temp.pos.x) * this.parallax[x].getWidth();
 			
-			temp.draw_with_sprite(g, Start.pane, this.pos.x, this.pos.y, this.parallax[x], "game");
+			temp.draw_with_sprite(g, this.pos.x, this.pos.y, this.parallax[x]);
 		}
 	}
 	public void draw_animations(Graphics g) {
@@ -121,17 +124,17 @@ public class Camera {
 	}
 	public void draw_HUD(Graphics g) {
 		for (int x = 0; x<Game.player.combat.health; x++) {
-			new Rectangle(HUD_offset.x + this.pos.x + (x * 2 + 1) * tile_size, HUD_offset.y + this.pos.y - tile_size, 0, 0).draw_with_sprite(g, Start.pane, this.pos.x, this.pos.y, Animation.global_sprites[this.health_sprite.index_start][0], "game");
+			new Rectangle(HUD_offset.x + this.pos.x + (x * 2 + 1) * tile_size, HUD_offset.y + this.pos.y - tile_size, 0, 0).draw_with_sprite(g, this.pos.x, this.pos.y, Animation.global_sprites[this.health_sprite.index_start][0]);
 		}
 	}
-	public void draw_grid(Graphics g) {
-		g.setColor(Color.black);
-		for (int x = -1; x<Start.pane.getWidth()/this.back.getWidth(Start.pane) + 2; x++) {
-			for (int y = -1; y<Start.pane.getHeight()/this.back.getHeight(Start.pane) + 1; y++) {
-				g.drawImage(this.back, (int)(x * this.back.getWidth(Start.pane) - this.pos.x % this.back.getWidth(Start.pane)), (int)(y * this.back.getHeight(Start.pane) + this.pos.y % this.back.getHeight(Start.pane)), Start.pane);
-			}
-		}
-	}
+	// public void draw_grid(Graphics g) {
+	// 	g.setColor(Color.black);
+	// 	for (int x = -1; x<Start.pane.getWidth()/this.back.getWidth(Start.pane) + 2; x++) {
+	// 		for (int y = -1; y<Start.pane.getHeight()/this.back.getHeight(Start.pane) + 1; y++) {
+	// 			g.drawImage(this.back, (int)(x * this.back.getWidth(Start.pane) - this.pos.x % this.back.getWidth(Start.pane)), (int)(y * this.back.getHeight(Start.pane) + this.pos.y % this.back.getHeight(Start.pane)), Start.pane);
+	// 		}
+	// 	}
+	// }
 	public void draw_debug_menu(Graphics2D g, int delta_time, Player in) {
 		int width = 12;
 		
@@ -173,15 +176,15 @@ public class Camera {
 		double ly = 2 / Math.PI * Math.atan(Math.abs(this.pos.y - Game.player.pos.y) / res_height * 2);
 		
 
-		this.pos.x = Utility.clamp(lx * Game.player.pos.x + (1 - lx) * this.pos.x, this.min_x + Start.pane.getWidth() / 2 / Camera.pixel_size, this.max_x - Start.pane.getWidth() / 2 / Camera.pixel_size);
-		this.pos.y = Utility.clamp(ly * Game.player.pos.y + (1 - ly) * this.pos.y, this.min_y + Start.pane.getHeight() / 2 / Camera.pixel_size, this.max_y - Start.pane.getHeight() / 2 / Camera.pixel_size);
+		this.pos.x = Utility.clamp(lx * Game.player.pos.x + (1 - lx) * this.pos.x, this.min_x + res_width / 2, this.max_x - res_width / 2);
+		this.pos.y = Utility.clamp(ly * Game.player.pos.y + (1 - ly) * this.pos.y, this.min_y + res_height / 2, this.max_y - res_height / 2);
 		
 		//this.pos.x = (int)Utility.clamp(Utility.move_toward(this.pos.x, Game.player.pos.x, (int)Utility.clamp(Math.abs(this.pos.x - (Game.player.pos.x))/10, 1, 100000)), this.min_x + Start.pane.getWidth() / 2 / Camera.pixel_size, this.max_x - Start.pane.getWidth() / 2 / Camera.pixel_size);
 		//this.pos.y = (int)Utility.clamp(Utility.move_toward(this.pos.y, Game.player.pos.y, (int)Utility.clamp(Math.abs(this.pos.y - Game.player.pos.y)/10, 1, 100000)), this.min_y + Start.pane.getHeight() / 2 / Camera.pixel_size, this.max_y - Start.pane.getHeight() / 2 / Camera.pixel_size);
 
 		
-		if (this.max_x - this.min_x < Start.pane.getWidth() / pixel_size) this.pos.x = (this.max_x + this.min_x)/2;
-		if (this.max_y - this.min_y < Start.pane.getHeight() / pixel_size) this.pos.y = (this.max_y + this.min_y)/2;
+		if (this.max_x - this.min_x < res_width) this.pos.x = (this.max_x + this.min_x)/2;
+		if (this.max_y - this.min_y < res_height) this.pos.y = (this.max_y + this.min_y)/2;
 		if (this.screen_shake_count > 0) this.screen_shake(new Vector2(0, 0));
 	}
 	public void screen_shake(Vector2 in) {

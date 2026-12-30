@@ -1,5 +1,11 @@
 package Main;
 
+import static org.lwjgl.glfw.GLFW.GLFW_PRESS;
+import static org.lwjgl.glfw.GLFW.GLFW_RELEASE;
+import static org.lwjgl.glfw.GLFW.glfwPollEvents;
+import static org.lwjgl.glfw.GLFW.glfwSetKeyCallback;
+import static org.lwjgl.glfw.GLFW.glfwSwapBuffers;
+
 import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
@@ -30,7 +36,7 @@ import UI.UI;
 
 public class Game {	
 	public static Player player = new Player();
-	public static Camera cam = new Camera(0, 0);
+	// public static Camera cam = new Camera(0, 0);
 	public static Room current_room = new Room();
 	public static double speed_mult = 0.7; //fix this to some number which is satisfying yet fast enough for good combat
 	public static int frame_rate = 60;
@@ -63,13 +69,13 @@ public class Game {
 			if (UI.in_pause_menu) {
 				
 				long a = System.currentTimeMillis();
-				cam.draw_view(Start.gs[Start.count % 2], 0);
+				Start.cam.draw_view(Start.gs[Start.count % 2], 0);
 				
 				UI.draw_pause(Start.gs[Start.count%2]);
 				
 				UI.hovering();
 				
-				Start.pane.repaint();
+				paint_frame();
 				//Start.g.drawImage(Start.op.filter(Start.imgs[Start.count % 2], null), 0, 0, Start.pane);
 				
 				UI.update_pause_menu();
@@ -89,8 +95,7 @@ public class Game {
 			
 			if (hit_stop == 0) {
 				//draws previously rendered image to screen
-				Start.pane.repaint();
-
+				paint_frame();
 				//Start.g.drawImage(Start.op.filter(Start.imgs[(count+1)%2], null), 0, 0, Start.pane);
 				
 				//updates plat_ents & player
@@ -105,11 +110,11 @@ public class Game {
 				Room.update();
 				
 				//moves Camera
-				cam.move();
+				Start.cam.move();
 			}
 			
 			//draw next frame
-			cam.draw_view(Start.gs[Start.count%2], (int)delta_time);
+			Start.cam.draw_view(Start.gs[Start.count%2], (int)delta_time);
 			
 			if (hit_stop > 0) hit_stop--;
 			
@@ -158,27 +163,45 @@ public class Game {
 		player.combat.respawn_point = new Vector2(player.pos);
 		
 		//start camera
-		cam.pos.set(player.pos);
+		Start.cam.pos.set(player.pos);
 		Camera.HUD_offset = new Vector2(-Camera.res_width / 2 + Camera.tile_size, Camera.res_height / 2 - Camera.tile_size);
-		cam.get_screen();
-		cam.recalculate_bounds();
+		Start.cam.get_screen();
+		Start.cam.recalculate_bounds();
 	}
 	public static void add_key_listener() {
-		Start.frame.addKeyListener(new KeyListener() {
-
-			@Override
-			public void keyTyped(KeyEvent e) {}
-
-			@Override
-			public void keyPressed(KeyEvent e) {
-				player.input.key_pressed(e);
-			}
-
-			@Override
-			public void keyReleased(KeyEvent e) {
-				player.input.key_released(e);
-			}
+		glfwSetKeyCallback(Start.window, (w, key, code, action, mods) -> {
+			if (action == GLFW_PRESS) player.input.key_pressed(key);
+			if (action == GLFW_RELEASE) player.input.key_released(key);
 		});
+		// Start.frame.addKeyListener(new KeyListener() {
+
+		// 	@Override
+		// 	public void keyTyped(KeyEvent e) {}
+
+		// 	@Override
+		// 	public void keyPressed(KeyEvent e) {
+		// 		player.input.key_pressed(e);
+		// 	}
+
+		// 	@Override
+		// 	public void keyReleased(KeyEvent e) {
+		// 		player.input.key_released(e);
+		// 	}
+		// });
+	}
+
+	public static void paint_frame() {
+		try {
+			Start.cam.gpu.set_camera(Start.cam.pos.x, Start.cam.pos.y);
+			int canvas = Start.cam.gpu.load_texture(Start.imgs[(Start.count+1)%2], false);
+			Start.cam.gpu.draw_sprite(canvas, Start.cam.pos, Camera.res_width, Camera.res_height, 0, 0, 1, 1);
+			Start.cam.gpu.render();
+
+			glfwSwapBuffers(Start.window);
+			glfwPollEvents();
+			Start.cam.gpu.delete_texture(canvas);
+
+		}catch(Exception e) {e.printStackTrace();}
 	}
 }
 

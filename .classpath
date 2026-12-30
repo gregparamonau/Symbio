@@ -1,11 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <classpath>
-	<classpathentry kind="con" path="org.eclipse.jdt.launching.JRE_CONTAINER/org.eclipse.jdt.internal.debug.ui.launcher.StandardVMType/JavaSE-17">
-		<attributes>
-			<attribute name="module" value="true"/>
-		</attributes>
-	</classpathentry>
+	<classpathentry kind="con" path="org.eclipse.jdt.launching.JRE_CONTAINER/org.eclipse.jdt.internal.launching.macosx.MacOSXType/JavaSE-17"/>
 	<classpathentry kind="src" path="src"/>
 	<classpathentry kind="src" path="res"/>
+	<classpathentry kind="lib" path="/Users/gregoryparamonau/eclipse-workspace/Symbio/lib/lwjgl-stb-natives-windows.jar"/>
+	<classpathentry kind="lib" path="/Users/gregoryparamonau/eclipse-workspace/Symbio/lib/lwjgl-opengl-natives-windows.jar"/>
+	<classpathentry kind="lib" path="/Users/gregoryparamonau/eclipse-workspace/Symbio/lib/lwjgl-natives-windows.jar"/>
+	<classpathentry kind="lib" path="/Users/gregoryparamonau/eclipse-workspace/Symbio/lib/lwjgl-glfw-natives-windows.jar"/>
+	<classpathentry kind="lib" path="/Users/gregoryparamonau/eclipse-workspace/Symbio/lib/lwjgl.jar"/>
+	<classpathentry kind="lib" path="/Users/gregoryparamonau/eclipse-workspace/Symbio/lib/lwjgl-unsafe.jar"/>
+	<classpathentry kind="lib" path="/Users/gregoryparamonau/eclipse-workspace/Symbio/lib/lwjgl-unsafe-sources.jar"/>
+	<classpathentry kind="lib" path="/Users/gregoryparamonau/eclipse-workspace/Symbio/lib/lwjgl-stb-sources.jar"/>
+	<classpathentry kind="lib" path="/Users/gregoryparamonau/eclipse-workspace/Symbio/lib/lwjgl-stb.jar"/>
+	<classpathentry kind="lib" path="/Users/gregoryparamonau/eclipse-workspace/Symbio/lib/lwjgl-stb-natives-macos-arm64.jar"/>
+	<classpathentry kind="lib" path="/Users/gregoryparamonau/eclipse-workspace/Symbio/lib/lwjgl-stb-javadoc.jar"/>
+	<classpathentry kind="lib" path="/Users/gregoryparamonau/eclipse-workspace/Symbio/lib/lwjgl-sources.jar"/>
+	<classpathentry kind="lib" path="/Users/gregoryparamonau/eclipse-workspace/Symbio/lib/lwjgl-opengl.jar"/>
+	<classpathentry kind="lib" path="/Users/gregoryparamonau/eclipse-workspace/Symbio/lib/lwjgl-opengl-sources.jar"/>
+	<classpathentry kind="lib" path="/Users/gregoryparamonau/eclipse-workspace/Symbio/lib/lwjgl-opengl-natives-macos-arm64.jar"/>
+	<classpathentry kind="lib" path="/Users/gregoryparamonau/eclipse-workspace/Symbio/lib/lwjgl-opengl-javadoc.jar"/>
+	<classpathentry kind="lib" path="/Users/gregoryparamonau/eclipse-workspace/Symbio/lib/lwjgl-natives-macos-arm64.jar"/>
+	<classpathentry kind="lib" path="/Users/gregoryparamonau/eclipse-workspace/Symbio/lib/lwjgl-javadoc.jar"/>
+	<classpathentry kind="lib" path="/Users/gregoryparamonau/eclipse-workspace/Symbio/lib/lwjgl-glfw.jar"/>
+	<classpathentry kind="lib" path="/Users/gregoryparamonau/eclipse-workspace/Symbio/lib/lwjgl-glfw-sources.jar"/>
+	<classpathentry kind="lib" path="/Users/gregoryparamonau/eclipse-workspace/Symbio/lib/lwjgl-glfw-natives-macos-arm64.jar"/>
+	<classpathentry kind="lib" path="/Users/gregoryparamonau/eclipse-workspace/Symbio/lib/lwjgl-glfw-javadoc.jar"/>
 	<classpathentry kind="output" path="bin"/>
 </classpath>

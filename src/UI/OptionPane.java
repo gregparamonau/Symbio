@@ -2,10 +2,6 @@ package UI;
 
 import java.awt.Color;
 import java.awt.Graphics;
-import java.awt.event.KeyEvent;
-import java.awt.event.KeyListener;
-
-import javax.swing.JPanel;
 
 import Logic.Vector2;
 import Logic.Collision.Rectangle;
@@ -99,15 +95,15 @@ public class OptionPane extends Rectangle{
 	}
 	
 	
-	public void draw(Graphics g, JPanel pane, double xin, double yin, String location) {
+	public void draw(Graphics g, double xin, double yin, String location) {
 		
 		//System.out.println("OPTION PANE DRAW");
 		
 		//System.out.println("	" + this);
-		super.draw(g, pane, xin, yin, location, false);
+		super.draw(g, xin, yin, false);
 		
 		for (int x = 0; x<this.buttons.length; x++) {
-			this.buttons[x].draw_button(g, pane, xin, yin, location);
+			this.buttons[x].draw_button(g, xin, yin, location);
 		}
 	}
 	

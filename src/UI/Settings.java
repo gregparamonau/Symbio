@@ -6,9 +6,11 @@ import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
 
+import DataManager.DataManager;
+
 public class Settings {
 	//
-	public static String settings_save = System.getProperty("user.home") + File.separator + "DATA_FILES" + File.separator + "settings.txt";
+	public static String settings_save = "res/settings/settings.txt";
 	//game
 	public static int up_key = 38;
 	public static int down_key = 40;
@@ -31,7 +33,8 @@ public class Settings {
 	public static void load_settings() {
 		try {
 			
-			BufferedReader read = new BufferedReader(new FileReader(settings_save));
+			// BufferedReader read = new BufferedReader(new FileReader(settings_save));
+			BufferedReader read = DataManager.open(settings_save);
 			
 			up_key = Integer.parseInt(cut(clear(read.readLine())));
 			down_key = Integer.parseInt(cut(clear(read.readLine())));

@@ -20,6 +20,8 @@ import DataManager.DataManager;
 public class SBTerrain extends GameObject{
 	public  double radius;
 	public String file = "sb_test.txt", color = "ff0000";
+
+	public static String sb_folder = "res/sbs";
 	
 	public SBTerrain() {}
 	
@@ -35,7 +37,7 @@ public class SBTerrain extends GameObject{
 		};
 		
 		System.out.println("STARTING SB");
-		this.sb = new SoftBody(new Vector2(this.pos), DataManager.DATA_FOLDER + "/sb_test.txt", id);
+		// this.sb = new SoftBody(new Vector2(this.pos), sb_folder + "/sb_test.txt", id);
 		//this.sb = new SoftBody(new Vector2(x, y), r, id);
 		
 		this.start_nodes();
@@ -57,7 +59,7 @@ public class SBTerrain extends GameObject{
 	}
 	
 	public void start() {		
-		this.sb = new SoftBody(new Vector2(this.pos), DataManager.DATA_FOLDER + "/" + this.file, id);
+		this.sb = new SoftBody(new Vector2(this.pos), sb_folder + "/" + this.file, id);
 		this.sb.fill = Color.decode("#" + this.color);
 		this.pol = null;
 	}
@@ -125,15 +127,15 @@ public class SBTerrain extends GameObject{
 		this.contact_lines(this.sb.pol.sides, new Rectangle(in.pos.x, in.pos.y, in.width + 1.8, in.height + 1.8));
 	}
 	
-	public void draw_object(Graphics g, JPanel pane, double xin, double yin, String location) {
-		if (location.equals("game")) this.sb.draw(g, pane, xin, yin, location);
+	public void draw_object(Graphics g, double xin, double yin, String location) {
+		if (location.equals("game")) this.sb.draw(g, xin, yin);
 		if (location.equals("edit")) {
-			Vector2 conv = Vector2.converted_pos(this.pos, pane, xin, yin, location);
+			Vector2 conv = Vector2.converted_pos(this.pos, xin, yin);
 			g.setColor(new Color(255, 0, 0, 64));
 			g.fillOval((int)(conv.x - this.radius), (int)(conv.y - this.radius), (int)(2 * this.radius), (int)(2 * this.radius));
 			
-			this.pos.draw_node(g, pane, xin, yin, location, Color.red);
-			this.nodes[1].draw_node(g, pane, xin, yin, location, Color.green);
+			this.pos.draw_node(g, xin, yin, Color.red);
+			this.nodes[1].draw_node(g, xin, yin, Color.green);
 		}
 	}
 	

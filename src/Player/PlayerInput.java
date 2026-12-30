@@ -37,9 +37,9 @@ public class PlayerInput {
 	}
 	
 	
-	public void key_pressed(KeyEvent e) {
+	public void key_pressed(int input) {
 		
-		int input = e.getKeyCode();
+		// int input = e.getKeyCode();
 		//DO NOT remove this line, in fullscreen its impossible to get out without it
 		if (input == Settings.exit_key) System.exit(0);
 		
@@ -63,11 +63,11 @@ public class PlayerInput {
 		if (input == Settings.respawn_key) {
 			this.player.combat.hazard_respawn(false);
 			
-			for (int x = 0; x<Game.current_room.objects.length; x++) {
-				if (Game.current_room.objects[x] instanceof SBTerrain) {
-					Game.current_room.objects[x].sb = new SoftBody(new Vector2(Game.current_room.objects[x].pos), DataManager.DATA_FOLDER + "/sb3.txt", Game.current_room.objects[x].id);
-				}
-			}
+			// for (int x = 0; x<Game.current_room.objects.length; x++) {
+			// 	if (Game.current_room.objects[x] instanceof SBTerrain) {
+			// 		Game.current_room.objects[x].sb = new SoftBody(new Vector2(Game.current_room.objects[x].pos), DataManager.DATA_FOLDER + "/sb3.txt", Game.current_room.objects[x].id);
+			// 	}
+			// }
 			
 			while(Game.current_room.enemies.length > 0) {
 				Game.current_room.enemies[0].die();
@@ -76,8 +76,8 @@ public class PlayerInput {
 	}
 	
 	
-	public void key_released(KeyEvent e) {
-		int input = e.getKeyCode();
+	public void key_released(int input) {
+		// int input = e.getKeyCode();
 		
 		if (input == Settings.up_key) up = false;
 		if (input == Settings.down_key) down = false;

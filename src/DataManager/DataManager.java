@@ -7,6 +7,7 @@ import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.io.InputStreamReader;
 
 import GameObject.GameObject;
 import GameObject.EditObject;
@@ -15,16 +16,16 @@ import Logic.Collision.Rectangle;
 
 public class DataManager {
 	static int room_num;
-	public static String DATA_FOLDER = System.getProperty("user.home") + File.separator + "DATA_FILES";
-	public static String DATA_FILE = DATA_FOLDER + File.separator + "save_game.txt";
-	public static String BACKUP = DATA_FOLDER + File.separator + "backup.txt";
+	public static String DATA_FOLDER = "res/save_data";
+	public static String DATA_FILE = DATA_FOLDER + "/save_game.txt";
+	public static String BACKUP = DATA_FOLDER + "/backup.txt";
 
 	//ALL TOGETHER
 	
 	//leveleditor
 	public static void save(Room room, int room_num, int grid_size, boolean delete_room, String file_to) {
 		try {
-			BufferedReader read = new BufferedReader(new FileReader(DATA_FILE));
+			BufferedReader read = open(DATA_FILE);
 			
 			if (room_num == -1) {
 				System.out.println("BASTARD, ROOM# = -1");
@@ -60,7 +61,7 @@ public class DataManager {
 		try {
 			in.scale((double)room_to_tile / grid_size);
 			
-			BufferedReader read = new BufferedReader(new FileReader(DATA_FILE));
+			BufferedReader read = open(DATA_FILE);
 			
 			String file = copy_rest(read);
 			
@@ -84,7 +85,7 @@ public class DataManager {
 			System.out.println(room + " ROOM");
 			//System.exit(0);
 			
-			BufferedReader read = new BufferedReader(new FileReader(DATA_FILE));
+			BufferedReader read = open(DATA_FILE);
 			
 			skip_to_room(read, room);
 			
@@ -141,9 +142,9 @@ public class DataManager {
 	public static Rectangle[] load_rects(int grid_size, int room_to_tile) {
 		//if loading into game, make room_to_tile = 1
 		try {
-			BufferedReader read = new BufferedReader(new FileReader(DATA_FILE));
+			BufferedReader read = open(DATA_FILE);
 			int room_num = count_rooms(read);
-			read = new BufferedReader(new FileReader(DATA_FILE));
+			read = open(DATA_FILE);
 			
 			Rectangle[] rects = new Rectangle[room_num];
 			
@@ -244,6 +245,13 @@ public class DataManager {
 		long b = System.nanoTime();
 		System.out.println("count rooms: " + (double)(b - a) / 1_000_000);
 		return out;
+	}
+
+	public static BufferedReader open(String path) throws IOException {
+		if (new File(path).exists()) return new BufferedReader(new FileReader(path));
+		
+		String in_jar = path.substring("res".length()); //"res/sbs/x.txt" -> "/sbs/x.txt"
+		return new BufferedReader(new InputStreamReader(DataManager.class.getResourceAsStream(in_jar)));
 	}
 	
 	public static void add(Room a, Room[] b) {

@@ -130,15 +130,15 @@ public class EnemySpawner extends GameObject{
 		//nothing here
 	}
 	
-	public void draw_object(Graphics g, JPanel pane, double xin, double yin, String location) {
+	public void draw_object(Graphics g, double xin, double yin, String location) {
 		if (location.equals("game")) {
-			if (Game.debug_mode) this.pos.draw_node(g, pane, xin, yin, location, fill);
+			if (Game.debug_mode) this.pos.draw_node(g, xin, yin, fill);
 		}
 		
 		
 		if (location.equals("edit")) {
-			this.pos.draw_node(g, pane, xin, yin, location, fill);
-			Vector2 temp =Vector2.converted_pos(this.pos, pane, xin, yin, location);
+			this.pos.draw_node(g, xin, yin, fill);
+			Vector2 temp = Vector2.converted_pos(this.pos, xin, yin);
 			g.fillOval((int)temp.x - LevelEditor.grid_size, (int)temp.y - LevelEditor.grid_size, LevelEditor.grid_size * 2, LevelEditor.grid_size * 2);
 		}
 	}

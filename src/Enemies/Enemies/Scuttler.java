@@ -82,7 +82,7 @@ public class Scuttler extends Enemy{
 	
 	public void draw_enemy(Graphics g, JPanel pane, double xin, double yin, String location) {
 		//this.draw_border(g, pane, xin, yin, location);
-		this.anim.play(false, Vector2.zero, this.dir == 1, g, pane, xin, yin, location);
+		this.anim.play(false, Vector2.zero, this.dir == 1, g, xin, yin);
 		
 		//this.vel.draw_vector(g, pane, xin, yin, location, Color.red, pos);//this.momentum.draw_vector(g, pane, xin, yin, location, Color.red, pos);
 		

@@ -92,13 +92,13 @@ public class Spring {
 		this.b.pos.add(Vector2.mult(temp, -distance * 0.5));
 	}
 	
-	public void draw(Graphics g, JPanel pane, double xpos, double ypos, String location, boolean draw_nodes) {
+	public void draw(Graphics g, double xpos, double ypos, boolean draw_nodes) {
 		
 		
 		g.setColor(!this.a.type.equals("node") || !this.b.type.equals("node") ? Color.green : Color.white);
 		Line out = new Line(this.a.pos, this.b.pos);
 		
-		out.draw_line(g, Color.white, pane, xpos, ypos, location, draw_nodes);
+		out.draw_line(g, Color.white, xpos, ypos, draw_nodes);
 
 
 	}

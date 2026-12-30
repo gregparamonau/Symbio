@@ -1,6 +1,7 @@
 package Logic.Collision;
 
 import java.awt.Graphics;
+import java.util.ArrayList;
 
 import Logic.Vector2;
 import Logic.Softbody.Node;
@@ -45,6 +46,98 @@ public class Polygon {
 		this.get_bounds();
 	}
 	//displace
+
+	public boolean triag_intersect(Vector2 A, Vector2 B, Vector2 C, Vector2 P, boolean allow_zero) {
+		
+		double ab = (P.x - A.x) * (B.y - A.y) + (P.y - A.y) * (A.x - B.x);
+		double bc = (P.x - B.x) * (C.y - B.y) + (P.y - B.y) * (B.x - C.x);
+		double ca = (P.x - C.x) * (A.y - C.y) + (P.y - C.y) * (C.x - A.x);
+		
+		return (((ab >= 0 && allow_zero) || (ab > 0)) && ((bc >= 0 && allow_zero) || (bc > 0)) && ((ca >= 0 && allow_zero) || (ca > 0)));
+	}
+
+	public int[] triangulate() {
+		//TODO: rewrite triangulation method so that the triangles are assigned vertices 
+		//that can be modified by the polygon method. This allows dynamic alteration of an image
+		//without the need to set them manually
+		//can be done by creating an int[X][3], where each cell of int[] holds three indices which
+		//correspond to three vertices
+		
+		long start = System.nanoTime();
+		//ear clipping core
+		int[] out = new int[3 * (this.pnts.length - 2)];
+		
+		int[] temp_indices = new int[this.pnts.length];
+		
+		for (int x = 0; x<temp_indices.length; x++) temp_indices[x] = temp_indices.length - 1 - x;
+		
+		boolean done = false;
+		int index = temp_indices.length / 2;
+		int count = 0;
+		
+		while(!done) {
+			System.out.println(index + " out: " + temp_indices.length);// + " vecs: " + vecs.length);
+			
+			//check if points are wound CW
+			System.out.println((index - 1 + temp_indices.length) % temp_indices.length + " " + index);
+			Vector2 a = Vector2.sub(this.pnts[temp_indices[(index - 1 + temp_indices.length) % temp_indices.length]], this.pnts[temp_indices[index]]);
+			Vector2 b = Vector2.sub(this.pnts[temp_indices[(index + 1) % temp_indices.length]], this.pnts[temp_indices[index]]);
+			
+			if (Vector2.dot(a.rotate(0.0001), b) < Vector2.dot(a, b)) {
+				index = (index + 1) % temp_indices.length;
+				continue;
+			}
+			
+			//check if any polygon points inside the created triangle
+			
+			int[] tri_indices = new int[] {
+				    temp_indices[(index - 1 + temp_indices.length) % temp_indices.length],
+				    temp_indices[index],
+				    temp_indices[(index + 1) % temp_indices.length]
+				};
+
+			Vector2[] tri = {this.pnts[temp_indices[(index - 1 + temp_indices.length) % temp_indices.length]], this.pnts[temp_indices[index]], this.pnts[temp_indices[(index + 1) % temp_indices.length]]};
+			//tri.add_texture(vecst[(index - 1 + vecst.length) % vecst.length], vecst[index], vecst[(index + 1) % vecst.length], tex);
+			
+			
+			boolean brk = false;
+			for (int x = 0; x<this.pnts.length; x++) {
+				
+				if (tri[0].equals(this.pnts[x]) || tri[1].equals(this.pnts[x]) || tri[2].equals(this.pnts[x])) continue;
+				
+				if (triag_intersect(tri[0], tri[1], tri[2], this.pnts[x], false)) {
+					index = (index + 1) % temp_indices.length;
+					brk = true;
+					break;
+				}
+			}
+			if (brk) continue;
+			
+			System.arraycopy(tri_indices, 0, out, count * 3, 3);
+			
+			temp_indices = this.remove_from_int_arr(temp_indices, index);
+			
+			index = (index + (count % 2 == 0 ? 0 : -1) + temp_indices.length) % temp_indices.length;
+			count++;
+			
+			done = temp_indices.length == 2;
+			
+		}
+		
+		long end = System.nanoTime();
+		
+		System.out.println("TRIANGULATE: " + (double)(end - start) / 1000000);
+		return out;
+	}
+
+	public int[] remove_from_int_arr(int[] in, int index) {
+		int[] out = new int[in.length - 1];
+		
+		for (int x = 0; x<out.length; x++) {
+			out[x] = in[(x < index ? x : x + 1)];
+		}
+		return out;
+	}
 	
 	public void displace(Vector2 pos, Node in, boolean reflect_velocity) {
 		
