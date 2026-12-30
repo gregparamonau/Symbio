@@ -1,21 +1,18 @@
 package GameObject;
 
-import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.lang.reflect.Method;
 
 import javax.imageio.ImageIO;
-import javax.swing.JOptionPane;
-import javax.swing.JPanel;
 
 import LevelEdit.LevelEditor;
 import LevelEdit.RoomEditor;
 import Logic.Vector2;
+import Logic.Collision.Line;
 import Logic.Collision.Polygon;
 import Logic.Collision.Rectangle;
-import Logic.Collision.Line;
 import Logic.Softbody.SoftBody;
 import Logic.Utilities.Utility;
 import Main.Game;

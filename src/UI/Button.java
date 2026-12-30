@@ -3,14 +3,9 @@ package UI;
 import java.awt.Color;
 import java.awt.Graphics;
 
-import javax.swing.JPanel;
-
-import LevelEdit.LevelEditor;
 import Logic.Vector2;
 import Logic.Collision.Rectangle;
-import Main.Game;
 import Main.Start;
-import Rendering.Camera;
 import Rendering.Text;
 
 public class Button extends Rectangle{

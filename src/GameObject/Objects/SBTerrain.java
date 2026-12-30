@@ -2,20 +2,12 @@ package GameObject.Objects;
 
 import java.awt.Color;
 import java.awt.Graphics;
-import java.awt.image.BufferedImage;
-
-import javax.swing.JPanel;
 
 import GameObject.GameObject;
 import LevelEdit.LevelEditor;
 import Logic.Vector2;
-import Logic.Collision.Polygon;
 import Logic.Collision.Rectangle;
 import Logic.Softbody.SoftBody;
-import Main.Game;
-import Player.Player;
-import Rendering.Camera;
-import DataManager.DataManager;
 
 public class SBTerrain extends GameObject{
 	public  double radius;

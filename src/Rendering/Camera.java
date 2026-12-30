@@ -16,9 +16,7 @@ import Logic.Collision.Line;
 import Logic.Collision.Rectangle;
 import Logic.Utilities.Utility;
 import Main.Game;
-import Main.Start;
 import Player.Player;
-import Player.PlayerRender;
 
 public class Camera {
 	public GPU gpu;

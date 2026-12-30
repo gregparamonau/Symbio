@@ -3,28 +3,13 @@ package GameObject.Objects;
 import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.image.BufferedImage;
-import java.io.IOException;
-
-import javax.imageio.ImageIO;
-import javax.swing.JFrame;
-import javax.swing.JLabel;
-import javax.swing.JList;
-import javax.swing.JOptionPane;
-import javax.swing.JPanel;
-import javax.swing.JTextField;
 
 import GameObject.GameObject;
-import GameObject.GameTemplate;
-import LevelEdit.LevelEditor;
-import LevelEdit.RoomEditor;
 import Logic.Vector2;
 import Logic.Collision.Line;
 import Logic.Collision.Rectangle;
 import Logic.Utilities.Utility;
 import Main.Game;
-import Main.Start;
-import Player.Player;
-import Player.PlayerCollision;
 import Rendering.Camera;
 
 public class Mover extends GameObject{

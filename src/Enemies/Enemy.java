@@ -3,13 +3,9 @@ package Enemies;
 import java.awt.Color;
 import java.awt.Graphics;
 
-import javax.swing.JPanel;
-
 import Logic.Vector2;
 import Logic.Collision.Rectangle;
-import Logic.Utilities.Utility;
 import Main.Game;
-import Rendering.Animation;
 
 public class Enemy extends Rectangle{
 	

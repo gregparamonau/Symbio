@@ -7,25 +7,17 @@ import java.awt.image.DataBufferInt;
 import java.io.BufferedWriter;
 import java.io.IOException;
 
-import java.util.Arrays;
-
 import javax.imageio.ImageIO;
 
 import Enemies.Enemy;
 import GameObject.GameObject;
-import GameObject.EditObject;
-import GameObject.Objects.BezierTerrain;
 import GameObject.Objects.Mover;
 import Logic.Vector2;
-import Logic.Collision.Polygon;
 import Logic.Collision.Rectangle;
 import Main.Game;
 import Main.Start;
 import Rendering.Animation;
 import Rendering.Camera;
-
-import Logic.Softbody.SoftBody;
-import Logic.Utilities.ArrayHandler;
 
 public class Room extends Rectangle{
 	

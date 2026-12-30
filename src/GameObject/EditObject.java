@@ -1,28 +1,10 @@
 package GameObject;
 
-import java.awt.Color;
 import java.awt.Graphics;
 import java.lang.reflect.Method;
 
-import javax.swing.JOptionPane;
-import javax.swing.JPanel;
-
-import GameObject.Objects.Acid;
-import GameObject.Objects.BezierTerrain;
-import GameObject.Objects.Bouncer;
-import GameObject.Objects.Circle;
-import GameObject.Objects.EnemySpawner;
-import GameObject.Objects.Mover;
-import GameObject.Objects.OneWay;
-import GameObject.Objects.Slope;
-import GameObject.Objects.Sprite;
 import LevelEdit.LevelEditor;
-import LevelEdit.RoomEditor;
 import Logic.Vector2;
-import Logic.Collision.Rectangle;
-import Logic.Utilities.Utility;
-import Main.Start;
-import UI.OptionPane;
 
 public class EditObject extends GameObject{
 	public int id;

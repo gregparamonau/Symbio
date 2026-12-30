@@ -2,24 +2,14 @@ package GameObject.Objects;
 
 import java.awt.Color;
 import java.awt.Graphics;
-import java.awt.image.BufferedImage;
-import java.lang.reflect.*;
-
-import javax.swing.JList;
-import javax.swing.JOptionPane;
-import javax.swing.JPanel;
+import java.lang.reflect.Constructor;
 
 import Enemies.Enemy;
 import GameObject.GameObject;
-import GameObject.GameTemplate;
 import LevelEdit.LevelEditor;
-import LevelEdit.RoomEditor;
 import Logic.Vector2;
 import Logic.Collision.Polygon;
-import Logic.Collision.Rectangle;
 import Main.Game;
-import Main.Start;
-import Rendering.Camera;
 
 public class EnemySpawner extends GameObject{
 	protected static String default_enemy = "Enemies.Enemies.Scuttler";

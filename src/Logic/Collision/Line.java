@@ -3,10 +3,7 @@ package Logic.Collision;
 import java.awt.Color;
 import java.awt.Graphics;
 
-import javax.swing.JPanel;
-
 import Logic.Vector2;
-import Rendering.Camera;
 
 public class Line {
 	boolean vertical = false, horizontal = false;

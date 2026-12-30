@@ -4,14 +4,10 @@ import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.image.BufferedImage;
 
-import javax.swing.JPanel;
-
 import Logic.Vector2;
 import Logic.Collision.Line;
 import Logic.Collision.Rectangle;
-import Logic.Utilities.Utility;
 import Main.Game;
-import Main.Start;
 import Rendering.Animation;
 
 public class PlayerRender {

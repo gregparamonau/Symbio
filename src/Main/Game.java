@@ -6,32 +6,11 @@ import static org.lwjgl.glfw.GLFW.glfwPollEvents;
 import static org.lwjgl.glfw.GLFW.glfwSetKeyCallback;
 import static org.lwjgl.glfw.GLFW.glfwSwapBuffers;
 
-import java.awt.Color;
-import java.awt.Graphics;
-import java.awt.Graphics2D;
-import java.awt.GraphicsDevice;
-import java.awt.GraphicsEnvironment;
-import java.awt.Image;
-import java.awt.Toolkit;
-import java.awt.event.KeyEvent;
-import java.awt.event.KeyListener;
-import java.awt.geom.AffineTransform;
-import java.awt.image.AffineTransformOp;
-import java.awt.image.BufferedImage;
-
-import javax.swing.JFrame;
-import javax.swing.JPanel;
-
 import DataManager.DataManager;
 import DataManager.Room;
 import Logic.Vector2;
-import Logic.Utilities.Utility;
 import Player.Player;
-import Player.PlayerMovement;
-import Player.PlayerRender;
 import Rendering.Camera;
-import Rendering.Text;
-import UI.Settings;
 import UI.UI;
 
 public class Game {	
@@ -101,9 +80,9 @@ public class Game {
 				//updates plat_ents & player
 				for (int x = 0; x<current_room.objects.length; x++) current_room.objects[x].update();
 				
-				long c = System.nanoTime();
+				// long c = System.nanoTime();
 				for (int x = 0; x<current_room.enemies.length; x++) current_room.enemies[x].update();
-				long d = System.nanoTime();
+				// long d = System.nanoTime();
 				
 				player.update();
 				

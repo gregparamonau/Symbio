@@ -6,7 +6,6 @@ import java.awt.Graphics;
 import javax.swing.JPanel;
 
 import Logic.Vector2;
-import Main.Game;
 
 public class Node {
 	String type; //node, hook, fixed

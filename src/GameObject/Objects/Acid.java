@@ -6,11 +6,8 @@ import java.awt.image.BufferedImage;
 import java.io.IOException;
 
 import javax.imageio.ImageIO;
-import javax.swing.JPanel;
 
 import GameObject.GameObject;
-import GameObject.GameTemplate;
-import LevelEdit.LevelEditor;
 import Logic.Vector2;
 import Logic.Collision.Polygon;
 import Logic.Collision.Rectangle;

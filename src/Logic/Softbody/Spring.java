@@ -3,8 +3,6 @@ package Logic.Softbody;
 import java.awt.Color;
 import java.awt.Graphics;
 
-import javax.swing.JPanel;
-
 import Logic.Vector2;
 import Logic.Collision.Line;
 

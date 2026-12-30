@@ -4,14 +4,10 @@ import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.event.MouseEvent;
 
-import javax.swing.JList;
-import javax.swing.JOptionPane;
-
 import DataManager.DataManager;
 import Logic.Vector2;
 import Logic.Collision.Rectangle;
 import Main.Start;
-import UI.Button;
 import UI.OptionPane;
 
 public class GameEditor {

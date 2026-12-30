@@ -4,18 +4,15 @@ import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
-
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.ArrayList;
 
 import javax.imageio.ImageIO;
-import javax.swing.JPanel;
 
 import Logic.Vector2;
 import Logic.Collision.Rectangle;
 import Logic.Utilities.Utility;
-import Main.Game;
 
 public class Animation {
 	public static ArrayList<Animation> anims = new ArrayList<>();

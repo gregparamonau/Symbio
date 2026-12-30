@@ -1,10 +1,6 @@
 package GameObject.EditorObjects;
 
-import java.awt.Color;
 import java.awt.image.BufferedImage;
-
-import javax.swing.JList;
-import javax.swing.JOptionPane;
 
 import GameObject.GameObject;
 import GameObject.Objects.EnemySpawner;

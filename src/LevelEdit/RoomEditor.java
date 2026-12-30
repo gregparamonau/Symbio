@@ -4,15 +4,10 @@ import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.event.MouseEvent;
 
-import javax.swing.JFrame;
-import javax.swing.JList;
-import javax.swing.JOptionPane;
-
 import DataManager.Room;
-import GameObject.GameObject;
 import GameObject.EditObject;
+import GameObject.GameObject;
 import Logic.Vector2;
-import Logic.Collision.Line;
 import Logic.Collision.Rectangle;
 import Main.Start;
 import UI.OptionPane;

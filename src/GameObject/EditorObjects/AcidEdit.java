@@ -1,10 +1,5 @@
 package GameObject.EditorObjects;
 
-import java.awt.Color;
-import java.awt.Graphics;
-
-import javax.swing.JPanel;
-
 import GameObject.GameObject;
 import GameObject.Objects.Acid;
 import LevelEdit.LevelEditor;

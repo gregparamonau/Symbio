@@ -2,27 +2,17 @@ package LevelEdit;
 
 import java.awt.Color;
 import java.awt.Graphics;
-import java.awt.Graphics2D;
 import java.awt.GraphicsDevice;
 import java.awt.GraphicsEnvironment;
 import java.awt.MouseInfo;
-import java.awt.Toolkit;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
-import java.awt.image.BufferedImage;
-import java.util.Arrays;
-
-import javax.swing.JFrame;
-import javax.swing.JList;
-import javax.swing.JOptionPane;
-import javax.swing.JPanel;
 
 import DataManager.DataManager;
 import Logic.Vector2;
 import Logic.Collision.Rectangle;
-import Logic.Utilities.Utility;
 import Main.Start;
 import Rendering.Camera;
 import Rendering.Text;

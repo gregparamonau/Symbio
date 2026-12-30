@@ -3,21 +3,16 @@ package Logic.Softbody;
 import java.awt.Color;
 import java.awt.Graphics;
 import java.io.BufferedReader;
-import java.io.FileReader;
 import java.util.ArrayList;
 import java.util.Arrays;
 
-import javax.swing.JPanel;
-
+import DataManager.DataManager;
 import Logic.Vector2;
 import Logic.Collision.Line;
 import Logic.Collision.Polygon;
 import Logic.Collision.Rectangle;
 import Main.Game;
 import Main.Start;
-import Player.Player;
-import GameObject.Objects.Mover;
-import DataManager.DataManager;
 
 public class SoftBody {
 	Vector2[] poss;

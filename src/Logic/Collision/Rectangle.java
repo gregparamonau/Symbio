@@ -2,16 +2,11 @@ package Logic.Collision;
 
 import java.awt.Color;
 import java.awt.Graphics;
-import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
-
-import javax.swing.JPanel;
 
 import LevelEdit.LevelEditor;
 import Logic.Vector2;
 import Logic.Utilities.Utility;
-import Main.Game;
-import Main.Start;
 import Rendering.Animation;
 import Rendering.Camera;
 

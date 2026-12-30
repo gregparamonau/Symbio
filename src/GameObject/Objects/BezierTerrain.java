@@ -4,14 +4,11 @@ import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.image.BufferedImage;
 import java.io.File;
-import java.io.IOException;
 
 import javax.imageio.ImageIO;
-import javax.swing.JPanel;
 
 import Enemies.Enemy;
 import GameObject.GameObject;
-import GameObject.GameTemplate;
 import LevelEdit.LevelEditor;
 import Logic.Vector2;
 import Logic.Collision.Bezier;
@@ -20,7 +17,6 @@ import Logic.Collision.Polygon;
 import Logic.Collision.Rectangle;
 import Logic.Utilities.Utility;
 import Main.Game;
-import Main.Start;
 import Player.Player;
 
 public class BezierTerrain extends GameObject{

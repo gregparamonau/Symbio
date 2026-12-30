@@ -2,14 +2,12 @@ package Enemies.Enemies;
 
 import java.awt.Color;
 import java.awt.Graphics;
-import java.awt.geom.IllegalPathStateException;
 
 import javax.swing.JPanel;
 
 import Enemies.Enemy;
 import Logic.Vector2;
 import Logic.Collision.Rectangle;
-import Logic.Utilities.Utility;
 import Main.Game;
 import Rendering.Animation;
 

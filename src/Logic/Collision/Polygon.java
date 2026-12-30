@@ -1,15 +1,10 @@
 package Logic.Collision;
 
 import java.awt.Graphics;
-import java.util.ArrayList;
 
 import Logic.Vector2;
 import Logic.Softbody.Node;
 import Logic.Softbody.SoftBody;
-import Main.Game;
-import Main.Start;
-
-import java.awt.Color;
 
 
 public class Polygon {

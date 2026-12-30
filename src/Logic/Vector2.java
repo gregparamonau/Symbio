@@ -6,7 +6,6 @@ import java.awt.Graphics;
 import javax.swing.JPanel;
 
 import Logic.Utilities.Utility;
-import Main.Start;
 import Rendering.Camera;
 
 public class Vector2 {

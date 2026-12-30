@@ -1,14 +1,9 @@
 package Player;
 
-import java.awt.event.KeyEvent;
-
-import DataManager.DataManager;
-import GameObject.Objects.SBTerrain;
 import Logic.Vector2;
-import Logic.Softbody.SoftBody;
+import Main.Game;
 import UI.Settings;
 import UI.UI;
-import Main.Game;
 
 public class PlayerInput {
 	Player player;

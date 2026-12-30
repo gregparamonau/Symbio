@@ -7,15 +7,11 @@ import java.awt.image.BufferedImage;
 import java.io.IOException;
 
 import javax.imageio.ImageIO;
-import javax.swing.JPanel;
 
-import LevelEdit.LevelEditor;
 import Logic.Vector2;
 import Logic.Collision.Rectangle;
 import Logic.Utilities.Utility;
-import Main.Game;
 import Main.Start;
-import UI.UI;
 
 public class Text {
 	//String rendering

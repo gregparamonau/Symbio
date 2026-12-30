@@ -3,7 +3,6 @@ package Player;
 import GameObject.GameObject;
 import Logic.Vector2;
 import Logic.Collision.Rectangle;
-import Logic.Softbody.SoftBody;
 import Logic.Utilities.Utility;
 import Main.Game;
 
