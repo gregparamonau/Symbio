@@ -1,0 +1,13 @@
+up_key 265 
+down_key 264 
+left_key 263 
+right_key 262 
+jump_key 67 
+dash_key 88 
+slash_key 90 
+grab_key 16 
+pause_key 27 
+slow_key 77 
+debug_key 86 
+exit_key 80 
+respawn_key 82 

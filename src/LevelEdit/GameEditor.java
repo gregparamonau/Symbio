@@ -43,10 +43,10 @@ public class GameEditor {
 			else if (x != select[0]) {
 				rooms_display[x].fill = new Color(128, 128, 128, 128);
 			}
-			rooms_display[x].draw(g, Start.pane, LevelEditor.pos.x, LevelEditor.pos.y, "edit", true);
+			rooms_display[x].draw(g, LevelEditor.pos.x, LevelEditor.pos.y,true);
 			
 			g.setColor(Color.black);
-			g.drawString(x + "", (int)Vector2.converted_pos(rooms_display[x].pos, Start.pane, LevelEditor.pos.x, LevelEditor.pos.y, "edit").x, (int)Vector2.converted_pos(rooms_display[x].pos, Start.pane, LevelEditor.pos.x, LevelEditor.pos.y, "edit").y);
+			g.drawString(x + "", (int)Vector2.converted_pos(rooms_display[x].pos, LevelEditor.pos.x, LevelEditor.pos.y).x, (int)Vector2.converted_pos(rooms_display[x].pos, LevelEditor.pos.x, LevelEditor.pos.y).y);
 		}
 		
 		//new Vector2(0, 0).draw_node(g, Start.pane, LevelEditor.pos.x, LevelEditor.pos.y, "edit", Color.red);

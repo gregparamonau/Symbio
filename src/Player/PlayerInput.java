@@ -37,9 +37,9 @@ public class PlayerInput {
 	}
 	
 	
-	public void key_pressed(KeyEvent e) {
+	public void key_pressed(int input) {
 		
-		int input = e.getKeyCode();
+		// int input = e.getKeyCode();
 		//DO NOT remove this line, in fullscreen its impossible to get out without it
 		if (input == Settings.exit_key) System.exit(0);
 		
@@ -76,8 +76,8 @@ public class PlayerInput {
 	}
 	
 	
-	public void key_released(KeyEvent e) {
-		int input = e.getKeyCode();
+	public void key_released(int input) {
+		// int input = e.getKeyCode();
 		
 		if (input == Settings.up_key) up = false;
 		if (input == Settings.down_key) down = false;

@@ -58,39 +58,37 @@ public class Rectangle {
 		this.height = Math.abs(a.y - b.y);
 	}
 	//rendering
-	public void draw(Graphics g, JPanel in, double xin, double yin, String location, boolean draw_nodes) {		
+	public void draw(Graphics g, double xin, double yin, boolean draw_nodes) {		
 		this.start_nodes();
 		
 		g.setColor(this.fill);
 		
-		Vector2 loc = Vector2.converted_pos(this.pos, in, xin, yin, location);
+		Vector2 loc = Vector2.converted_pos(this.pos, xin, yin);
 		g.fillRect((int)(loc.x - this.width / 2), (int)(loc.y - this.height / 2), (int)this.width, (int)this.height);
-		
-		if (location.equals("edit") && draw_nodes) {
-			this.draw_border(g, in, xin, yin, location);
-			this.draw_nodes(g, in, xin, yin, location);
+
+		if (draw_nodes) {
+			this.draw_border(g, xin, yin);
+			this.draw_nodes(g, xin, yin);
 		}
 
 	}
-	public void draw_with_sprite(Graphics g, JPanel in, double xin, double yin, BufferedImage draw, String location) {
+	public void draw_with_sprite(Graphics g, double xin, double yin, BufferedImage draw) {
 		
-		Vector2 loc = Vector2.converted_pos(this.pos, in, xin, yin, location);
+		Vector2 loc = Vector2.converted_pos(this.pos, xin, yin);
 		
 		g.drawImage(draw, (int)Math.floor(loc.x - draw.getWidth() / 2), (int)Math.floor(loc.y - draw.getHeight() / 2), null);
-		
-		//if (Game.debug_mode) this.draw_border(g, in, xin, yin, location);
 	}
-	public void draw_border(Graphics g, JPanel in, double xin, double yin, String location) {
+	public void draw_border(Graphics g, double xin, double yin) {
 		g.setColor(Color.magenta);
 		
-		Vector2 loc = Vector2.converted_pos(this.pos, in, xin, yin, location);
+		Vector2 loc = Vector2.converted_pos(this.pos, xin, yin);
 		g.drawRect((int)(loc.x - this.width / 2), (int)(loc.y - this.height / 2), (int)this.width, (int)this.height);
 	}
-	public void draw_nodes(Graphics g, JPanel pane, double xpos, double ypos, String location) {
-		for (Vector2 temp: this.nodes) temp.draw_node(g, pane, xpos, ypos, location, Color.magenta);
+	public void draw_nodes(Graphics g, double xpos, double ypos) {
+		for (Vector2 temp: this.nodes) temp.draw_node(g, xpos, ypos, Color.magenta);
 	}
 	public boolean on_screen(Vector2 cam_pos) {
-		return Rectangle.intersect(this, new Rectangle(cam_pos.x, cam_pos.y, Start.pane.getWidth() / Camera.pixel_size, Start.pane.getHeight() / Camera.pixel_size));
+		return Rectangle.intersect(this, new Rectangle(cam_pos.x, cam_pos.y, Camera.res_width, Camera.res_height));
 	}
 	
 	//logic *important*
@@ -256,12 +254,6 @@ public class Rectangle {
 		this.height *= in;
 		if (this.nodes[0] != null) for (int x = 0; x<this.nodes.length; x++) this.nodes[x] = Vector2.mult(this.nodes[x], in);
 	}
-	public static JPanel rescale(JPanel in, double scale) {
-		JPanel out = new JPanel();
-		out.setSize((int)(in.getWidth() * scale), (int)(in.getHeight() * scale));
-		return out;
-	}
-	
 	
 	public Polygon get_pol() {
 		Polygon out = new Polygon(new Vector2[] {

@@ -94,9 +94,9 @@ public class Animation {
 		this.counter = 0;
 		//add_new_animation(this);
 	}
-	public void play(boolean play_pos, Vector2 loc, boolean flipv, Graphics g, JPanel pane, double xin, double yin, String location) {
+	public void play(boolean play_pos, Vector2 loc, boolean flipv, Graphics g, double xin, double yin) {
 		if (this.counter == -1 || this.ended) return;
-		new Rectangle(this.pos.x * (play_pos ? 0 : 1) + loc.x * (play_pos ? 1 : 0), this.pos.y * (play_pos ? 0 : 1) + loc.y * (play_pos ? 1 : 0), 0, 0).draw_with_sprite(g, pane, xin, yin, global_sprites[this.frame + this.index_start][(flipv? 1 : 0)], location);
+		new Rectangle(this.pos.x * (play_pos ? 0 : 1) + loc.x * (play_pos ? 1 : 0), this.pos.y * (play_pos ? 0 : 1) + loc.y * (play_pos ? 1 : 0), 0, 0).draw_with_sprite(g, xin, yin, global_sprites[this.frame + this.index_start][(flipv? 1 : 0)]);
 		
 		if (!this.repeating && (this.counter + 1 >= this.length * this.frequency || this.frame >= this.length)) {
 			this.ended = true;

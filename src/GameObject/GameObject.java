@@ -177,9 +177,9 @@ public class GameObject extends Rectangle{
 		this.start_nodes();
 		if (this.nodes != null) for (int x = 0; x<this.nodes.length; x++) this.nodes[x] = Vector2.mult(this.nodes[x], in);
 	}
-	public void draw_object(Graphics g, JPanel pane, double xin, double yin, String location) {
-		if (location.equals("game")) this.draw_with_sprite(g, pane, xin, yin, this.sprite, location);
-		if (location.equals("edit")) this.draw(g, pane, xin, yin, location, true);
+	public void draw_object(Graphics g, double xin, double yin, String location) {
+		if (location.equals("game")) this.draw_with_sprite(g, xin, yin, this.sprite);
+		if (location.equals("edit")) this.draw(g, xin, yin, true);
 	}
 	public void draw_blank_object(Graphics g, Rectangle bounds) {
 		Vector2 temp_pos = new Vector2(

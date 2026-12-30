@@ -17,10 +17,6 @@ public class AcidEdit extends Acid{
 		super(a, b, c, d, e, sprite, id);
 	}
 	
-	public void draw_object(Graphics g, JPanel pane, double xin, double yin, String location) {
-		this.draw(g, pane, xin, yin, location, true);
-	}
-	
 	public static GameObject get_obj(String[] in, int id) {
 		return new AcidEdit(Double.parseDouble(in[1]), Double.parseDouble(in[2]), Double.parseDouble(in[3]), Double.parseDouble(in[4]), Double.parseDouble(in[5]), in[6], id);
 	}

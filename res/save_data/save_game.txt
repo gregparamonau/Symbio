@@ -1,21 +1,21 @@
--41.0 -1.0 42 46 
+-41 -1 42.0 46.0 
 16 
-GameObject -61.0 -1.0 2 46 -1 /object_textures/mouth.png 
-GameObject -40.0 21.0 40 2 -1 /object_textures/mouth.png 
-GameObject -21.0 12.0 2 16 -1 /object_textures/mouth.png 
-GameObject -40.0 -23.0 40 2 -1 /object_textures/mouth.png 
-GameObject -21.5 -17.15 9 13.7 -1 /object_textures/mouth.png 
-BezierTerrain 19 -47 -24 1 -47.0 -20.0 0 -47.0 -16.0 0 -47 -12 1 -48.33 -11.8 0 -49.5 -11.9 0 -51 -11.4 1 -52.5 -10.9 0 -54.5 -10.07 0 -56 -9 1 -57.5 -7.93 0 -58.67 -6.33 0 -60 -5 1 -60.0 -11.33 0 -60.0 -17.67 0 -60 -24 1 -55.67 -24.0 0 -51.33 -24.0 0 -47 -24 1 -1 false true /object_textures/mouth.png 
-BezierTerrain 19 -20 -24 1 -20.0 -19.33 0 -20.0 -14.67 0 -20 -10 1 -22.0 -10.0 0 -24.17 -9.83 0 -26 -10 1 -27.83 -10.17 0 -29.5 -10.67 0 -31 -11 1 -32.5 -11.33 0 -33.67 -11.67 0 -35 -12 1 -35.0 -16.0 0 -35.0 -20.0 0 -35 -24 1 -30.0 -24.0 0 -25.0 -24.0 0 -20 -24 1 -1 false true /object_textures/mouth.png 
-BezierTerrain 16 -35 -24 1 -35.0 -21.5 0 -35.0 -19.0 0 -35 -16.5 1 -37.0 -17.0 0 -39.0 -18.0 0 -41 -18 1 -43.0 -18.0 0 -45.0 -17.0 0 -47 -16.5 1 -47.0 -19.0 0 -47.0 -21.5 0 -47 -24 1 -43.0 -24.0 0 -39.0 -24.0 0 -35 -24 1 -1 false true /object_textures/mouth.png 
-SBTerrain -47 -12.2 2 sb_hammock.txt 6fa03c 
-BezierTerrain 19 -62 -6 1 -60.83 -6.0 0 -59.67 -6.0 0 -58.5 -6 1 -58.0 -3.0 0 -57.0 0.0 0 -57 3 1 -57.0 6.0 0 -58.83 9.17 0 -58.5 12 1 -58.17 14.83 0 -56.17 17.33 0 -55 20 1 -57.33 20.0 0 -59.67 20.0 0 -62 20 1 -62.0 11.33 0 -62.0 2.67 0 -62 -6 1 -1 false true /object_textures/mouth.png 
-BezierTerrain 25 -58 22 1 -58.0 19.33 0 -58.0 16.67 0 -58 14 1 -55.67 15.17 0 -53.5 17.33 0 -51 17.5 1 -48.5 17.67 0 -45.67 14.92 0 -43 15 1 -40.33 15.08 0 -37.5 18.17 0 -35 18 1 -32.5 17.83 0 -30.5 15.67 0 -28 14 1 -25.5 12.33 0 -22.67 10.0 0 -20 8 1 -20.0 12.67 0 -20.0 17.33 0 -20 22 1 -32.67 22.0 0 -45.33 22.0 0 -58 22 1 -1 false true /object_textures/mouth.png 
-SBTerrain -51 17.2 2 sb_bulb.txt e8a23c 
-SBTerrain -43 15.3 2 sb_vine_s.txt 3f8a4a 
-SBTerrain -34 17.7 2 sb_bulb.txt e8a23c 
-SBTerrain -28 14.2 2 sb_vine_l.txt 3f8a4a 
-SBTerrain -55.5 -9.4 2 sb_cap.txt d9705a 
+GameObject -61.0 -1.0 2.0 46.0 -1 /object_textures/mouth.png 
+GameObject -40.0 21.0 40.0 2.0 -1 /object_textures/mouth.png 
+GameObject -21.0 12.0 2.0 16.0 -1 /object_textures/mouth.png 
+GameObject -40.0 -23.0 40.0 2.0 -1 /object_textures/mouth.png 
+GameObject -21.5 -17.15 9.0 13.7 -1 /object_textures/mouth.png 
+SBTerrain -47.0 -12.2 2.0 sb_hammock.txt 6fa03c 
+SBTerrain -51.0 17.2 2.0 sb_bulb.txt e8a23c 
+SBTerrain -43.0 15.3 2.0 sb_vine_s.txt 3f8a4a 
+SBTerrain -34.0 17.7 2.0 sb_bulb.txt e8a23c 
+SBTerrain -28.0 14.2 2.0 sb_vine_l.txt 3f8a4a 
+SBTerrain -55.5 -9.4 2.0 sb_cap.txt d9705a 
+BezierTerrain 19 -47.0 -24.0 1 -47.0 -20.0 0 -47.0 -16.0 0 -47.0 -12.0 1 -48.33 -11.8 0 -49.5 -11.9 0 -51.0 -11.4 1 -52.5 -10.9 0 -54.5 -10.07 0 -56.0 -9.0 1 -57.5 -7.93 0 -58.67 -6.33 0 -60.0 -5.0 1 -60.0 -11.33 0 -60.0 -17.67 0 -60.0 -24.0 1 -55.67 -24.0 0 -51.33 -24.0 0 -47.0 -24.0 1 -1 false true /object_textures/mouth.png 
+BezierTerrain 19 -20.0 -24.0 1 -20.0 -19.33 0 -20.0 -14.67 0 -20.0 -10.0 1 -22.0 -10.0 0 -24.17 -9.83 0 -26.0 -10.0 1 -27.83 -10.17 0 -29.5 -10.67 0 -31.0 -11.0 1 -32.5 -11.33 0 -33.67 -11.67 0 -35.0 -12.0 1 -35.0 -16.0 0 -35.0 -20.0 0 -35.0 -24.0 1 -30.0 -24.0 0 -25.0 -24.0 0 -20.0 -24.0 1 -1 false true /object_textures/mouth.png 
+BezierTerrain 16 -35.0 -24.0 1 -35.0 -21.5 0 -35.0 -19.0 0 -35.0 -16.5 1 -37.0 -17.0 0 -39.0 -18.0 0 -41.0 -18.0 1 -43.0 -18.0 0 -45.0 -17.0 0 -47.0 -16.5 1 -47.0 -19.0 0 -47.0 -21.5 0 -47.0 -24.0 1 -43.0 -24.0 0 -39.0 -24.0 0 -35.0 -24.0 1 -1 false true /object_textures/mouth.png 
+BezierTerrain 19 -62.0 -6.0 1 -60.83 -6.0 0 -59.67 -6.0 0 -58.5 -6.0 1 -58.0 -3.0 0 -57.0 0.0 0 -57.0 3.0 1 -57.0 6.0 0 -58.83 9.17 0 -58.5 12.0 1 -58.17 14.83 0 -56.17 17.33 0 -55.0 20.0 1 -57.33 20.0 0 -59.67 20.0 0 -62.0 20.0 1 -62.0 11.33 0 -62.0 2.67 0 -62.0 -6.0 1 -1 false true /object_textures/mouth.png 
+BezierTerrain 25 -58.0 22.0 1 -58.0 19.33 0 -58.0 16.67 0 -58.0 14.0 1 -55.67 15.17 0 -53.5 17.33 0 -51.0 17.5 1 -48.5 17.67 0 -45.67 14.92 0 -43.0 15.0 1 -40.33 15.08 0 -37.5 18.17 0 -35.0 18.0 1 -32.5 17.83 0 -30.5 15.67 0 -28.0 14.0 1 -25.5 12.33 0 -22.67 10.0 0 -20.0 8.0 1 -20.0 12.67 0 -20.0 17.33 0 -20.0 22.0 1 -32.67 22.0 0 -45.33 22.0 0 -58.0 22.0 1 -1 false true /object_textures/mouth.png 
 27.0 -1.0 94 50 
 21 
 GameObject -19.0 14.0 2 20 -1 /object_textures/mouth.png 
@@ -39,48 +39,46 @@ SBTerrain 6 14 2 sb_vine_l.txt 3f8a4a
 SBTerrain 30 12 2 sb_bulb.txt e8a23c 
 SBTerrain -6 17.7 2 sb_bulb.txt e8a23c 
 SBTerrain 54 13 2 sb_vine_s.txt 3f8a4a 
-89.0 19.0 30 90 
-17 
-GameObject 89.0 63.0 30 2 -1 /object_textures/mouth.png 
-GameObject 75.0 35.5 2 53 -1 /object_textures/mouth.png 
-GameObject 103.0 9.850000000000001 2 71.7 -1 /object_textures/mouth.png 
-GameObject 103.0 61.0 2 2 -1 /object_textures/mouth.png 
-GameObject 87.5 -15.65 33 20.7 -1 /object_textures/mouth.png 
-GameObject 102.5 42.85 9 5.700000000000003 -1 /object_textures/mouth.png 
-BezierTerrain 25 74 9 1 74.67 9.0 0 75.33 9.0 0 76 9 1 77.0 11.33 0 78.67 13.17 0 79 16 1 79.33 18.83 0 77.92 22.33 0 78 26 1 78.08 29.67 0 79.67 34.0 0 79.5 38 1 79.33 42.0 0 77.08 46.0 0 77 50 1 76.92 54.0 0 78.33 58.0 0 79 62 1 77.33 62.0 0 75.67 62.0 0 74 62 1 74.0 44.33 0 74.0 26.67 0 74 9 1 -1 false true /object_textures/mouth.png 
-BezierTerrain 22 104 40 1 102.67 40.0 0 101.33 40.0 0 100 40 1 99.5 36.67 0 98.5 33.67 0 98.5 30 1 98.5 26.33 0 100.0 22.0 0 100 18 1 100.0 14.0 0 98.5 9.83 0 98.5 6 1 98.5 2.17 0 99.5 -1.33 0 100 -5 1 101.33 -5.0 0 102.67 -5.0 0 104 -5 1 104.0 10.0 0 104.0 25.0 0 104 40 1 -1 false true /object_textures/mouth.png 
-BezierTerrain 19 100 -26 1 100.0 -18.67 0 100.0 -11.33 0 100 -4 1 97.33 -4.4 0 95.0 -5.07 0 92 -5.2 1 89.0 -5.33 0 85.0 -4.83 0 82 -4.8 1 79.0 -4.77 0 76.67 -4.93 0 74 -5 1 74.0 -12.0 0 74.0 -19.0 0 74 -26 1 82.67 -26.0 0 91.33 -26.0 0 100 -26 1 -1 false true /object_textures/mouth.png 
-BezierTerrain 16 104 40 1 104.0 42.0 0 104.0 44.0 0 104 46 1 103.0 46.03 0 102.0 46.27 0 101 46.1 1 100.0 45.93 0 99.0 45.37 0 98 45 1 98.0 43.33 0 98.0 41.67 0 98 40 1 100.0 40.0 0 102.0 40.0 0 104 40 1 -1 false true /object_textures/mouth.png 
-OneWay 88 9 9 1 0 -1 /object_textures/oneway.png 
-OneWay 87 34 8 1 0 -1 /object_textures/oneway.png 
-SBTerrain 78.5 21 2 sb_leaf_r.txt 8cc04a 
-SBTerrain 99 27 2 sb_leaf_l.txt 8cc04a 
-BezierTerrain 19 78 64 1 78.0 62.0 0 78.0 60.0 0 78 58 1 80.67 57.0 0 83.33 55.0 0 86 55 1 88.67 55.0 0 91.33 57.17 0 94 58 1 96.67 58.83 0 99.33 59.33 0 102 60 1 102.0 61.33 0 102.0 62.67 0 102 64 1 94.0 64.0 0 86.0 64.0 0 78 64 1 -1 false true /object_textures/mouth.png 
-SBTerrain 86 55 2 sb_bulb.txt e8a23c 
-SBTerrain 94 57.6 2 sb_vine_s.txt 3f8a4a 
-134.0 47.0 60 50 
-21 
-GameObject 105.0 66.0 2 12 -1 /object_textures/mouth.png 
-GameObject 134.0 71.0 60 2 -1 /object_textures/mouth.png 
-GameObject 134.0 23.0 60 2 -1 /object_textures/mouth.png 
-Acid 132.0 28.0 40 8 -1 /object_textures/acid.png 
-GameObject 106.5 33.85 11 23.700000000000003 -1 /object_textures/mouth.png 
-GameObject 159.5 34.85 15 25.700000000000003 -1 /object_textures/mouth.png 
-GameObject 163.0 66.0 2 8 -1 /object_textures/mouth.png 
-BezierTerrain 16 112 22 1 112.0 29.33 0 112.0 36.67 0 112 44 1 111.0 44.77 0 110.33 45.97 0 109 46.3 1 107.67 46.63 0 105.67 46.1 0 104 46 1 104.0 38.0 0 104.0 30.0 0 104 22 1 106.67 22.0 0 109.33 22.0 0 112 22 1 -1 false true /object_textures/mouth.png 
-BezierTerrain 16 164 22 1 164.0 30.67 0 164.0 39.33 0 164 48 1 160.67 48.0 0 156.17 48.33 0 154 48 1 151.83 47.67 0 152.0 46.67 0 151 46 1 151.0 38.0 0 151.0 30.0 0 151 22 1 155.33 22.0 0 159.67 22.0 0 164 22 1 -1 false true /object_textures/mouth.png 
-BezierTerrain 22 121.6 22 1 121.6 27.53 0 121.6 33.07 0 121.6 38.6 1 121.4 39.27 0 121.43 40.2 0 121 40.6 1 120.57 41.0 0 119.67 41.0 0 119 41 1 118.33 41.0 0 117.43 41.0 0 117 40.6 1 116.57 40.2 0 116.6 39.27 0 116.4 38.6 1 116.4 33.07 0 116.4 27.53 0 116.4 22 1 118.13 22.0 0 119.87 22.0 0 121.6 22 1 -1 false true /object_textures/mouth.png 
-EnemySpawner 119 42.2 1 Enemies.Enemies.Scuttler 0 
-BezierTerrain 22 130.6 22 1 130.6 27.87 0 130.6 33.73 0 130.6 39.6 1 130.4 40.27 0 130.43 41.2 0 130 41.6 1 129.57 42.0 0 128.67 42.0 0 128 42 1 127.33 42.0 0 126.43 42.0 0 126 41.6 1 125.57 41.2 0 125.6 40.27 0 125.4 39.6 1 125.4 33.73 0 125.4 27.87 0 125.4 22 1 127.13 22.0 0 128.87 22.0 0 130.6 22 1 -1 false true /object_textures/mouth.png 
-EnemySpawner 128 43.2 1 Enemies.Enemies.Scuttler 0 
-BezierTerrain 22 139.6 22 1 139.6 27.53 0 139.6 33.07 0 139.6 38.6 1 139.4 39.27 0 139.43 40.2 0 139 40.6 1 138.57 41.0 0 137.67 41.0 0 137 41 1 136.33 41.0 0 135.43 41.0 0 135 40.6 1 134.57 40.2 0 134.6 39.27 0 134.4 38.6 1 134.4 33.07 0 134.4 27.53 0 134.4 22 1 136.13 22.0 0 137.87 22.0 0 139.6 22 1 -1 false true /object_textures/mouth.png 
-EnemySpawner 137 42.2 1 Enemies.Enemies.Scuttler 0 
-BezierTerrain 22 147.6 22 1 147.6 28.2 0 147.6 34.4 0 147.6 40.6 1 147.4 41.27 0 147.43 42.2 0 147 42.6 1 146.57 43.0 0 145.67 43.0 0 145 43 1 144.33 43.0 0 143.43 43.0 0 143 42.6 1 142.57 42.2 0 142.6 41.27 0 142.4 40.6 1 142.4 34.4 0 142.4 28.2 0 142.4 22 1 144.13 22.0 0 145.87 22.0 0 147.6 22 1 -1 false true /object_textures/mouth.png 
-EnemySpawner 145 44.2 1 Enemies.Enemies.Scuttler 0 
-BezierTerrain 28 106 72 1 106.0 69.33 0 106.0 66.67 0 106 64 1 108.67 65.0 0 111.17 67.67 0 114 67 1 116.83 66.33 0 120.0 60.5 0 123 60 1 126.0 59.5 0 129.0 64.17 0 132 64 1 135.0 63.83 0 138.0 58.83 0 141 59 1 144.0 59.17 0 146.5 64.5 0 150 65 1 153.5 65.5 0 158.0 63.0 0 162 62 1 162.0 65.33 0 162.0 68.67 0 162 72 1 143.33 72.0 0 124.67 72.0 0 106 72 1 -1 false true /object_textures/mouth.png 
-SBTerrain 114 66.8 2 sb_bulb.txt e8a23c 
-SBTerrain 132 63.7 2 sb_vine_l.txt 3f8a4a 
-SBTerrain 150 64.7 2 sb_bulb.txt e8a23c 
+89 19 30.0 90.0 
+18 
+OneWay 88.0 9.0 9.0 1.0 0 -1 /object_textures/oneway.png 
+OneWay 87.0 34.0 8.0 1.0 0 -1 /object_textures/oneway.png 
+GameObject 89.0 65.5 64.0 7.0 -1 /object_textures/mouth.png 
+GameObject 66.5 35.5 19.0 53.0 -1 /object_textures/mouth.png 
+GameObject 103.0 9.850000000000001 2.0 71.7 -1 /object_textures/mouth.png 
+GameObject 111.5 61.0 19.0 2.0 -1 /object_textures/mouth.png 
+GameObject 90.0 -15.5 70.0 21.0 -1 /object_textures/mouth.png 
+GameObject 114.5 20.0 21.0 50.0 -1 /object_textures/mouth.png 
+SBTerrain 78.5 21.0 2.0 sb_leaf_r.txt 8cc04a 
+SBTerrain 99.0 27.0 2.0 sb_leaf_l.txt 8cc04a 
+SBTerrain 86.0 55.0 2.0 sb_bulb.txt e8a23c 
+SBTerrain 94.0 57.6 2.0 sb_vine_s.txt 3f8a4a 
+GameObject 114.5 45.5 21.0 1.0 -1 /object_textures/mouth.png 
+BezierTerrain 25 74.0 9.0 1 74.67 9.0 0 75.33 9.0 0 76.0 9.0 1 77.0 11.33 0 78.67 13.17 0 79.0 16.0 1 79.33 18.83 0 77.92 22.33 0 78.0 26.0 1 78.08 29.67 0 79.67 34.0 0 79.5 38.0 1 79.33 42.0 0 77.08 46.0 0 77.0 50.0 1 76.92 54.0 0 78.33 58.0 0 79.0 62.0 1 77.33 62.0 0 75.67 62.0 0 74.0 62.0 1 74.0 44.33 0 74.0 26.67 0 74.0 9.0 1 -1 false true /object_textures/mouth.png 
+BezierTerrain 22 104.0 40.0 1 103.0 40.0 0 101.0 40.0 0 100.0 40.0 1 100.0 37.0 0 99.0 34.0 0 99.0 30.0 1 99.0 26.0 0 100.0 22.0 0 100.0 18.0 1 100.0 14.0 0 99.0 10.0 0 99.0 6.0 1 99.0 2.0 0 100.0 -1.0 0 100.0 -5.0 1 101.0 -5.0 0 103.0 -5.0 0 104.0 -5.0 1 104.0 10.0 0 104.0 25.0 0 104.0 40.0 1 -1 false true /object_textures/mouth.png 
+BezierTerrain 19 100.0 -26.0 1 100.0 -18.67 0 100.0 -11.33 0 100.0 -4.0 1 97.33 -4.4 0 95.0 -5.07 0 92.0 -5.2 1 89.0 -5.33 0 85.0 -4.83 0 82.0 -4.8 1 79.0 -4.77 0 76.67 -4.93 0 74.0 -5.0 1 74.0 -12.0 0 74.0 -19.0 0 74.0 -26.0 1 82.67 -26.0 0 91.33 -26.0 0 100.0 -26.0 1 -1 false true /object_textures/mouth.png 
+BezierTerrain 16 104.0 40.0 1 104.0 42.0 0 104.0 44.0 0 104.0 46.0 1 103.0 46.03 0 102.0 46.27 0 101.0 46.1 1 100.0 45.93 0 99.0 45.37 0 98.0 45.0 1 98.0 43.33 0 98.0 41.67 0 98.0 40.0 1 100.0 40.0 0 102.0 40.0 0 104.0 40.0 1 -1 false true /object_textures/mouth.png 
+BezierTerrain 19 78.0 64.0 1 78.0 62.0 0 78.0 60.0 0 78.0 58.0 1 80.67 57.0 0 83.33 55.0 0 86.0 55.0 1 88.67 55.0 0 91.33 57.17 0 94.0 58.0 1 96.67 58.83 0 99.33 59.33 0 102.0 60.0 1 102.0 61.33 0 102.0 62.67 0 102.0 64.0 1 94.0 64.0 0 86.0 64.0 0 78.0 64.0 1 -1 false true /object_textures/mouth.png 
+134 47 60.0 50.0 
+18 
+Acid 132.0 28.0 40.0 8.0 -1 /object_textures/acid.png 
+GameObject 134.0 71.0 60.0 2.0 -1 /object_textures/mouth.png 
+GameObject 134.0 23.0 60.0 2.0 -1 /object_textures/mouth.png 
+GameObject 106.5 34.0 11.0 24.0 -1 /object_textures/mouth.png 
+GameObject 159.5 35.0 15.0 26.0 -1 /object_textures/mouth.png 
+GameObject 163.0 66.0 2.0 8.0 -1 /object_textures/mouth.png 
+EnemySpawner 119.0 42.2 1 Enemies.Enemies.Scuttler 0 
+EnemySpawner 128.0 43.2 1 Enemies.Enemies.Scuttler 0 
+EnemySpawner 137.0 42.2 1 Enemies.Enemies.Scuttler 0 
+EnemySpawner 145.0 44.2 1 Enemies.Enemies.Scuttler 0 
+SBTerrain 114.0 66.8 2.0 sb_bulb.txt e8a23c 
+SBTerrain 132.0 63.7 2.0 sb_vine_l.txt 3f8a4a 
+SBTerrain 150.0 64.7 2.0 sb_bulb.txt e8a23c 
+GameObject 119.0 32.0 4.0 20.0 -1 /object_textures/mouth.png 
+GameObject 128.0 32.5 4.0 21.0 -1 /object_textures/mouth.png 
+GameObject 137.0 32.0 4.0 20.0 -1 /object_textures/mouth.png 
+GameObject 145.0 33.0 4.0 22.0 -1 /object_textures/mouth.png 
+BezierTerrain 28 106.0 72.0 1 106.0 69.33 0 106.0 66.67 0 106.0 64.0 1 108.67 65.0 0 111.17 67.67 0 114.0 67.0 1 116.83 66.33 0 120.0 60.5 0 123.0 60.0 1 126.0 59.5 0 129.0 64.17 0 132.0 64.0 1 135.0 63.83 0 138.0 58.83 0 141.0 59.0 1 144.0 59.17 0 146.5 64.5 0 150.0 65.0 1 153.5 65.5 0 158.0 63.0 0 162.0 62.0 1 162.0 65.33 0 162.0 68.67 0 162.0 72.0 1 143.33 72.0 0 124.67 72.0 0 106.0 72.0 1 -1 false true /object_textures/mouth.png 
 194.0 57.0 60 54 
 19 
 GameObject 165.0 73.0 2 22 -1 /object_textures/mouth.png 
@@ -125,27 +123,27 @@ SBTerrain 238 74 2 sb_bulb_xl.txt e8a23c
 SBTerrain 248 77.7 2 sb_vine_s.txt 3f8a4a 
 SBTerrain 226 46 2 sb_leaf_r.txt 8cc04a 
 SBTerrain 260 6 2 sb_leaf_l.txt 8cc04a 
-296.0 0.0 68 60 
+296 0 68.0 60.0 
 22 
-GameObject 263.0 14.0 2 32 -1 /object_textures/mouth.png 
-GameObject 296.0 29.0 68 2 -1 /object_textures/mouth.png 
-GameObject 296.0 -29.0 68 2 -1 /object_textures/mouth.png 
-Acid 296.0 -25.0 52 6 -1 /object_textures/acid.png 
-GameObject 264.5 -23.15 11 13.7 -1 /object_textures/mouth.png 
-GameObject 329.0 0.0 2 56 -1 /object_textures/mouth.png 
-BezierTerrain 16 270 -30 1 270.0 -26.0 0 270.0 -22.0 0 270 -18 1 269.0 -17.27 0 268.33 -16.13 0 267 -15.8 1 265.67 -15.47 0 263.67 -15.93 0 262 -16 1 262.0 -20.67 0 262.0 -25.33 0 262 -30 1 264.67 -30.0 0 267.33 -30.0 0 270 -30 1 -1 false true /object_textures/mouth.png 
-SBTerrain 273 -18 2 sb_trampoline.txt 6fa03c 
-Circle 273 -18.5 0.7 -1 /object_textures/mouth.png 
-Circle 299 -18.5 0.7 -1 /object_textures/mouth.png 
-SBTerrain 309 -22 2 sb_lily.txt 4fae5a 
-SBTerrain 318 -22 2 sb_lily_t.txt 4fae5a 
-Bouncer 327.5 -6 1 -1 /object_textures/bounce.png 
-SBTerrain 290 2 2 sb_hammock_l.txt d9705a 
-Circle 290 1.5 0.7 -1 /object_textures/mouth.png 
-Circle 304 1.5 0.7 -1 /object_textures/mouth.png 
-BezierTerrain 25 283.5 8.1 1 283.5 8.52 0 282.31 8.75 0 281.225 8.9 1 280.14 9.05 0 278.41 9.0 0 277 9 1 275.59 9.0 0 273.86 9.05 0 272.775 8.9 1 271.69 8.75 0 270.45 8.55 0 270.5 8.1 1 270.55 7.65 0 271.96 6.72 0 273.1 6.2 1 274.24 5.68 0 275.97 4.97 0 277.325 5 1 278.68 5.03 0 280.2 5.88 0 281.225 6.4 1 282.25 6.92 0 283.5 7.68 0 283.5 8.1 1 -1 false true /object_textures/mouth.png 
-SBTerrain 277 8.7 2 sb_blossom.txt e8a23c 
-BezierTerrain 28 264 30 1 264.0 26.67 0 264.0 23.33 0 264 20 1 267.33 21.0 0 270.67 23.17 0 274 23 1 277.33 22.83 0 280.67 18.83 0 284 19 1 287.33 19.17 0 290.67 24.17 0 294 24 1 297.33 23.83 0 300.67 18.33 0 304 18 1 307.33 17.67 0 310.0 22.33 0 314 22 1 318.0 21.67 0 323.33 18.0 0 328 16 1 328.0 20.67 0 328.0 25.33 0 328 30 1 306.67 30.0 0 285.33 30.0 0 264 30 1 -1 false true /object_textures/mouth.png 
-SBTerrain 274 22.7 2 sb_bulb.txt e8a23c 
-SBTerrain 294 23.7 2 sb_vine_l.txt 3f8a4a 
-SBTerrain 314 21.7 2 sb_bulb.txt e8a23c 
+Acid 299.0 -25.0 58.0 6.0 -1 /object_textures/acid.png 
+Bouncer 327.5 -6.0 1 -1 /object_textures/bounce.png 
+GameObject 263.0 14.0 2.0 32.0 -1 /object_textures/mouth.png 
+GameObject 296.0 29.0 68.0 2.0 -1 /object_textures/mouth.png 
+GameObject 296.0 -29.0 68.0 2.0 -1 /object_textures/mouth.png 
+GameObject 264.5 -23.15 11.0 13.7 -1 /object_textures/mouth.png 
+GameObject 329.0 0.0 2.0 56.0 -1 /object_textures/mouth.png 
+SBTerrain 273.0 -18.0 2.0 sb_trampoline.txt 6fa03c 
+SBTerrain 309.0 -22.0 2.0 sb_lily.txt 4fae5a 
+SBTerrain 318.0 -22.0 2.0 sb_lily_t.txt 4fae5a 
+SBTerrain 290.0 2.0 2.0 sb_hammock_l.txt d9705a 
+SBTerrain 277.0 8.7 2.0 sb_blossom.txt e8a23c 
+SBTerrain 274.0 22.7 2.0 sb_bulb.txt e8a23c 
+SBTerrain 294.0 23.7 2.0 sb_vine_l.txt 3f8a4a 
+SBTerrain 314.0 21.7 2.0 sb_bulb.txt e8a23c 
+BezierTerrain 16 270.0 -30.0 1 270.0 -26.0 0 270.0 -22.0 0 270.0 -18.0 1 269.0 -17.27 0 268.33 -16.13 0 267.0 -15.8 1 265.67 -15.47 0 263.67 -15.93 0 262.0 -16.0 1 262.0 -20.67 0 262.0 -25.33 0 262.0 -30.0 1 264.67 -30.0 0 267.33 -30.0 0 270.0 -30.0 1 -1 false true /object_textures/mouth.png 
+Circle 273.0 -18.5 0.7 -1 /object_textures/mouth.png 
+Circle 299.0 -18.5 0.7 -1 /object_textures/mouth.png 
+Circle 290.0 1.5 0.7 -1 /object_textures/mouth.png 
+Circle 304.0 1.5 0.7 -1 /object_textures/mouth.png 
+BezierTerrain 25 283.5 8.1 1 283.5 8.52 0 282.31 8.75 0 281.225 8.9 1 280.14 9.05 0 278.41 9.0 0 277.0 9.0 1 275.59 9.0 0 273.86 9.05 0 272.775 8.9 1 271.69 8.75 0 270.45 8.55 0 270.5 8.1 1 270.55 7.65 0 271.96 6.72 0 273.1 6.2 1 274.24 5.68 0 275.97 4.97 0 277.325 5.0 1 278.68 5.03 0 280.2 5.88 0 281.225 6.4 1 282.25 6.92 0 283.5 7.68 0 283.5 8.1 1 -1 false true /object_textures/mouth.png 
+BezierTerrain 28 264.0 30.0 1 264.0 26.67 0 264.0 23.33 0 264.0 20.0 1 267.33 21.0 0 270.67 23.17 0 274.0 23.0 1 277.33 22.83 0 280.67 18.83 0 284.0 19.0 1 287.33 19.17 0 290.67 24.17 0 294.0 24.0 1 297.33 23.83 0 300.67 18.33 0 304.0 18.0 1 307.33 17.67 0 310.0 22.33 0 314.0 22.0 1 318.0 21.67 0 323.33 18.0 0 328.0 16.0 1 328.0 20.67 0 328.0 25.33 0 328.0 30.0 1 306.67 30.0 0 285.33 30.0 0 264.0 30.0 1 -1 false true /object_textures/mouth.png 

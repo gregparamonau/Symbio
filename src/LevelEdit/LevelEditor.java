@@ -67,19 +67,21 @@ public class LevelEditor {
 	        	 g.drawImage(Start.imgs[(Start.count + 1)%2], 0, 0, this);
 	         }
 	     };*/
-	     Start.pane.setSize(Start.frame.getWidth(), Start.frame.getHeight());
+	    Start.pane.setSize(Start.frame.getWidth(), Start.frame.getHeight());
 	     
-	     Start.pane.setOpaque(true);
-	     Start.pane.setBackground(Color.WHITE);
+		Start.pane.setOpaque(true);
+	    Start.pane.setBackground(Color.WHITE);
 	     
-	     GraphicsDevice gd = GraphicsEnvironment.getLocalGraphicsEnvironment().getDefaultScreenDevice();
-	     gd.setFullScreenWindow(Start.frame); // go fullscreen
+	    GraphicsDevice gd = GraphicsEnvironment.getLocalGraphicsEnvironment().getDefaultScreenDevice();
+	    gd.setFullScreenWindow(Start.frame); // go fullscreen
 
-	     Start.frame.getContentPane().add(Start.pane); 
-	     Start.frame.setVisible(true); // show it
+	    Start.frame.getContentPane().add(Start.pane); 
+	    Start.frame.setVisible(true); // show it
 
-	     Start.pane.revalidate(); // force layout
+	    Start.pane.revalidate(); // force layout
 	     //Start.pane.repaint();    // initial draw
+
+		Start.cam.get_screen();
 		
 		/*Start.imgs[0] = new BufferedImage(Start.pane.getWidth(), Start.pane.getHeight(), BufferedImage.TYPE_INT_ARGB);
 		Start.imgs[1] = new BufferedImage(Start.pane.getWidth(), Start.pane.getHeight(), BufferedImage.TYPE_INT_ARGB);
@@ -138,7 +140,7 @@ public class LevelEditor {
 	}
 	public static void draw_view(Graphics g) {
 		g.setColor(Color.white);
-		g.fillRect(0, 0, Start.screen_width, Start.screen_height);
+		g.fillRect(0, 0, Camera.res_width, Camera.res_height);
 		
 		draw_grid(g);
 		
@@ -152,14 +154,14 @@ public class LevelEditor {
 			RoomEditor.draw_view(g);
 		}
 		
-		if (Start.o_pane != null) Start.o_pane.draw(g, Start.pane, pos.x, pos.y, "edit");
+		if (Start.o_pane != null) Start.o_pane.draw(g, pos.x, pos.y, "edit");
 		
-		Text.draw_string(g, Start.pane, LevelEditor.pos.x, LevelEditor.pos.y, "edit", "" + LevelEditor.pos, new Rectangle(LevelEditor.pos.x - 80, LevelEditor.pos.y + 70, 100, 10), 3);
+		Text.draw_string(g, LevelEditor.pos.x, LevelEditor.pos.y, "edit", "" + LevelEditor.pos, new Rectangle(LevelEditor.pos.x - 80, LevelEditor.pos.y + 70, 100, 10), 3);
 		//g.setColor(Color.black);
 		//g.drawString("pos: " + LevelEditor.pos, 50, 50);
 		
-		click.draw_node(g, Start.pane, pos.x, pos.y, "edit", Color.green);
-		mouse_pos.draw_node(g, Start.pane, pos.x, pos.y, "edit", Color.blue);
+		click.draw_node(g, pos.x, pos.y, Color.green);
+		mouse_pos.draw_node(g, pos.x, pos.y, Color.blue);
 	}
 	public static void draw_grid(Graphics g) {
 		g.setColor(Color.black);

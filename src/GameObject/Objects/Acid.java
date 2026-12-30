@@ -16,6 +16,7 @@ import Logic.Collision.Polygon;
 import Logic.Collision.Rectangle;
 import Logic.Utilities.Utility;
 import Main.Game;
+import Main.Start;
 import Rendering.Animation;
 import Rendering.Camera;
 
@@ -61,7 +62,7 @@ public class Acid extends GameObject{
 			this.move(Vector2.sub(Game.current_room.objects[this.object_handle].pos, Game.current_room.objects[this.object_handle].last_pos));
 
 		
-		if (!this.on_screen(Game.cam.pos)) return;
+		if (!this.on_screen(Start.cam.pos)) return;
 		this.update_bubbles();
 	}
 	public boolean collide_with(Rectangle in, boolean col_action) {
@@ -78,12 +79,12 @@ public class Acid extends GameObject{
 		//nothing to see here :)
 	}
 	
-	public void draw_object(Graphics g, JPanel pane, double xin, double yin, String location) {
+	public void draw_object(Graphics g, double xin, double yin, String location) {
 		if (location.equals("game")) {
-			this.draw_bubbles(g, pane, xin, yin, location);
-			this.draw_with_sprite(g, pane, xin, yin, this.sprite, location);
+			this.draw_bubbles(g, xin, yin);
+			this.draw_with_sprite(g, xin, yin, this.sprite);
 		}
-		if (location.equals("edit")) this.draw(g, pane, xin, yin, location, true);
+		if (location.equals("edit")) this.draw(g, xin, yin, true);
 	}
 	
 	public void generate_sprite(GameObject[] objects, String in) {
@@ -130,7 +131,7 @@ public class Acid extends GameObject{
 	void update_bubbles() {
 		long a = System.nanoTime();
 		for (int x = 0; x<this.bubbles.length; x++) {
-			if (!Game.cam.bounds.contains(Vector2.add(this.bubbles[x], this.pos))) continue;
+			if (!Start.cam.bounds.contains(Vector2.add(this.bubbles[x], this.pos))) continue;
 			
 			if (this.bubble_anims[x].ended) {
 				this.respawn_bubble(x);
@@ -155,10 +156,10 @@ public class Acid extends GameObject{
 		long b = System.nanoTime();
 		// System.out.println("	UB: " + (double)(b - a) / 1000000);
 	}
-	void draw_bubbles(Graphics g, JPanel pane, double xin, double yin, String location) {
+	void draw_bubbles(Graphics g, double xin, double yin) {
 		for (int x = 0; x<this.bubbles.length; x++) {
-			if (!Game.cam.bounds.contains(Vector2.add(this.bubbles[x], this.pos))) continue;
-			this.bubble_anims[x].play(true, Vector2.add(this.pos, this.bubbles[x]), false, g, pane, xin, yin, location);
+			if (!Start.cam.bounds.contains(Vector2.add(this.bubbles[x], this.pos))) continue;
+			this.bubble_anims[x].play(true, Vector2.add(this.pos, this.bubbles[x]), false, g, xin, yin);
 		}
 	}
 	public void respawn_bubble(int id) {

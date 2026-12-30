@@ -96,14 +96,14 @@ public class Enemy extends Rectangle{
 		}
 	}
 	
-	public void draw_enemy(Graphics g, JPanel pane, double xin, double yin, String location) {
+	public void draw_enemy(Graphics g, double xin, double yin) {
 		if (this.damaged) this.fill = Color.red;
 		else this.fill = Color.gray;
 		
 		this.damaged = false;
 		
-		this.draw(g, pane, xin, yin, location, false);
-		Vector2 temp = Vector2.converted_pos(this.pos, pane, xin, yin, location);
+		this.draw(g, xin, yin, false);
+		Vector2 temp = Vector2.converted_pos(this.pos, xin, yin);
 		
 		g.drawString("health: " + this.health, (int)temp.x, (int)temp.y);
 		

@@ -187,7 +187,7 @@ public class BezierTerrain extends GameObject{
 	//TODO: 4 momentum methods
 	
 	
-	public void draw_object(Graphics g, JPanel pane, double xin, double yin, String location) {
+	public void draw_object(Graphics g, double xin, double yin, String location) {
 		if (location.equals("edit")) {
 			
 			//System.out.println("lines.length: " + this.shape.lines.length);
@@ -202,48 +202,48 @@ public class BezierTerrain extends GameObject{
 				Vector2 norm = Vector2.add(this.shape.lines[x].norm()._mult(5), cent);
 				
 				
-				Vector2 conv_a = Vector2.converted_pos(this.shape.lines[x].a, pane, xin, yin, location);
-				Vector2 conv_b = Vector2.converted_pos(this.shape.lines[x].b, pane, xin, yin, location);
+				Vector2 conv_a = Vector2.converted_pos(this.shape.lines[x].a, xin, yin);
+				Vector2 conv_b = Vector2.converted_pos(this.shape.lines[x].b, xin, yin);
 				
 				g.drawLine((int)conv_a.x, (int)conv_a.y, (int)conv_b.x, (int)conv_b.y);
 				
-				conv_a = Vector2.converted_pos(cent, pane, xin, yin, location);
-				conv_b = Vector2.converted_pos(norm, pane, xin, yin, location);
+				conv_a = Vector2.converted_pos(cent, xin, yin);
+				conv_b = Vector2.converted_pos(norm, xin, yin);
 				
 				g.drawLine((int)conv_a.x, (int)conv_a.y, (int)conv_b.x, (int)conv_b.y);
 				
 			}
 			
 			g.setColor(new Color(45, 223, 255, 128));
-			this.fill_shape_edit(g, pane, xin, yin);
+			this.fill_shape_edit(g, xin, yin);
 			
 			
 			
 			for (int x = 0; x<this.shape.control_points.length; x++) {
 				if (x == 0) {
-					this.shape.control_points[x].draw_node(g, pane, xin, yin, location, Color.green);
+					this.shape.control_points[x].draw_node(g, xin, yin, Color.green);
 					continue;
 				}
 				if (x == this.shape.control_points.length - 1) {
-					this.shape.control_points[x].draw_node(g, pane, xin, yin, location, Color.red);
+					this.shape.control_points[x].draw_node(g, xin, yin, Color.red);
 					continue;
 				}
 				
-				this.shape.control_points[x].draw_node(g, pane, xin, yin, location, Color.magenta);
+				this.shape.control_points[x].draw_node(g, xin, yin, Color.magenta);
 
 
 			}
 			
 		}
 		if (location.equals("game")) {
-			this.draw_with_sprite(g, pane, xin, yin, this.sprite, location);
+			this.draw_with_sprite(g, xin, yin, this.sprite);
 			
 			if (!Game.debug_mode) return;
 			
-			this.shape.bounding_box.draw_border(g, pane, xin, yin, location);
-			//this.draw_border(g, pane, xin, yin, location);
+			this.shape.bounding_box.draw_border(g, xin, yin);
+			//this.draw_border(g, xin, yin);
 			
-			//this.shape.test.draw_border(g, pane, xin, yin, location);
+			//this.shape.test.draw_border(g, xin, yin);
 			
 			for (int x = 0; x<this.shape.lines.length; x++) {
 				g.setColor(Color.red);
@@ -253,14 +253,14 @@ public class BezierTerrain extends GameObject{
 				Vector2 norm = Vector2.add(this.shape.lines[x].norm()._mult(5), cent);
 				
 				
-				Vector2 conv_a = Vector2.converted_pos(this.shape.lines[x].a, pane, xin, yin, location);
-				Vector2 conv_b = Vector2.converted_pos(this.shape.lines[x].b, pane, xin, yin, location);
+				Vector2 conv_a = Vector2.converted_pos(this.shape.lines[x].a, xin, yin);
+				Vector2 conv_b = Vector2.converted_pos(this.shape.lines[x].b, xin, yin);
 				
 				g.drawLine((int)conv_a.x, (int)conv_a.y, (int)conv_b.x, (int)conv_b.y);
-				this.shape.lines[x].a.draw_node(g, pane, xin, yin, location, fill);
+				this.shape.lines[x].a.draw_node(g, xin, yin, fill);
 				
-				conv_a = Vector2.converted_pos(cent, pane, xin, yin, location);
-				conv_b = Vector2.converted_pos(norm, pane, xin, yin, location);
+				conv_a = Vector2.converted_pos(cent, xin, yin);
+				conv_b = Vector2.converted_pos(norm, xin, yin);
 				
 				g.drawLine((int)conv_a.x, (int)conv_a.y, (int)conv_b.x, (int)conv_b.y);
 				
@@ -269,19 +269,19 @@ public class BezierTerrain extends GameObject{
 		}
 	}
 	
-	public void draw_border(Graphics g, JPanel in, double xin, double yin, String location) {
+	public void draw_border(Graphics g, double xin, double yin) {
 		
 		for (int x = 0; x<this.shape.control_points.length; x++) {
 			if (x == 0) {
-				this.shape.control_points[x].draw_node(g, in, xin, yin, location, Color.green);
+				this.shape.control_points[x].draw_node(g, xin, yin, Color.green);
 				continue;
 			}
 			if (x == this.shape.control_points.length - 1) {
-				this.shape.control_points[x].draw_node(g, in, xin, yin, location, Color.red);
+				this.shape.control_points[x].draw_node(g, xin, yin, Color.red);
 				continue;
 			}
 			
-			this.shape.control_points[x].draw_node(g, in, xin, yin, location, Color.magenta);
+			this.shape.control_points[x].draw_node(g, xin, yin, Color.magenta);
 
 
 		}
@@ -323,12 +323,12 @@ public class BezierTerrain extends GameObject{
 		g.fillPolygon(pnts[0], pnts[1], polygon.length);
 	}
 	
-	public void fill_shape_edit(Graphics g, JPanel pane, double xin, double yin) {
+	public void fill_shape_edit(Graphics g, double xin, double yin) {
 	    Vector2[] polygon = this.shape.to_polygon(this.start_full);
 	    
 	    int[][] pnts = new int[2][polygon.length];
 	    for (int x = 0; x < polygon.length; x++) {
-	        Vector2 conv = Vector2.converted_pos(polygon[x], pane, xin, yin, "edit");
+	        Vector2 conv = Vector2.converted_pos(polygon[x], xin, yin);
 	        pnts[0][x] = (int)conv.x;
 	        pnts[1][x] = (int)conv.y;
 	    }

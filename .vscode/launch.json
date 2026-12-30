@@ -1,0 +1,19 @@
+{
+	"version": "0.2.0",
+	"configurations": [
+		{
+			"type": "java",
+			"name": "Symbio",
+			"request": "launch",
+			"mainClass": "Main.Start",
+			"vmArgs": "-XstartOnFirstThread -Djava.awt.headless=true"
+		},
+		{
+			"type": "java",
+			"name": "GPU test",
+			"request": "launch",
+			"mainClass": "Main.GPUTest",
+			"vmArgs": "-XstartOnFirstThread -Djava.awt.headless=true"
+		}
+	]
+}

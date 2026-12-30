@@ -20,6 +20,7 @@ import Logic.Vector2;
 import Logic.Collision.Polygon;
 import Logic.Collision.Rectangle;
 import Main.Game;
+import Main.Start;
 import Rendering.Animation;
 import Rendering.Camera;
 
@@ -91,6 +92,7 @@ public class Room extends Rectangle{
 		
 		
 		this.generate_terrain_sprites("/object_textures/alina_colors.png");
+		
 		
 		//System.exit(0);
 		
@@ -388,7 +390,7 @@ public class Room extends Rectangle{
 				Animation.clear_anims();
 				//Animation.update_anims();
 				Game.current_room = DataManager.load_room(room_num, Camera.tile_size, false);
-				Game.cam.recalculate_bounds();
+				Start.cam.recalculate_bounds();
 				return;
 			}
 		}

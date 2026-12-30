@@ -126,17 +126,6 @@ public class Utility {
 	public static boolean on_screen_custom(Rectangle in, Rectangle screen) {
 		return Rectangle.intersect(in, screen);
 	}
-	public static boolean on_screen(Rectangle in, Vector2 pos) {
-		//TODO: FIX THIS BITCH GAME BREAKER
-		//return true;
-		return dx(in, pos) < Start.pane.getWidth() / 2 / 8;// && dy(in, pos) < Game.pane.getHeight() / 2 / 8;
-	}
-	public static boolean on_screen_x(Rectangle in, Vector2 pos) {
-		return dx(in, pos) < Start.pane.getWidth()/2;
-	}
-	public static boolean on_screen_y(Rectangle in, Vector2 pos) {
-		return dy(in, pos) < Start.pane.getHeight()/2;
-	}
 	public static double dx(Rectangle in, Vector2 pos) {
 		return (Math.abs(pos.x - in.pos.x) - in.width/2);
 	}

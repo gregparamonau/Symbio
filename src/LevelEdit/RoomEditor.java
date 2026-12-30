@@ -53,7 +53,7 @@ public class RoomEditor {
 	
 	public static void draw_view(Graphics g) {
 		try {
-			room.draw(g, Start.pane, LevelEditor.pos.x, LevelEditor.pos.y, "edit", false);
+			room.draw(g, LevelEditor.pos.x, LevelEditor.pos.y,false);
 		}catch(Exception e) {e.printStackTrace();}	
 		
 		
@@ -66,14 +66,14 @@ public class RoomEditor {
 			if (x != last_object_selected) room.objects[x].fill = new Color(153, 217, 140, 192);
 			
 			
-			room.objects[x].draw_object(g, Start.pane, LevelEditor.pos.x, LevelEditor.pos.y, "edit");
+			room.objects[x].draw_object(g, LevelEditor.pos.x, LevelEditor.pos.y, "edit");
 			
-			Vector2 conv = Vector2.converted_pos(room.objects[x].pos, Start.pane, LevelEditor.pos.x, LevelEditor.pos.y, "edit");
+			Vector2 conv = Vector2.converted_pos(room.objects[x].pos, LevelEditor.pos.x, LevelEditor.pos.y);
 			g.setColor(Color.black);
 			g.drawString(x + "", (int)conv.x, (int)conv.y);
 		}
 		
-		if (object_select[0] != -1 && object_select[1] != -1) room.objects[object_select[0]].nodes[object_select[1]].draw_node(g, Start.pane, LevelEditor.pos.x, LevelEditor.pos.y, "edit", Color.red);
+		if (object_select[0] != -1 && object_select[1] != -1) room.objects[object_select[0]].nodes[object_select[1]].draw_node(g, LevelEditor.pos.x, LevelEditor.pos.y, Color.red);
 		
 		draw_tile_grid(g);
 
@@ -87,8 +87,8 @@ public class RoomEditor {
 		g.setColor(Color.red);
 		for (int x = 0; x<room.width / tile_temp; x++) {
 			for (int y = 0; y<room.height / tile_temp; y++) {
-				new Rectangle(corner.x + tile_temp * (x + 0.5), corner.y - tile_temp * (y + 0.5), tile_temp - 2, tile_temp - 2).draw_border(g, Start.pane, LevelEditor.pos.x, LevelEditor.pos.y, "edit");
-				new Rectangle(corner.x + tile_temp * (x + 0.5), corner.y - tile_temp * (y + 0.5), tile_temp, tile_temp).draw_border(g, Start.pane, LevelEditor.pos.x, LevelEditor.pos.y, "edit");
+				new Rectangle(corner.x + tile_temp * (x + 0.5), corner.y - tile_temp * (y + 0.5), tile_temp - 2, tile_temp - 2).draw_border(g, LevelEditor.pos.x, LevelEditor.pos.y);
+				new Rectangle(corner.x + tile_temp * (x + 0.5), corner.y - tile_temp * (y + 0.5), tile_temp, tile_temp).draw_border(g, LevelEditor.pos.x, LevelEditor.pos.y);
 			}
 		}
 	}

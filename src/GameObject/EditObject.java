@@ -96,9 +96,9 @@ public class EditObject extends GameObject{
 		return null;
 	}
 	
-	public void draw_object(Graphics g, JPanel pane, double xin, double yin, String location) {
-		this.draw(g, pane, xin, yin, location, true);
-		this.draw_nodes(g, pane, xin, yin, location);
+	public void draw_object(Graphics g, double xin, double yin) {
+		this.draw(g, xin, yin, true);
+		this.draw_nodes(g, xin, yin);
 	}
 	public static GameObject default_object(Vector2 loc) {
 		return new EditObject(loc.x, loc.y, LevelEditor.grid_size, LevelEditor.grid_size, -1, sprite_name_default, 0);

@@ -6,6 +6,7 @@ import java.awt.Graphics;
 import javax.swing.JPanel;
 
 import Logic.Utilities.Utility;
+import Main.Start;
 import Rendering.Camera;
 
 public class Vector2 {
@@ -126,6 +127,8 @@ public class Vector2 {
 	public static Vector2 invert_y(Vector2 in) {
 		return new Vector2(in.x, -in.y);
 	}
+	public Vector2 _invert_x() {return new Vector2(-this.x, this.y);}
+	public Vector2 _invert_y() {return new Vector2(this.x, -this.y);}
 	public static double dist(Vector2 a, Vector2 b) {
 		return Math.sqrt((a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y));
 	}
@@ -162,32 +165,23 @@ public class Vector2 {
 		for (int x = 0; x<out.length; x++) out[x] = Vector2.add(in[x], add);
 		return out;
 	}
-	public static Vector2 converted_pos(Vector2 pos, JPanel in, double xin, double yin, String location) {
-		JPanel pane = in;
-		
-		//if (location.equals("edit")) pane = rescale(in, 1);
-		//else if (location.equals("game")) ;
-		pane = rescale(in, (double)1 / Camera.pixel_size);
-		
-		return new Vector2((int)Math.round(pos.x + pane.getWidth()/2 - xin), (int)Math.round(pane.getHeight()/2 - pos.y + yin));
+	public static Vector2 converted_pos(Vector2 pos, double xin, double yin) {
+		return new Vector2((int)Math.round(pos.x + Camera.res_width/2 - xin), (int)Math.round(Camera.res_height/2 - pos.y + yin));
 	}
-	public void draw_node(Graphics g, JPanel in, double xin, double yin, String location, Color fill) {
+	public void draw_node(Graphics g, double xin, double yin, Color fill) {
 		g.setColor(fill);
-		
-		JPanel pane = in;
-		pane = rescale(in, (double)1 / Camera.pixel_size);
-		
-		//(int)(this.pos.y + yin - pane.getHeight() / 2 - this.height / 2)
-		if (location.equals("edit")) g.drawOval((int)(this.x + pane.getWidth()/2 - xin - radius), (int)(pane.getHeight() / 2 - this.y + yin - radius), radius * 2, radius * 2);
-		else if (location.equals("game")) g.drawOval((int)(this.x + pane.getWidth()/2 - xin - radius), (int)(pane.getHeight() / 2 - this.y + yin - radius), radius * 2, radius * 2);
+
+		Vector2 temp = converted_pos(this, xin, yin);
+
+		g.drawOval((int)(temp.x - radius), (int)(temp.y - radius), radius * 2, radius * 2);
 	}
-	public void draw_vector(Graphics g, JPanel in, double xin, double yin, String location, Color fill, Vector2 start) {
+	public void draw_vector(Graphics g, double xin, double yin, Color fill, Vector2 start) {
 		g.setColor(fill);
 		
 		Vector2 end = add(this, start);
 		
-		Vector2 conv_start = converted_pos(start, in, xin, yin, location);
-		Vector2 conv_end = converted_pos(end, in, xin, yin, location);
+		Vector2 conv_start = converted_pos(start, xin, yin);
+		Vector2 conv_end = converted_pos(end, xin, yin);
 		
 		g.drawLine((int)conv_start.x, (int)conv_start.y, (int)conv_end.x, (int)conv_end.y);
 	}

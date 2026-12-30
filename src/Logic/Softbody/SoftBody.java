@@ -14,8 +14,10 @@ import Logic.Collision.Line;
 import Logic.Collision.Polygon;
 import Logic.Collision.Rectangle;
 import Main.Game;
+import Main.Start;
 import Player.Player;
 import GameObject.Objects.Mover;
+import DataManager.DataManager;
 
 public class SoftBody {
 	Vector2[] poss;
@@ -52,7 +54,7 @@ public class SoftBody {
 	public SoftBody(Vector2 pos, String filename, int id) {
 		double max_k = 0;
 		try {
-			BufferedReader read = new BufferedReader(new FileReader(filename));
+			BufferedReader read = DataManager.open(filename);
 			//file structure
 			//[# Nodes] [# external] [#frames] [# springs] [default mass] [default k]
 			double[] header = Arrays.stream(read.readLine().split(" ")).mapToDouble(Double::parseDouble).toArray();
@@ -589,11 +591,11 @@ public class SoftBody {
 	
 	
 	//draw TODO: make this work with proper texture rendering
-	public void draw(Graphics g, JPanel pane, double xpos, double ypos, String location) {
-		if (!Rectangle.intersect(this.pol.bounds, Game.cam.bounds)) return;
+	public void draw(Graphics g, double xpos, double ypos) {
+		if (!Rectangle.intersect(this.pol.bounds, Start.cam.bounds)) return;
 		//if (!(this.id == 2 || this.id == 3 || this.id == 4 || this.id == 6 || this.id == 14)) return;
 		
-		int[][] temp = this.to_polygon(pane, xpos, ypos, location);
+		int[][] temp = this.to_polygon(xpos, ypos);
 		g.setColor(this.fill);		
 		g.fillPolygon(temp[0], temp[1], this.external_nodes);
 		
@@ -603,7 +605,7 @@ public class SoftBody {
 		if (!Game.debug_mode) return;
 		
 		for (int x = 0; x<this.frame_inds.length; x++) {
-			temp = this.to_polygon(this.rest_pos[x], pane, xpos, ypos, location);
+			temp = this.to_polygon(this.rest_pos[x], xpos, ypos);
 			
 			g.setColor(Color.orange);
 			
@@ -611,7 +613,7 @@ public class SoftBody {
 		}
 		
 		for (int x = 0; x<this.nodes.length; x++) {
-			this.nodes[x].pos.draw_node(g, pane, xpos, ypos, location, Color.blue);
+			this.nodes[x].pos.draw_node(g, xpos, ypos, Color.blue);
 		}
 		
 		
@@ -642,17 +644,17 @@ public class SoftBody {
 		
 		for (int x = 0; x<this.springs.length; x++) {
 			if (this.springs[x] == null) continue;
-			this.springs[x].draw(g, pane, xpos, ypos, location, false);
+			this.springs[x].draw(g, xpos, ypos, false);
 		}
 		//for (int x = this.nodes.length * (this.nodes.length - 1) / 2; x<this.springs.length; x++) this.springs[x].draw(g);
 	
 	}
 	
-	public int[][] to_polygon(JPanel pane, double xpos, double ypos, String location) {
+	public int[][] to_polygon(double xpos, double ypos) {
 		int[][] out = new int[2][this.external_nodes];
 		
 		for (int x = 0; x<out[0].length; x++) {
-			Vector2 temp = Vector2.converted_pos(this.nodes[x].pos, pane, xpos, ypos, location);
+			Vector2 temp = Vector2.converted_pos(this.nodes[x].pos, xpos, ypos);
 			out[0][x] = (int)temp.x;
 			out[1][x] = (int)temp.y;
 
@@ -661,11 +663,11 @@ public class SoftBody {
 		return out;
 	}
 	
-	public int[][] to_polygon(Vector2[] in, JPanel pane, double xpos, double ypos, String location) {
+	public int[][] to_polygon(Vector2[] in, double xpos, double ypos) {
 	    int[][] out = new int[2][in.length];
 	    
 	    for (int x = 0; x < in.length; x++) {
-	        Vector2 temp = Vector2.converted_pos(in[x], pane, xpos, ypos, location);
+	        Vector2 temp = Vector2.converted_pos(in[x], xpos, ypos);
 	        out[0][x] = (int)temp.x;
 	        out[1][x] = (int)temp.y;
 	    }

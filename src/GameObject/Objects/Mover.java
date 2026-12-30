@@ -166,15 +166,15 @@ public class Mover extends GameObject{
 		Game.player.momentum.add(Vector2.mult(Vector2.sub(this.pos, this.last_pos), jump_momentum_mult));
 	}
 	
-	public void draw_object(Graphics g, JPanel pane, double xin, double yin, String location) {
+	public void draw_object(Graphics g, double xin, double yin, String location) {
 		
 		if (location.equals("game")) {
 			//this.draw(g, pane, xin, yin, location);
-			this.draw_with_sprite(g, pane, xin, yin, this.sprite, location);
+			this.draw_with_sprite(g, xin, yin, this.sprite);
 			
 			this.pol.draw(g);
 			
-			this.pol.bounds.draw(g, pane, xin, yin, location, start);
+			this.pol.bounds.draw(g, xin, yin, start);
 			
 			
 			/*int count = 0;
@@ -192,15 +192,12 @@ public class Mover extends GameObject{
 			}*/
 		}
 		if (location.equals("edit")) {
-			this.draw(g, pane, xin, yin, location, true);
+			this.draw(g, xin, yin, true);
 			for (int x = 0; x<this.nodes.length - 2; x++) {
-				new Line(this.nodes[x + 2], this.nodes[(x + 1) % (this.nodes.length - 2) + 2]).draw_line(g, fill, pane, xin, yin, location, true);
+				new Line(this.nodes[x + 2], this.nodes[(x + 1) % (this.nodes.length - 2) + 2]).draw_line(g, fill, xin, yin, true);
 			}
-			new Line(this.pos, this.nodes[2]).draw_line(g, fill, pane, xin, yin, location, true);
+			new Line(this.pos, this.nodes[2]).draw_line(g, fill, xin, yin, true);
 		}		
-	}
-	public void draw_nodes(Graphics g, JPanel pane, double xpos, double ypos, String location) {
-		for (Vector2 temp: this.nodes) temp.draw_node(g, pane, xpos, ypos, location, Color.magenta);
 	}
 	public void start_path_length() {
 		for (int x = 1; x<this.stops.length + 1; x++) {

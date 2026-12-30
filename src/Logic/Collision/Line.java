@@ -162,11 +162,11 @@ public class Line {
 		a.add(Vector2.scale_to_length(temp, -margin));
 		b.add(Vector2.scale_to_length(temp, margin));
 	}
-	public void draw_line(Graphics g, Color a, JPanel pane, double xpos, double ypos, String location, boolean draw_nodes) {
+	public void draw_line(Graphics g, Color a, double xpos, double ypos, boolean draw_nodes) {
 		g.setColor(a);
 		
-		Vector2 temp_a = Vector2.converted_pos(this.a, pane, xpos, ypos, location);
-		Vector2 temp_b = Vector2.converted_pos(this.b, pane, xpos, ypos, location);
+		Vector2 temp_a = Vector2.converted_pos(this.a, xpos, ypos);
+		Vector2 temp_b = Vector2.converted_pos(this.b, xpos, ypos);
 		
 		g.drawLine((int)temp_a.x, (int)temp_a.y, (int)temp_b.x, (int)temp_b.y);
 		
