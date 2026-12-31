@@ -1,16 +1,18 @@
 package Logic.Collision;
 
-import java.awt.Graphics;
+import java.awt.Color;
 
 import Logic.Vector2;
 import Logic.Softbody.Node;
 import Logic.Softbody.SoftBody;
+import Main.Start;
 
 
 public class Polygon {
 	public Vector2[] pnts;
 	public Line[] sides;
 	public Rectangle bounds; //every frame
+	public int[] triags;
 	//Constructors
 		//softbody parameter
 	public Polygon(SoftBody in) {
@@ -279,9 +281,9 @@ public class Polygon {
 		return false;
 	}
 	
-	public void draw(Graphics g) {
+	public void draw() {
 		for (int x = 0; x<this.sides.length; x++) {
-			//this.sides[x].draw_line(g, Color.green, Start.pane, Game.cam.pos.x, Game.cam.pos.y, "game", false);
+			this.sides[x].draw_line(Color.green, Start.cam.pos.x, Start.cam.pos.y, false);
 		}
 		
 		//this.bounds.draw_border(g, Start.pane, Game.cam.pos.x, Game.cam.pos.y, "game");

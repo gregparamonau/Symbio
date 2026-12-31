@@ -1,29 +1,9 @@
 package Main;
 
-import static org.lwjgl.glfw.GLFW.GLFW_CONTEXT_VERSION_MAJOR;
-import static org.lwjgl.glfw.GLFW.GLFW_CONTEXT_VERSION_MINOR;
-import static org.lwjgl.glfw.GLFW.GLFW_OPENGL_CORE_PROFILE;
-import static org.lwjgl.glfw.GLFW.GLFW_OPENGL_FORWARD_COMPAT;
-import static org.lwjgl.glfw.GLFW.GLFW_OPENGL_PROFILE;
-import static org.lwjgl.glfw.GLFW.GLFW_TRUE;
-import static org.lwjgl.glfw.GLFW.glfwCreateWindow;
-import static org.lwjgl.glfw.GLFW.glfwGetFramebufferSize;
-import static org.lwjgl.glfw.GLFW.glfwGetPrimaryMonitor;
-import static org.lwjgl.glfw.GLFW.glfwGetVideoMode;
-import static org.lwjgl.glfw.GLFW.glfwInit;
-import static org.lwjgl.glfw.GLFW.glfwMakeContextCurrent;
-import static org.lwjgl.glfw.GLFW.glfwSetFramebufferSizeCallback;
-import static org.lwjgl.glfw.GLFW.glfwSwapInterval;
-import static org.lwjgl.glfw.GLFW.glfwWindowHint;
-import static org.lwjgl.opengl.GL11.glViewport;
+import static org.lwjgl.glfw.GLFW.*;
+import static org.lwjgl.opengl.GL11.*;
 
 import java.awt.Graphics2D;
-import java.awt.geom.AffineTransform;
-import java.awt.image.AffineTransformOp;
-import java.awt.image.BufferedImage;
-
-import javax.swing.JFrame;
-import javax.swing.JPanel;
 
 import org.lwjgl.glfw.GLFWErrorCallback;
 import org.lwjgl.glfw.GLFWVidMode;
@@ -34,22 +14,16 @@ import Rendering.GPU;
 import Rendering.Text;
 import UI.OptionPane;
 import UI.Settings;
+import UI.UI;
 
 public class Start {
 	// public static int screen_width = (int)Toolkit.getDefaultToolkit().getScreenSize().getWidth();
 	// public static int screen_height = (int)Toolkit.getDefaultToolkit().getScreenSize().getHeight();
-	static long window;
+	public static long window;
 	
-	public static JFrame frame = null;
-	public static JPanel pane = null;
 	public static GLFWVidMode mode;
 	public static Graphics2D g = null;
-	
-	public static BufferedImage[] imgs = new BufferedImage[2];
-	public static Graphics2D[] gs = new Graphics2D[2];
-	static AffineTransform transform = AffineTransform.getScaleInstance(Camera.pixel_size, Camera.pixel_size);
-	public static AffineTransformOp op = new AffineTransformOp(transform, AffineTransformOp.TYPE_NEAREST_NEIGHBOR);
-	
+
 	public static Camera cam = new Camera(0, 0);
 	
 	public static int count = 0, choice = 0;
@@ -63,12 +37,10 @@ public class Start {
 	
 	public static void main(String[] args) {
 		try {
-			Text.start_font(Text.font_name);
-			
 			init();
 			Settings.load_settings();
-			// UI.main_menu();
-			Game.game();
+			UI.main_menu();
+			// Game.game();
 		} catch (Exception e) {
 			e.printStackTrace();
 			System.exit(0);
@@ -81,14 +53,13 @@ public class Start {
 
 		Camera.res_width = (int)(mode.width() / Camera.pixel_size);
 		Camera.res_height = (int)(mode.height() / Camera.pixel_size);
-		
-		imgs[0] = new BufferedImage(Camera.res_width, Camera.res_height + 2, BufferedImage.TYPE_INT_ARGB);
-		imgs[1] = new BufferedImage(Camera.res_width, Camera.res_height + 2, BufferedImage.TYPE_INT_ARGB);
-		
-		gs[0] = (Graphics2D) imgs[0].getGraphics();
-		gs[1] = (Graphics2D) imgs[1].getGraphics();
 
 		cam.gpu = new GPU();
+		Text.start_font(Text.font_name);
+		cam.start_sprite();
+
+		glfwSetMouseButtonCallback(window, (w, button, action, mods) -> UI.mouse_clicked(button, action));
+		glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_HIDDEN);
 
 	}
 	// public static void init_vis_start() {
@@ -143,7 +114,7 @@ public class Start {
         // 4. connect OpenGL to it
         glfwMakeContextCurrent(window);
         GL.createCapabilities();      // no gl calls before this line
-		glfwSetFramebufferSizeCallback(window, (win, fw, fh) -> glViewport(0, 0, fw, fh));
+		glfwSetFramebufferSizeCallback(window, (win, fw, fh) -> { GPU.win_w = fw; GPU.win_h = fh; });
         glfwSwapInterval(1);          // vsync
 
         // 5. real pixel size (double on retina)
@@ -151,7 +122,20 @@ public class Start {
         glfwGetFramebufferSize(window, w, h);
         glViewport(0, 0, w[0], h[0]);
 
+		GPU.win_w = w[0];
+		GPU.win_h = h[0];
+
 
         return window;
     }
+
+	public static void paint_frame() {
+		try {
+			Start.cam.gpu.render();
+
+			glfwSwapBuffers(Start.window);
+			glfwPollEvents();
+
+		}catch(Exception e) {e.printStackTrace();}
+	}
 }

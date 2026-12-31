@@ -1,5 +1,6 @@
 package GameObject.Objects;
 
+import java.awt.image.BufferedImage;
 import java.io.IOException;
 
 import javax.imageio.ImageIO;
@@ -8,6 +9,7 @@ import GameObject.GameObject;
 import Logic.Vector2;
 import Logic.Collision.Polygon;
 import Logic.Collision.Rectangle;
+import Main.Start;
 
 public class Sprite extends GameObject{
 	protected static String sprite_default = "/extra_textures/random_back.png"; //TODO: make this
@@ -51,7 +53,11 @@ public class Sprite extends GameObject{
 	//option 0
 	public void load_sprite() {
 		try {
-			this.sprite = ImageIO.read(getClass().getResource(this.sprite_name));
+			BufferedImage temp = ImageIO.read(getClass().getResource(this.sprite_name));
+
+			this.tex_id = Start.cam.gpu.load_texture(temp, true);
+			this.tex_w = temp.getWidth(); this.tex_h = temp.getHeight();
+			
 		}catch(IOException e) {
 			e.printStackTrace();
 		}

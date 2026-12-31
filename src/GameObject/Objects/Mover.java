@@ -10,6 +10,7 @@ import Logic.Collision.Line;
 import Logic.Collision.Rectangle;
 import Logic.Utilities.Utility;
 import Main.Game;
+import Main.Start;
 import Rendering.Camera;
 
 public class Mover extends GameObject{
@@ -150,16 +151,17 @@ public class Mover extends GameObject{
 	public void give_jump_momentum() {
 		Game.player.momentum.add(Vector2.mult(Vector2.sub(this.pos, this.last_pos), jump_momentum_mult));
 	}
-	
-	public void draw_object(Graphics g, double xin, double yin, String location) {
+
+	@Override
+	public void draw_object(double xin, double yin, String location) {
 		
 		if (location.equals("game")) {
 			//this.draw(g, pane, xin, yin, location);
-			this.draw_with_sprite(g, xin, yin, this.sprite);
+			this.draw_tex(xin, yin);
 			
-			this.pol.draw(g);
+			this.pol.draw();
 			
-			this.pol.bounds.draw(g, xin, yin, start);
+			this.pol.bounds.draw(xin, yin, start);
 			
 			
 			/*int count = 0;
@@ -177,11 +179,11 @@ public class Mover extends GameObject{
 			}*/
 		}
 		if (location.equals("edit")) {
-			this.draw(g, xin, yin, true);
+			this.draw(xin, yin, true);
 			for (int x = 0; x<this.nodes.length - 2; x++) {
-				new Line(this.nodes[x + 2], this.nodes[(x + 1) % (this.nodes.length - 2) + 2]).draw_line(g, fill, xin, yin, true);
+				new Line(this.nodes[x + 2], this.nodes[(x + 1) % (this.nodes.length - 2) + 2]).draw_line(fill, xin, yin, true);
 			}
-			new Line(this.pos, this.nodes[2]).draw_line(g, fill, xin, yin, true);
+			new Line(this.pos, this.nodes[2]).draw_line(fill, xin, yin, true);
 		}		
 	}
 	public void start_path_length() {
@@ -203,8 +205,8 @@ public class Mover extends GameObject{
 		
 		BufferedImage[] sprites_temp = return_sprite_array(in);
 		
-		this.sprite = new BufferedImage((int)this.width, (int)this.height, BufferedImage.TYPE_INT_ARGB);
-		Graphics g = this.sprite.getGraphics();
+		BufferedImage temp = new BufferedImage((int)this.width, (int)this.height, BufferedImage.TYPE_INT_ARGB);
+		Graphics g = temp.getGraphics();
 		
 		/*for (int y = 0; y < this.height / Camera.tile_size; y++) {
 			for (int x = 0; x<this.width / Camera.tile_size; x++) {
@@ -223,6 +225,10 @@ public class Mover extends GameObject{
 				//this.sprites_num[count] = this.return_sprite_type(new Vector2(this.pos.x - this.width/2 + Camera.tile_size * (x + 0.5), this.pos.y - this.height/2 + Camera.tile_size * (y + 0.5)), new GameObject[] {this});
 			}
 		}
+
+		this.tex_id = Start.cam.gpu.load_texture(temp, true);
+		this.tex_w = temp.getWidth(); this.tex_h = temp.getHeight();
+
 	}
 	public int return_sprite_type(Vector2 in, GameObject[] obs) {
 		boolean l = !objects_intersect(obs, new Rectangle(in.x - Camera.tile_size, in.y, 0, 0));

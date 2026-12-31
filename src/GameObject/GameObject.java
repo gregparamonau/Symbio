@@ -23,11 +23,12 @@ import UI.OptionPane;
 public class GameObject extends Rectangle{
 	public Polygon pol;
 	public SoftBody sb;
-	public int id;
+	public int id, tex_id;
 	public boolean solid = true;
 	public boolean vis_solid = true;
 	public boolean sliceable = false;
 	public boolean terrain = false;
+	public int tex_w, tex_h;
 	
 	//public Color fill = Color.gray;
 	
@@ -174,9 +175,9 @@ public class GameObject extends Rectangle{
 		this.start_nodes();
 		if (this.nodes != null) for (int x = 0; x<this.nodes.length; x++) this.nodes[x] = Vector2.mult(this.nodes[x], in);
 	}
-	public void draw_object(Graphics g, double xin, double yin, String location) {
-		if (location.equals("game")) this.draw_with_sprite(g, xin, yin, this.sprite);
-		if (location.equals("edit")) this.draw(g, xin, yin, true);
+	public void draw_object(double xin, double yin, String location) {
+		if (location.equals("game")) this.draw_tex(xin, yin);
+		if (location.equals("edit")) this.draw(xin, yin, true);
 	}
 	public void draw_blank_object(Graphics g, Rectangle bounds) {
 		Vector2 temp_pos = new Vector2(
@@ -187,107 +188,21 @@ public class GameObject extends Rectangle{
 		g.fillRect((int)(temp_pos.x - this.width / 2), (int)(temp_pos.y - this.height / 2), (int)this.width, (int)this.height);
 	}
 	public void generate_sprite(GameObject[] objects, String in) {
-		BufferedImage[] sprites_temp = return_sprite_array(in);
+		// BufferedImage[] sprites_temp = return_sprite_array(in);
 		
-		this.sprite = new BufferedImage((int)this.width, (int)this.height, BufferedImage.TYPE_INT_ARGB);
-		Graphics g = this.sprite.getGraphics();
+		// this.sprite = new BufferedImage((int)this.width, (int)this.height, BufferedImage.TYPE_INT_ARGB);
+		// Graphics g = this.sprite.getGraphics();
 		
-		for (int y = 0; y < this.height / Camera.tile_size; y++) {
-			for (int x = 0; x<this.width / Camera.tile_size; x++) {
-				g.drawImage(sprites_temp[this.return_sprite_type(new Vector2(this.pos.x - this.width/2 + Camera.tile_size * (x + 0.5), this.pos.y + this.height/2 - Camera.tile_size * (y + 0.5)), objects)], x * Camera.tile_size, y * Camera.tile_size, null);
-			}
-		}
+		// for (int y = 0; y < this.height / Camera.tile_size; y++) {
+		// 	for (int x = 0; x<this.width / Camera.tile_size; x++) {
+		// 		g.drawImage(sprites_temp[this.return_sprite_type(new Vector2(this.pos.x - this.width/2 + Camera.tile_size * (x + 0.5), this.pos.y + this.height/2 - Camera.tile_size * (y + 0.5)), objects)], x * Camera.tile_size, y * Camera.tile_size, null);
+		// 	}
+		// }
 	}
-	public int return_sprite_type(Vector2 in, GameObject[] objects) {
-		//where there are tiles
-		boolean l = objects_intersect(objects, new Rectangle(in.x - Camera.tile_size, in.y, 0, 0));
-		boolean r = objects_intersect(objects, new Rectangle(in.x + Camera.tile_size, in.y, 0, 0));
-		boolean u = objects_intersect(objects, new Rectangle(in.x, in.y + Camera.tile_size, 0, 0));
-		boolean d = objects_intersect(objects, new Rectangle(in.x, in.y - Camera.tile_size, 0, 0));
-		
-		boolean ul = objects_intersect(objects, new Rectangle(in.x - Camera.tile_size, in.y + Camera.tile_size, 0, 0));
-		boolean ur = objects_intersect(objects, new Rectangle(in.x + Camera.tile_size, in.y + Camera.tile_size, 0, 0));
-		boolean dl = objects_intersect(objects, new Rectangle(in.x - Camera.tile_size, in.y - Camera.tile_size, 0, 0));
-		boolean dr = objects_intersect(objects, new Rectangle(in.x + Camera.tile_size, in.y - Camera.tile_size, 0, 0));
-				
-		//one line with 2 corners
-		if (!l && r && u && d && !ur && !dr) return 35;
-		if (l && r && !u && d && !dl && !dr) return 36;
-		if (l && r && u && !d && !ul && !ur) return 42;
-		if (l && !r && u && d && !ul && !dl) return 43;
-		
-		//one line with 1 corner (left)
-		if (!l && r && u && d && ur && !dr) return 37;
-		if (l && r && !u && d && !dl && dr) return 38;
-		if (l && r && u && !d && ul && !ur) return 44;
-		if (l && !r && u && d && !ul && dl) return 45;
-		//one line with 1 corner (right)
-		if (l && r && !u && d && dl && !dr) return 39;
-		if (l && !r && u && d && ul && !dl) return 40;
-		if (!l && r && u && d && !ur && dr) return 46;
-		if (l && r && u && !d && !ul && ur) return 47;
-		
-		//single wide ones
-		
-		//vertical line
-		if (!l && !r && !u && d) return 3;
-		if (!l && !r && u && d) return 10;
-		if (!l && !r && u && !d) return 17;
-		
-		//horizontal line
-		if (!l && r && !u && !d) return 4;
-		if (l && r && !u && !d) return 5;
-		if (l && !r && !u && !d) return 6;
-		
-		//4 single corners
-		if (!l && r && !u && d && !dr) return 11;
-		if (l && !r && !u && d && !dl) return 12;
-		if (!l && r && u && !d && !ur) return 18;
-		if (l && !r && u && !d && !ul) return 19;
-		
-		//one single block
-		if (!l && !r && !u && !d) return 13;
-		
-		
-		//all the odd corners
-		
-		//4 only corners
-		if (l && r && u && d && ul && ur && dl && !dr) return 21;
-		if (l && r && u && d && ul && ur && !dl && dr) return 22;
-		if (l && r && u && d && ul && !ur && dl && dr) return 28;
-		if (l && r && u && d && !ul && ur && dl && dr) return 29;
-		
-		//2 adjacent corner pieces
-		if (l && r && u && d && ul && !ur && dl && !dr) return 23;
-		if (l && r && u && d && ul && ur && !dl && !dr) return 24;
-		if (l && r && u && d && !ul && !ur && dl && dr) return 30;
-		if (l && r && u && d && !ul && ur && !dl && dr) return 31;
-		
-		//2 diagonal corner pieces
-		if (l && r && u && d && !ul && ur && dl && !dr) return 25;
-		if (l && r && u && d && ul && !ur && !dl && dr) return 32;
-		
-		//3 corner pieces
-		if (l && r && u && d && ul && !ur && !dl && !dr) return 26;
-		if (l && r && u && d && !ul && ur && !dl && !dr) return 27;
-		if (l && r && u && d && !ul && !ur && dl && !dr) return 33;
-		if (l && r && u && d && !ul && !ur && !dl && dr) return 34;
-		
-		//4 corner piece
-		if (l && r && u && d && !ul && !ur && !dl && !dr) return 20;
-		
-		
-		//9 converntional pieces
-		if (!l && r && !u && d) return 0;
-		if (l && r && !u && d) return 1;
-		if (l && !r && !u && d) return 2;
-		if (!l && r && u && d) return 7;
-		if (l && !r && u && d) return 9;
-		if (!l && r && u && !d) return 14;
-		if (l && r && u && !d) return 15;
-		if (l && !r && u && !d) return 16;
-		return 8;
-		
+
+	public void draw_tex(double xin, double yin) {
+		if (this.tex_id == 0) return;
+		new Rectangle(this.pos.x, this.pos.y, this.tex_w, this.tex_h).draw_with_sprite(this.tex_id, xin, yin, 0, 0, 1, 1);
 	}
 	//TODO: REMAKE THIS FUCNTION SO THAT ITS MORE ACCURATE TO WHATS RENDERED
 	public boolean vis_intersect(Rectangle in) {

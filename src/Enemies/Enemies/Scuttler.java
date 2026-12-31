@@ -1,9 +1,6 @@
 package Enemies.Enemies;
 
 import java.awt.Color;
-import java.awt.Graphics;
-
-import javax.swing.JPanel;
 
 import Enemies.Enemy;
 import Logic.Vector2;
@@ -78,9 +75,10 @@ public class Scuttler extends Enemy{
 		return false;
 	}
 	
-	public void draw_enemy(Graphics g, JPanel pane, double xin, double yin, String location) {
+	@Override
+	public void draw_enemy(double xin, double yin) {
 		//this.draw_border(g, pane, xin, yin, location);
-		this.anim.play(false, Vector2.zero, this.dir == 1, g, xin, yin);
+		this.anim.play(false, Vector2.zero, this.dir == 1, xin, yin);
 		
 		//this.vel.draw_vector(g, pane, xin, yin, location, Color.red, pos);//this.momentum.draw_vector(g, pane, xin, yin, location, Color.red, pos);
 		

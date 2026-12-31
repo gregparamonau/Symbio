@@ -96,7 +96,7 @@ public class Spring {
 		g.setColor(!this.a.type.equals("node") || !this.b.type.equals("node") ? Color.green : Color.white);
 		Line out = new Line(this.a.pos, this.b.pos);
 		
-		out.draw_line(g, Color.white, xpos, ypos, draw_nodes);
+		out.draw_line(Color.white, xpos, ypos, draw_nodes);
 
 
 	}

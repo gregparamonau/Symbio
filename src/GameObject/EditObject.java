@@ -79,8 +79,8 @@ public class EditObject extends GameObject{
 	}
 	
 	public void draw_object(Graphics g, double xin, double yin) {
-		this.draw(g, xin, yin, true);
-		this.draw_nodes(g, xin, yin);
+		this.draw(xin, yin, true);
+		this.draw_nodes(xin, yin);
 	}
 	public static GameObject default_object(Vector2 loc) {
 		return new EditObject(loc.x, loc.y, LevelEditor.grid_size, LevelEditor.grid_size, -1, sprite_name_default, 0);

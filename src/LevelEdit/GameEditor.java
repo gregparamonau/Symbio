@@ -1,13 +1,12 @@
 package LevelEdit;
 
 import java.awt.Color;
-import java.awt.Graphics;
-import java.awt.event.MouseEvent;
 
 import DataManager.DataManager;
 import Logic.Vector2;
 import Logic.Collision.Rectangle;
 import Main.Start;
+import Rendering.Text;
 import UI.OptionPane;
 
 public class GameEditor {
@@ -31,7 +30,7 @@ public class GameEditor {
 		}
 	}
 	
-	public static void draw_view(Graphics g) {
+	public static void draw_view() {
 		for (int x = 0; x<rooms_display.length; x++) {
 			if (x == select[0]) {
 				rooms_display[x].fill = new Color(255, 0, 0, 128);
@@ -39,23 +38,25 @@ public class GameEditor {
 			else if (x != select[0]) {
 				rooms_display[x].fill = new Color(128, 128, 128, 128);
 			}
-			rooms_display[x].draw(g, LevelEditor.pos.x, LevelEditor.pos.y,true);
+			rooms_display[x].draw(LevelEditor.pos.x, LevelEditor.pos.y,true);
 			
-			g.setColor(Color.black);
-			g.drawString(x + "", (int)Vector2.converted_pos(rooms_display[x].pos, LevelEditor.pos.x, LevelEditor.pos.y).x, (int)Vector2.converted_pos(rooms_display[x].pos, LevelEditor.pos.x, LevelEditor.pos.y).y);
+			// g.setColor(Color.black);
+			Text.draw_string(LevelEditor.pos.x, LevelEditor.pos.y, "edit", x + "", new Rectangle(rooms_display[x].pos.x, rooms_display[x].pos.y, 18, 10), 3);
+			// Text.draw_string(LevelEditor.pos.x, LevelEditor.pos.y, "edit", x + "", rooms_display[x], 3);
+			// g.drawString(x + "", (int)Vector2.converted_pos(rooms_display[x].pos, LevelEditor.pos.x, LevelEditor.pos.y).x, (int)Vector2.converted_pos(rooms_display[x].pos, LevelEditor.pos.x, LevelEditor.pos.y).y);
 		}
 		
 		//new Vector2(0, 0).draw_node(g, Start.pane, LevelEditor.pos.x, LevelEditor.pos.y, "edit", Color.red);
 	}
 	
-	public static void mouse_pressed_function(MouseEvent e) {
+	public static void mouse_pressed_function(int mouse) {
 		for (int x = 0; x<rooms_display.length; x++) rooms_display[x].save_nodes = rooms_display[x].nodes;
 
-		if (e.getButton() == MouseEvent.BUTTON1) {
+		if (mouse == 0) {
 			find_select();
 			LevelEditor.mouse_pressed = true;
 		}
-		if (e.getButton() == MouseEvent.BUTTON3) {
+		if (mouse == 1) {
 			find_select();
 			display_room_options();
 		}
@@ -63,7 +64,7 @@ public class GameEditor {
 		last_selected_room = select[0];
 	}
 	
-	public static void mouse_released_function(MouseEvent e) {
+	public static void mouse_released_function(int mouse) {
 		LevelEditor.mouse_pressed = false;
 		
 		select = new int[] {-1, -1};

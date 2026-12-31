@@ -2,17 +2,12 @@ package GameObject.Objects;
 
 import java.awt.Color;
 import java.awt.Graphics;
-import java.awt.image.BufferedImage;
-import java.io.IOException;
-
-import javax.imageio.ImageIO;
 
 import GameObject.GameObject;
 import Logic.Vector2;
 import Logic.Collision.Line;
 import Logic.Collision.Polygon;
 import Logic.Collision.Rectangle;
-import Logic.Utilities.Utility;
 import Main.Game;
 
 public class Slope extends GameObject{
@@ -93,19 +88,20 @@ public class Slope extends GameObject{
 	}
 	
 	//rendering
-	public void draw_object(Graphics g, double xin, double yin, String location) {
+	@Override
+	public void draw_object(double xin, double yin, String location) {
 		//draw_object(Graphics g, JPanel pane, double xin, double yin, String location)
 		if (location.equals("edit")) {
-			this.draw(g, xin, yin, true);
-			new Line(this.a, this.b).draw_line(g, Color.magenta, xin, yin, true);
-			this.a.draw_node(g, xin, yin, Color.green);
-			this.b.draw_node(g, xin, yin, Color.red);
+			this.draw(xin, yin, true);
+			new Line(this.a, this.b).draw_line(Color.magenta, xin, yin, true);
+			this.a.draw_node(xin, yin, Color.green);
+			this.b.draw_node(xin, yin, Color.red);
 		}
 		if (location.equals("game")) {
-			new Rectangle((this.a.x + this.b.x) / 2, (this.a.y + this.b.y) / 2, 0, 0).draw_with_sprite(g, xin, yin, this.sprite);
+			this.draw_tex(xin, yin);
 			if (Game.debug_mode)  {
-				new Line(this.a, this.b).draw_line(g, Color.magenta, xin, yin, true);
-				this.draw_border(g, xin, yin);
+				new Line(this.a, this.b).draw_line(Color.magenta, xin, yin, true);
+				// this.draw_border(g, xin, yin);
 			}			
 		}
 	}
@@ -124,95 +120,6 @@ public class Slope extends GameObject{
 		};
 		
 		g.fillPolygon(x_poss, y_poss, 3);
-	}
-	
-	public boolean vis_intersect(Rectangle in) {
-		if (this.sprite == null) return false;
-		if (!Rectangle.intersect(this, in)) return false;
-		
-		Vector2 temp = new Vector2(this.pos.x - this.width / 2, this.pos.y + this.height / 2);
-		
-		Vector2 rel = Vector2.sub(temp, in.pos);
-		rel.x *= -1;
-
-		System.out.println("REL: " + rel + " THIS: " + this); 
-		return this.sprite.getRGB((int)rel.x, (int)rel.y) != Color.black.getRGB();
-	}
-	
-	public void generate_sprite(GameObject[] objects, String in) {
-		
-		//this.height += 5;
-		//TODO:refactor code to take into account the two ends of the line and to generate sprite accordingly
-		BufferedImage source = new BufferedImage(1, 1, 1);
-		try {
-			source = ImageIO.read(getClass().getResource(in));
-		} catch (IOException e) {e.printStackTrace();}
-		
-		int[] cols = {source.getRGB(source.getWidth() - 1, source.getHeight() - 1),
-				source.getRGB(source.getWidth() - 1, source.getHeight() - 2),
-				source.getRGB(source.getWidth() - 1, source.getHeight() - 3),
-				source.getRGB(source.getWidth() - 1, source.getHeight() - 4),
-				source.getRGB(source.getWidth() - 1, source.getHeight() - 5)};
-		
-		int width = (int)Math.abs(this.a.x - this.b.x);
-		int height = (int)Math.abs(this.a.y - this.b.y);
-		
-		Line line = new Line(new Vector2(0, height - 1), new Vector2(width - 1, 0));
-		
-		this.sprite = new BufferedImage(Math.max(1, width), Math.max(1, height), BufferedImage.TYPE_INT_ARGB);
-		
-		for (int y = 0; y<height; y++) {
-			for (int x = 0; x<width - (double) width / (height) * y; x++) {
-				Vector2 temp = Line.find_node_on_line(line, new Vector2(x, y));
-				
-				double dist = Utility.dist(x, y, temp.x, temp.y);
-				double rand = Math.random();
-				
-				if (dist < 2) {
-					if (rand <= 0.8) this.sprite.setRGB(x, y, cols[0]);
-					if (rand > 0.8) this.sprite.setRGB(x, y, cols[1]);
-				}
-				else if (dist < 4) {
-					if (rand <= 0.75) this.sprite.setRGB(x, y, cols[1]);
-					if (rand > 0.75) this.sprite.setRGB(x, y, cols[2]);
-				}
-				else if (dist < 5) {
-					if (rand <= 0.1) this.sprite.setRGB(x, y, cols[1]);
-					if (rand > 0.1 && rand <= 0.8) this.sprite.setRGB(x, y, cols[2]);
-					if (rand > 0.8) this.sprite.setRGB(x, y, cols[3]);
-				}
-				else if (dist < 6) {
-					if (rand <= 0.6) this.sprite.setRGB(x, y, cols[3]);
-					if (rand > 0.6) this.sprite.setRGB(x, y, cols[4]);
-				}
-				else if (dist >= 6) {
-					this.sprite.setRGB(x, y, cols[4]);
-				}
-			}
-		}
-		//variant 0 ==
-		//1 1 1 1 A
-		//1 1 1
-		//B
-		
-		//variant 1 ==
-		//A 1 1 1 1
-		//    1 1 1
-		//        B
-		
-		//variant 2 ==
-		//B
-		//1 1 1
-		//1 1 1 1 A
-		
-		//variant 3 == 
-		//        B
-		//    1 1 1
-		//A 1 1 1 1
-		
-		if (this.a.x < this.b.x && this.a.y > this.b.y) this.sprite = Utility.flip(this.sprite, false, true);
-		if (this.a.x > this.b.x && this.a.y < this.b.y) this.sprite = Utility.flip(this.sprite, true, false);
-		if (this.a.x < this.b.x && this.a.y < this.b.y) this.sprite = Utility.flip(this.sprite, true, true);
 	}
 	
 	public void start_nodes() {

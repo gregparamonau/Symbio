@@ -67,7 +67,7 @@ public class Node {
 	//TODO: fix
 	public void draw_node(Graphics g, JPanel pane, double xpos, double ypos, String location) {
 		
-		this.pos.draw_node(g, xpos, ypos, Color.magenta);
+		this.pos.draw_node(xpos, ypos, Color.magenta);
 	}
 	public String toString() {
 		return "POS: " + this.pos + " VEL: " + this.vel + " FORCE: " + this.force;

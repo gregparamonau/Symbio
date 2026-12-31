@@ -1,7 +1,6 @@
 package Player;
 
 import java.awt.Color;
-import java.awt.Graphics;
 import java.awt.image.BufferedImage;
 
 import Logic.Vector2;
@@ -39,7 +38,7 @@ public class PlayerRender {
 		this.start_antenna();
 	}
 	
-	public void draw_player(Graphics g, double xin, double yin) {
+	public void draw_player(double xin, double yin) {
 		this.update_poss();
 		this.update_antenna();
 		this.last_state = this.current_state;
@@ -55,8 +54,8 @@ public class PlayerRender {
 		    this.interrupt = false;
 		}
 		//TODO: don't forget this!
-		this.draw_antenna(g, xin, yin, null);
-		this.anim.play(false, Vector2.zero, (this.player.input.last_dir == -1/* && !this.player.wall_slide*/) || (/*this.player.movement.wall_slide && */this.player.collider.col_right), g, xin, yin);
+		this.draw_antenna(xin, yin, null);
+		this.anim.play(false, Vector2.zero, (this.player.input.last_dir == -1/* && !this.player.wall_slide*/) || (/*this.player.movement.wall_slide && */this.player.collider.col_right), xin, yin);
 		
 		//g.setColor(Color.black);
 		//Vector2 temp = Vector2.converted_pos(new Vector2(this.player.pos.x, this.player.pos.y + 10), pane, xin, yin, location);
@@ -65,7 +64,7 @@ public class PlayerRender {
 		
 		if (Game.debug_mode) {
 			for (int x = 0; x<poss.length; x++) {
-				this.poss[x].draw_node(g, xin, yin, Color.magenta);
+				this.poss[x].draw_node(xin, yin, Color.magenta);
 			}
 		}
 		
@@ -181,7 +180,7 @@ public class PlayerRender {
 		//update antenna according to this array
 	}
 	
-	public void draw_antenna(Graphics g, double xin, double yin, BufferedImage target) {
+	public void draw_antenna(double xin, double yin, BufferedImage target) {
 		
 		//Vector2 start = Vector2.add(this.player.pos, left_offset);
 		
@@ -191,8 +190,8 @@ public class PlayerRender {
 			//start.add(this.antenna[x]);
 			Color col = new Color(43, 42, 87);
 			
-			new Line(this.antenna[x], this.antenna[x - 1]).draw_line(g, col, xin, yin, false);
-			new Line(Vector2.add(this.antenna[x], right_offset), Vector2.add(this.antenna[x - 1], right_offset)).draw_line(g, col, xin, yin, false);;
+			new Line(this.antenna[x], this.antenna[x - 1]).draw_line(col, xin, yin, false);
+			new Line(Vector2.add(this.antenna[x], right_offset), Vector2.add(this.antenna[x - 1], right_offset)).draw_line(col, xin, yin, false);
 			
 			//g.setColor(null);
 			//left_start.draw_node(g, in, xin, yin, location, Color.magenta);

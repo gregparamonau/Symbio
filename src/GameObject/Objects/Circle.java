@@ -2,13 +2,10 @@ package GameObject.Objects;
 
 import java.awt.Color;
 import java.awt.Graphics;
-import java.awt.image.BufferedImage;
-import java.io.IOException;
-
-import javax.imageio.ImageIO;
 
 import GameObject.GameObject;
 import Logic.Vector2;
+import Logic.Collision.Line;
 import Logic.Collision.Rectangle;
 import Logic.Utilities.Utility;
 import Main.Game;
@@ -79,18 +76,19 @@ public class Circle extends GameObject{
 	}
 	
 	//graphics & rendering
-	public void draw_object(Graphics g, double xin, double yin, String location) {
+	@Override
+	public void draw_object(double xin, double yin, String location) {
 		if (location.equals("edit")) {
-			this.draw(g, xin, yin);
-			this.draw_border(g, xin, yin);
-			this.draw_nodes(g, xin, yin);
+			this.draw(xin, yin, false);
+			this.draw_border(Color.magenta, xin, yin);
+			this.draw_nodes(xin, yin);
 			//this.nodes[0].draw_node(g, pane, xin, yin, location, Color.magenta);
 			//this.nodes[1].draw_node(g, pane, xin, yin, location, Color.magenta);
 		}
 		if (location.equals("game")) {
 			//this.draw(g, pane, xin, yin, location);
-			this.draw_with_sprite(g, xin, yin, this.sprite);
-			if (Game.debug_mode) this.draw_border(g, xin, yin);
+			this.draw_tex(xin, yin);
+			if (Game.debug_mode) this.draw_border(Color.magenta, xin, yin);
 		}
 	}
 
@@ -108,60 +106,24 @@ public class Circle extends GameObject{
 		g.fillOval((int)(temp_pos.x - this.width / 2), (int)(temp_pos.y - this.height / 2), (int)this.width, (int)this.height);
 	}
 	
-	public void draw(Graphics g, double xin, double yin) {	
-		g.setColor(this.fill);
-		g.fillOval((int)(Vector2.converted_pos(this.pos, xin, yin).x - this.radius), (int)(Vector2.converted_pos(this.pos, xin, yin).y - this.radius), (int)(this.radius * 2), (int)(this.radius * 2));
+	@Override
+	public void draw(double xin, double yin, boolean draw_nodes) {	
+		// g.setColor(this.fill);
+		// g.fillOval((int)(Vector2.converted_pos(this.pos, xin, yin).x - this.radius), (int)(Vector2.converted_pos(this.pos, xin, yin).y - this.radius), (int)(this.radius * 2), (int)(this.radius * 2));
 	}
-	public void draw_border(Graphics g, double xin, double yin) {
-		g.setColor(Color.magenta);
-		g.drawOval((int)(Vector2.converted_pos(this.pos, xin, yin).x - this.radius), (int)(Vector2.converted_pos(this.pos, xin, yin).y - this.radius), (int)(this.radius * 2), (int)(this.radius * 2));
-	}
-	
-	
-	public void generate_sprite(GameObject[] objects, String in) {
-		BufferedImage source = new BufferedImage(1, 1, 1);
-		try {
-			source = ImageIO.read(getClass().getResource(in));
-		} catch (IOException e) {e.printStackTrace();}
-		
-		this.sprite = new BufferedImage((int)(this.radius * 2 + 1), (int)(this.radius * 2 + 1), BufferedImage.TYPE_INT_ARGB);
-		
-		int[] cols = {source.getRGB(source.getWidth() - 1, source.getHeight() - 1),
-				source.getRGB(source.getWidth() - 1, source.getHeight() - 2),
-				source.getRGB(source.getWidth() - 1, source.getHeight() - 3),
-				source.getRGB(source.getWidth() - 1, source.getHeight() - 4),
-				source.getRGB(source.getWidth() - 1, source.getHeight() - 5)};
-		
-		for (int y = 0; y<this.sprite.getHeight(); y++) {
-			for (int x = 0; x<this.sprite.getWidth(); x++) {
-				double dist = Utility.dist(x, y, this.sprite.getWidth() / 2, this.sprite.getHeight() / 2);
-				
-				if (dist >= this.radius) continue;
-				dist = this.radius - dist;
-				double rand = Math.random();
-				
-				if (dist < 2) {
-					if (rand <= 0.8) this.sprite.setRGB(x, y, cols[0]);
-					if (rand > 0.8) this.sprite.setRGB(x, y, cols[1]);
-				}
-				else if (dist < 4) {
-					if (rand <= 0.75) this.sprite.setRGB(x, y, cols[1]);
-					if (rand > 0.75) this.sprite.setRGB(x, y, cols[2]);
-				}
-				else if (dist < 5) {
-					if (rand <= 0.1) this.sprite.setRGB(x, y, cols[1]);
-					if (rand > 0.1 && rand <= 0.8) this.sprite.setRGB(x, y, cols[2]);
-					if (rand > 0.7) this.sprite.setRGB(x, y, cols[3]);
-				}
-				else if (dist < 6) {
-					if (rand <= 0.6) this.sprite.setRGB(x, y, cols[3]);
-					if (rand > 0.6) this.sprite.setRGB(x, y, cols[4]);
-				}
-				else if (dist >= 6) {
-					this.sprite.setRGB(x, y, cols[4]);
-				}
-			}
+	@Override
+	public void draw_border(Color col, double xin, double yin) {
+		int N = 16;
+		Vector2 prev = new Vector2(this.pos.x + this.radius, this.pos.y);
+		for (int x = 0; x<N; x++) {
+			double theta = 2 * Math.PI / N * x;
+			Vector2 temp = new Vector2(Math.cos(theta) * this.radius + this.pos.x, Math.sin(theta) * this.radius + this.pos.y);
+			new Line(prev, temp).draw_line(col, xin, yin, false);
+			prev.set(temp);
 		}
+		new Line(prev, new Vector2(this.pos.x + this.radius, this.pos.y)).draw_line(col, xin, yin, false);
+		// g.setColor(Color.magenta);
+		// g.drawOval((int)(Vector2.converted_pos(this.pos, xin, yin).x - this.radius), (int)(Vector2.converted_pos(this.pos, xin, yin).y - this.radius), (int)(this.radius * 2), (int)(this.radius * 2));
 	}
 	
 	public void scale(double in) {

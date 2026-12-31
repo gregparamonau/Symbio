@@ -1,7 +1,7 @@
 package GameObject.Objects;
 
 import java.awt.Color;
-import java.awt.Graphics;
+import java.awt.image.BufferedImage;
 
 import javax.imageio.ImageIO;
 
@@ -11,6 +11,7 @@ import Logic.Vector2;
 import Logic.Collision.Rectangle;
 import Logic.Utilities.Utility;
 import Main.Game;
+import Main.Start;
 import Rendering.Camera;
 import Rendering.Text;
 
@@ -115,26 +116,32 @@ public class Bouncer extends GameObject{
 		
 		this.just_created = false;
 	}
+	@Override
 	public void generate_sprite(GameObject[] objects, String in) {
 		try {
-			if (this.variant == 0) this.sprite = ImageIO.read(getClass().getResource(in)).getSubimage(Camera.tile_size, 0, width_default * Camera.tile_size, height_default * Camera.tile_size);
-			if (this.variant == 1) this.sprite = ImageIO.read(getClass().getResource(in)).getSubimage(0, 0, height_default * Camera.tile_size, width_default * Camera.tile_size);
-			if (this.variant == 2) this.sprite = Utility.flip(ImageIO.read(getClass().getResource(in)).getSubimage(0, 0, height_default * Camera.tile_size, width_default * Camera.tile_size), false, true);
-			if (this.variant == 3) this.sprite = Utility.flip(ImageIO.read(getClass().getResource(in)).getSubimage(Camera.tile_size, 0, width_default * Camera.tile_size, height_default * Camera.tile_size), true, false);
+			BufferedImage temp = new BufferedImage(1, 1, 1);
+			if (this.variant == 0) temp = ImageIO.read(getClass().getResource(in)).getSubimage(Camera.tile_size, 0, width_default * Camera.tile_size, height_default * Camera.tile_size);
+			if (this.variant == 1) temp = ImageIO.read(getClass().getResource(in)).getSubimage(0, 0, height_default * Camera.tile_size, width_default * Camera.tile_size);
+			if (this.variant == 2) temp = Utility.flip(ImageIO.read(getClass().getResource(in)).getSubimage(0, 0, height_default * Camera.tile_size, width_default * Camera.tile_size), false, true);
+			if (this.variant == 3) temp = Utility.flip(ImageIO.read(getClass().getResource(in)).getSubimage(Camera.tile_size, 0, width_default * Camera.tile_size, height_default * Camera.tile_size), true, false);
+
+			this.tex_id = Start.cam.gpu.load_texture(temp, true);
+			this.tex_w = temp.getWidth(); this.tex_h = temp.getHeight();
 		}catch(Exception e) {
 			e.printStackTrace();
 		}
 	}
-	public void draw_object(Graphics g, double xin, double yin, String location) {
+	@Override
+	public void draw_object(double xin, double yin, String location) {
 		if (location.equals("game")) {
 			//this.draw(g, pane, xin, yin, location);
-			this.draw_with_sprite(g, xin, yin, this.sprite);
+			this.draw_tex(xin, yin);
 			if (Game.debug_mode) {
 
-				Text.draw_string(g, xin, yin, location, this.id + "", this, 0);
-				this.draw_border(g, xin, yin);
+				Text.draw_string(xin, yin, location, this.id + "", this, 0);
+				// this.draw_border(g, xin, yin);
 			}
 		}
-		if (location.equals("edit")) this.draw(g, xin, yin, true);
+		if (location.equals("edit")) this.draw(xin, yin, true);
 	}
 }

@@ -1,12 +1,10 @@
 package GameObject.Objects;
 
 import java.awt.Color;
-import java.awt.Graphics;
 import java.lang.reflect.Constructor;
 
 import Enemies.Enemy;
 import GameObject.GameObject;
-import LevelEdit.LevelEditor;
 import Logic.Vector2;
 import Logic.Collision.Polygon;
 import Main.Game;
@@ -120,16 +118,17 @@ public class EnemySpawner extends GameObject{
 		//nothing here
 	}
 	
-	public void draw_object(Graphics g, double xin, double yin, String location) {
+	@Override
+	public void draw_object(double xin, double yin, String location) {
 		if (location.equals("game")) {
-			if (Game.debug_mode) this.pos.draw_node(g, xin, yin, fill);
+			if (Game.debug_mode) this.pos.draw_node(xin, yin, fill);
 		}
 		
 		
 		if (location.equals("edit")) {
-			this.pos.draw_node(g, xin, yin, fill);
+			this.pos.draw_node(xin, yin, fill);
 			Vector2 temp = Vector2.converted_pos(this.pos, xin, yin);
-			g.fillOval((int)temp.x - LevelEditor.grid_size, (int)temp.y - LevelEditor.grid_size, LevelEditor.grid_size * 2, LevelEditor.grid_size * 2);
+			// g.fillOval((int)temp.x - LevelEditor.grid_size, (int)temp.y - LevelEditor.grid_size, LevelEditor.grid_size * 2, LevelEditor.grid_size * 2);
 		}
 	}
 	

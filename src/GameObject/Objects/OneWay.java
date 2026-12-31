@@ -13,6 +13,7 @@ import Logic.Vector2;
 import Logic.Collision.Rectangle;
 import Logic.Utilities.Utility;
 import Main.Game;
+import Main.Start;
 import Rendering.Camera;
 
 public class OneWay extends GameObject{
@@ -73,17 +74,22 @@ public class OneWay extends GameObject{
 		
 		return out;
 	}
+
+	@Override
 	public void generate_sprite(GameObject[] objects, String in) {
 		BufferedImage[] sprites_temp = return_sprite_array(in);
 		
-		this.sprite = new BufferedImage((int)this.width, (int)this.height, BufferedImage.TYPE_INT_ARGB);
-		Graphics g = this.sprite.getGraphics();
+		BufferedImage temp = new BufferedImage((int)this.width, (int)this.height, BufferedImage.TYPE_INT_ARGB);
+		Graphics g = temp.getGraphics();
 		
 		for (int y = 0; y < this.height / Camera.tile_size; y++) {
 			for (int x = 0; x<this.width / Camera.tile_size; x++) {
-				g.drawImage(sprites_temp[this.return_sprite_type(new Vector2(Math.max(x, y), 0), objects)], x * Camera.tile_size, y * Camera.tile_size, null);
+				g.drawImage(sprites_temp[this.return_sprite_type(new Vector2(x, y), objects)], x * Camera.tile_size, y * Camera.tile_size, null);
 			}
 		}
+
+		this.tex_id = Start.cam.gpu.load_texture(temp, true);
+		this.tex_w = temp.getWidth(); this.tex_h = temp.getHeight();
 	}
 	public int return_sprite_type(Vector2 in, GameObject[] objects) {
 		return this.variant * 3 + ((int)in.x != 0 && (int)in.x != Math.max(this.width, this.height) / Camera.tile_size - 1 ? 1 : 0) + ((int)in.x == Math.max(this.width, this.height) / Camera.tile_size - 1 ? 2 : 0);

@@ -1,12 +1,7 @@
 package Rendering;
 
 import java.awt.Color;
-import java.awt.Font;
-import java.awt.Graphics;
-import java.awt.Graphics2D;
-import java.awt.RenderingHints;
 import java.awt.image.BufferedImage;
-import java.io.IOException;
 
 import javax.imageio.ImageIO;
 
@@ -16,6 +11,7 @@ import Logic.Collision.Line;
 import Logic.Collision.Rectangle;
 import Logic.Utilities.Utility;
 import Main.Game;
+import Main.Start;
 import Player.Player;
 
 public class Camera {
@@ -24,8 +20,11 @@ public class Camera {
 	public Rectangle bounds = new Rectangle();
 	public Vector2 pos = new Vector2(), last_pos = new Vector2();
 	int max_x, min_x, max_y, min_y;
-	public BufferedImage back;
-	public BufferedImage[] parallax = new BufferedImage[3];
+	public int back_id;
+	public int[] parallax_id = new int[3];
+
+	public int back_w, back_h;
+	public int [] parw = new int[3], parh = new int[3];
 	
 	//HUD
 	public static final String health_sprite_name = "/player_textures/health_bolt.png";
@@ -47,82 +46,85 @@ public class Camera {
 	public Camera() {}
 	public Camera(double a, double b) {
 		this.pos.set(new Vector2(a, b));
-		this.start_sprite();
 
 		this.bounds.pos = this.pos; //connect together.
 	}
 	
-	public void draw_view(Graphics2D g, int delta_time) {
-		
+	public void draw_view(double delta_time) {
+		Start.cam.gpu.set_camera(Start.cam.pos.x, Start.cam.pos.y);
+
 		long a = System.nanoTime();
 
-		this.draw_background(g);
+		this.draw_background();
 		//this.draw_grid(g);
 		
-		for (int x = 0; x<Game.current_room.objects.length; x++) if (Game.current_room.objects[x] instanceof SBTerrain) Game.current_room.objects[x].draw_object(g, this.pos.x, this.pos.y, "game");
+		for (int x = 0; x<Game.current_room.objects.length; x++) if (Game.current_room.objects[x] instanceof SBTerrain) Game.current_room.objects[x].draw_object(this.pos.x, this.pos.y, "game");
 		
-		Game.player.render.draw_player(g, this.pos.x, this.pos.y);
+		Game.player.render.draw_player(this.pos.x, this.pos.y);
 		
-		for (int x = 0; x<Game.current_room.enemies.length; x++) Game.current_room.enemies[x].draw_enemy(g, this.pos.x, this.pos.y);
+		for (int x = 0; x<Game.current_room.enemies.length; x++) Game.current_room.enemies[x].draw_enemy(this.pos.x, this.pos.y);
 		
 		for (int x = 0; x<Game.current_room.objects.length; x++) {
 			if (Game.current_room.objects[x] instanceof SBTerrain) continue;
-			Game.current_room.objects[x].draw_object(g, this.pos.x, this.pos.y, "game");
-			if (Game.current_room.objects[x].pol != null) 
-				Game.current_room.objects[x].pol.draw(g);
+			Game.current_room.objects[x].draw_object(this.pos.x, this.pos.y, "game");
 		}
 
-		Text.draw_string(g, this.pos.x, this.pos.y, "game", "DT: " + delta_time, new Rectangle(Game.player.pos.x + 80, Game.player.pos.y + 60, 40, 10), 0);
+		Text.draw_string(this.pos.x, this.pos.y, "game", "DT: " + delta_time, new Rectangle(Game.player.pos.x + 80, Game.player.pos.y + 60, 40, 10), 0);
 		
 		
 		if (Game.debug_mode) {
-			for (int x = 0; x<Game.current_room.objects.length; x++) Game.current_room.objects[x].draw_border(g, this.pos.x, this.pos.y);
-			new Vector2(Game.player.combat.respawn_point).draw_node(g, this.pos.x, this.pos.y, Color.green);
+			for (int x = 0; x<Game.current_room.objects.length; x++) Game.current_room.objects[x].draw_border(Color.magenta, this.pos.x, this.pos.y);
+			new Vector2(Game.player.combat.respawn_point).draw_node(this.pos.x, this.pos.y, Color.green);
 			
-			new Line(Game.player.pos, Vector2.add(Game.player.pos, Vector2.mult(Game.player.vel, 5))).draw_line(g, Color.red, this.pos.x, this.pos.y, false);
-			new Line(Game.player.pos, Vector2.add(Game.player.pos, Vector2.mult(Game.player.momentum, 5))).draw_line(g, Color.green, this.pos.x, this.pos.y, false);
-			new Line(Game.player.pos, Vector2.add(Vector2.add(Game.player.pos, Vector2.mult(Game.player.momentum, 5)), Vector2.mult(Game.player.vel, 5))).draw_line(g, Color.blue, this.pos.x, this.pos.y, false);
+			new Line(Game.player.pos, Vector2.add(Game.player.pos, Vector2.mult(Game.player.vel, 5))).draw_line(Color.red, this.pos.x, this.pos.y, false);
+			new Line(Game.player.pos, Vector2.add(Game.player.pos, Vector2.mult(Game.player.momentum, 5))).draw_line(Color.green, this.pos.x, this.pos.y, false);
+			new Line(Game.player.pos, Vector2.add(Vector2.add(Game.player.pos, Vector2.mult(Game.player.momentum, 5)), Vector2.mult(Game.player.vel, 5))).draw_line(Color.blue, this.pos.x, this.pos.y, false);
 			
-			Game.player.draw_border(g, this.pos.x, this.pos.y);
+			Game.player.draw_border(Color.magenta, this.pos.x, this.pos.y);
 			
-			draw_debug_menu(g, delta_time, Game.player);
+			draw_debug_menu(delta_time, Game.player);
 
 		}
 		
-		this.draw_animations(g);
+		// this.draw_animations(g);
 		
-		this.draw_HUD(g);		
+		this.draw_HUD();		
 		
 		long b = System.nanoTime();
 		
 		//System.out.println("dv: " + (double)(b-a) / 1000000);
 
 	}
-	public void draw_background(Graphics g) {
+	public void draw_background() {
 		
 		//rework parallax please, to include sprites and background objects, not just tiling background
-		new Rectangle(this.pos.x, this.pos.y, res_width, res_height).draw_with_sprite(g, this.pos.x, this.pos.y, back);
-		for (int x = 0; x<this.parallax.length; x++) {
-			Rectangle temp = new Rectangle(this.pos.x * (1 - 0.05 * (x + 1)), this.pos.y * (1 - 0.025 * (x + 1)) - this.back.getHeight()/2 + this.parallax[x].getHeight()/2, this.parallax[x].getWidth(), this.parallax[x].getHeight());
+		new Rectangle(this.pos.x, this.pos.y, back_w, back_h).draw_with_sprite(back_id, this.pos.x, this.pos.y, 0, 0, 1, 1);
+		for (int x = 0; x<this.parallax_id.length; x++) {
+			Rectangle temp = new Rectangle(this.pos.x * (1 - 0.05 * (x + 1)), this.pos.y * (1 - 0.025 * (x + 1)) - this.back_h/2 + this.parh[x]/2, this.parw[x], this.parh[x]);
 			
 			while (Math.abs(temp.pos.x - this.pos.x) > temp.width / 2) 
-				temp.pos.x += Utility.sign(this.pos.x - temp.pos.x) * this.parallax[x].getWidth();
+				temp.pos.x += Utility.sign(this.pos.x - temp.pos.x) * this.parw[x];
 			
-			temp.draw_with_sprite(g, this.pos.x, this.pos.y, this.parallax[x]);
+			temp.draw_with_sprite(this.parallax_id[x], this.pos.x, this.pos.y, 0, 0, 1, 1);
 			
-			temp.pos.x += Utility.sign(this.pos.x - temp.pos.x) * this.parallax[x].getWidth();
+			temp.pos.x += Utility.sign(this.pos.x - temp.pos.x) * this.parw[x];
 			
-			temp.draw_with_sprite(g, this.pos.x, this.pos.y, this.parallax[x]);
+			temp.draw_with_sprite(this.parallax_id[x], this.pos.x, this.pos.y, 0, 0, 1, 1);
 		}
 	}
-	public void draw_animations(Graphics g) {
-		for (Animation anim: Animation.anims) {
-			//axnim.play(false, Vector2.zero, false, g, Start.pane, this.pos.x, this.pos.y, "game");
-		}
-	}
-	public void draw_HUD(Graphics g) {
+	// public void draw_animations(Graphics g) {
+	// 	for (Animation anim: Animation.perm_anims) {
+	// 		anim.play(false, Vector2.zero, false, this.pos.x, this.pos.y);
+	// 	}
+
+	// 	for (Animation anim: Animation.temp_anims) {
+	// 		anim.play(false, Vector2.zero, false, this.pos.x, this.pos.y);
+	// 	}
+	// }
+	public void draw_HUD() {
 		for (int x = 0; x<Game.player.combat.health; x++) {
-			new Rectangle(HUD_offset.x + this.pos.x + (x * 2 + 1) * tile_size, HUD_offset.y + this.pos.y - tile_size, 0, 0).draw_with_sprite(g, this.pos.x, this.pos.y, Animation.global_sprites[this.health_sprite.index_start][0]);
+			
+			this.health_sprite.play(true, new Vector2(HUD_offset.x + this.pos.x + (x * 2 + 1) * tile_size, HUD_offset.y + this.pos.y - tile_size), false, this.pos.x, this.pos.y);
 		}
 	}
 	// public void draw_grid(Graphics g) {
@@ -133,26 +135,14 @@ public class Camera {
 	// 		}
 	// 	}
 	// }
-	public void draw_debug_menu(Graphics2D g, int delta_time, Player in) {
+	public void draw_debug_menu(double delta_time, Player in) {
 		int width = 12;
 		
-		g.setColor(new Color(255, 255, 255, 192));
-		g.fillRect(0, 0, width * 10, width * 8);
-		
-		g.setColor(Color.black);
-		g.setFont(new Font("Dialog", Font.PLAIN, 8));
-		g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_OFF);
-		//System.out.println("rh: "+g.getRenderingHints());
-		
-
-		g.drawString("Position: " + in.pos.round(2), width, width*2);
-		g.drawString("Velocity: " + in.vel.round(3), width, width*3);
-		g.drawString("Momentum: " + in.momentum.round(3), width, width*4);
-		g.drawString("OBJECT ID: " + in.object_intersect_id, width, width * 5);
-		//g.drawString("GRAVITY: " + in.movement.gravity, width, width * 6);
-		//g.drawString("Bunny Hop: " + in.movement.momentum_keep_buffer, width, width * 7);
-		g.drawString("Game Speed: " + Game.speed_mult, width, width * 8);
-
+		Text.draw_string(this.pos.x, this.pos.y, "game", "Position: " + in.pos.round(2), new Rectangle(this.pos.x + width + 75, this.pos.y + width, 150, width), 1);
+		Text.draw_string(this.pos.x, this.pos.y, "game", "Velocity: " + in.vel.round(3), new Rectangle(this.pos.x + width + 75, this.pos.y + width * 2, 150, width), 1);
+		Text.draw_string(this.pos.x, this.pos.y, "game", "Momentum: " + in.momentum.round(3), new Rectangle(this.pos.x + width + 75, this.pos.y + width * 3, 150, width), 1);
+		Text.draw_string(this.pos.x, this.pos.y, "game", "OBJECT ID: " + in.object_intersect_id, new Rectangle(this.pos.x + width + 75, this.pos.y + width * 4, 150, width), 1);
+		Text.draw_string(this.pos.x, this.pos.y, "game", "Game Speed: " + Game.speed_mult, new Rectangle(this.pos.x + width + 75, this.pos.y + width * 5, 150, width), 1);
 		
 	}
 	public void recalculate_bounds() {
@@ -202,15 +192,32 @@ public class Camera {
 	public void start_sprite() {
 		try {
 			//inefficient since does an extra for loop over all the pixels
-			this.back = Utility.transformed_instance(ImageIO.read(getClass().getResource("/extra_textures/background.png")), 1, Color.black, 1);
-			this.parallax[0] = Utility.transformed_instance(ImageIO.read(getClass().getResource("/extra_textures/parallax_0.png")), 1, Color.black, 1);
-			this.parallax[1] = Utility.transformed_instance(ImageIO.read(getClass().getResource("/extra_textures/parallax_1.png")), 1, Color.black, 1);
-			this.parallax[2] = Utility.transformed_instance(ImageIO.read(getClass().getResource("/extra_textures/parallax_2.png")), 1, Color.black, 1);
-			this.health_sprite = new Animation(health_sprite_name, this.pos, true, true);
+
+			//temp images
+			BufferedImage temp_back = ImageIO.read(getClass().getResource("/extra_textures/background.png"));
+			BufferedImage[] temp_parallax = {
+				ImageIO.read(getClass().getResource("/extra_textures/parallax_0.png")),
+				ImageIO.read(getClass().getResource("/extra_textures/parallax_1.png")),
+				ImageIO.read(getClass().getResource("/extra_textures/parallax_2.png"))
+			};
+
+			back_w = temp_back.getWidth(); back_h = temp_back.getHeight();
+			for (int x = 0; x<3; x++) {
+				parw[x] = temp_parallax[x].getWidth();
+				parh[x] = temp_parallax[x].getHeight();
+			}
+
+
+			this.back_id = this.gpu.load_texture(temp_back, false);
+			this.parallax_id[0] = this.gpu.load_texture(temp_parallax[0], false);
+			this.parallax_id[1] = this.gpu.load_texture(temp_parallax[1], false);
+			this.parallax_id[2] = this.gpu.load_texture(temp_parallax[2], false);
 			
+			this.health_sprite = new Animation(health_sprite_name, this.pos, true, true);
+			this.health_sprite.start();
 			//System.out.println("BW: " + this.back.getWidth() + " BH: " + this.back.getHeight());
 			//System.exit(0);
-		} catch (IOException e) {
+		} catch (Exception e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}

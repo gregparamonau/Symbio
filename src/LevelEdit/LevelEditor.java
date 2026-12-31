@@ -1,21 +1,18 @@
 package LevelEdit;
 
+import static org.lwjgl.glfw.GLFW.*;
+
 import java.awt.Color;
-import java.awt.Graphics;
-import java.awt.GraphicsDevice;
-import java.awt.GraphicsEnvironment;
-import java.awt.MouseInfo;
-import java.awt.event.KeyEvent;
-import java.awt.event.KeyListener;
-import java.awt.event.MouseEvent;
-import java.awt.event.MouseListener;
 
 import DataManager.DataManager;
 import Logic.Vector2;
+import Logic.Collision.Line;
 import Logic.Collision.Rectangle;
 import Main.Start;
 import Rendering.Camera;
 import Rendering.Text;
+import UI.OptionPane;
+import UI.UI;
 
 public class LevelEditor {
 	public static int frame_rate = 60;
@@ -34,51 +31,6 @@ public class LevelEditor {
 	
 	public static void level_editor() {
 		
-		/*Start.frame = new JFrame();
-		Start.frame.setSize(Start.screen_width, Start.screen_height);
-		Start.frame.setLocationRelativeTo(null);
-		Start.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		Start.frame.setVisible(true);
-		
-		Start.pane = new JPanel();
-		Start.pane.setSize(Start.frame.getWidth(), Start.frame.getHeight() - Start.frame.getInsets().top);
-		Start.frame.add(Start.pane);
-		try {Thread.sleep(2000);}catch(Exception e) {}
-		Start.g = (Graphics2D) Start.pane.getGraphics();*/
-		
-		/*Start.pane = new JPanel() {
-	         @Override
-	         protected void paintComponent(Graphics g) {
-	        	 super.paintComponent(g);
-	        	 
-	        	 if (Start.o_pane!= null) Start.o_pane.update();
-	        	 //Start.g.drawImage(Start.op.filter(Start.imgs[(count+1)%2], null), 0, 0, Start.pane);
-	        	 
-	        	 g.drawImage(Start.imgs[(Start.count + 1)%2], 0, 0, this);
-	         }
-	     };*/
-	    Start.pane.setSize(Start.frame.getWidth(), Start.frame.getHeight());
-	     
-		Start.pane.setOpaque(true);
-	    Start.pane.setBackground(Color.WHITE);
-	     
-	    GraphicsDevice gd = GraphicsEnvironment.getLocalGraphicsEnvironment().getDefaultScreenDevice();
-	    gd.setFullScreenWindow(Start.frame); // go fullscreen
-
-	    Start.frame.getContentPane().add(Start.pane); 
-	    Start.frame.setVisible(true); // show it
-
-	    Start.pane.revalidate(); // force layout
-	     //Start.pane.repaint();    // initial draw
-
-		Start.cam.get_screen();
-		
-		/*Start.imgs[0] = new BufferedImage(Start.pane.getWidth(), Start.pane.getHeight(), BufferedImage.TYPE_INT_ARGB);
-		Start.imgs[1] = new BufferedImage(Start.pane.getWidth(), Start.pane.getHeight(), BufferedImage.TYPE_INT_ARGB);
-		
-		Start.gs[0] = (Graphics2D) Start.imgs[0].getGraphics();
-		Start.gs[1] = (Graphics2D) Start.imgs[1].getGraphics();*/
-		
 		add_mouse_functions();
 		add_key_functions();
 		
@@ -92,9 +44,9 @@ public class LevelEditor {
 			
 			if (Start.o_pane!= null) Start.o_pane.update();
 			
-			draw_view(Start.gs[Start.count%2]);
+			draw_view();
 			
-			Start.pane.repaint();		
+			Start.paint_frame();
 			
 			Start.count++;//Start.g.drawImage(Start.imgs[count%2], 0, 0, Start.pane);
 			
@@ -115,7 +67,7 @@ public class LevelEditor {
 	public static void update() {
 		//System.out.println(select[0] + " " + select[1]);
 		
-		mouse_pos = convert_mouse_pos(current_mouse_pos(), LevelEditor.pos);
+		mouse_pos = mouse_pos();
 		
 		//System.out.println(mouse_pos);
 		
@@ -128,57 +80,58 @@ public class LevelEditor {
 		
 		//TODO: room editor
 	}
-	public static void draw_view(Graphics g) {
-		g.setColor(Color.white);
-		g.fillRect(0, 0, Camera.res_width, Camera.res_height);
-		
-		draw_grid(g);
+	public static void draw_view() {
+		Start.cam.gpu.set_camera(pos.x, pos.y);
+
+		//white background
+		Rectangle temp = new Rectangle(pos.x, pos.y, Camera.res_width, Camera.res_height);
+		temp.fill = Color.white;
+		temp.draw(pos.x, pos.y, false);
+
+		draw_grid();
 		
 		//overall editor
 		if (!in_room_editor) {
-			GameEditor.draw_view(g);
+			GameEditor.draw_view();
 		}
 		
 		//room_editor
 		if (in_room_editor) {
-			RoomEditor.draw_view(g);
+			RoomEditor.draw_view();
 		}
 		
-		if (Start.o_pane != null) Start.o_pane.draw(g, pos.x, pos.y, "edit");
+		if (Start.o_pane != null) Start.o_pane.draw(pos.x, pos.y, "edit");
 		
-		Text.draw_string(g, LevelEditor.pos.x, LevelEditor.pos.y, "edit", "" + LevelEditor.pos, new Rectangle(LevelEditor.pos.x - 80, LevelEditor.pos.y + 70, 100, 10), 3);
+		Text.draw_string(LevelEditor.pos.x, LevelEditor.pos.y, "edit", "" + LevelEditor.pos, new Rectangle(LevelEditor.pos.x - 80, LevelEditor.pos.y + 70, 100, 10), 3);
 		//g.setColor(Color.black);
 		//g.drawString("pos: " + LevelEditor.pos, 50, 50);
 		
-		click.draw_node(g, pos.x, pos.y, Color.green);
-		mouse_pos.draw_node(g, pos.x, pos.y, Color.blue);
+		click.draw_node(pos.x, pos.y, Color.green);
+		mouse_pos.draw_node(pos.x, pos.y, Color.blue);
 	}
-	public static void draw_grid(Graphics g) {
-		g.setColor(Color.black);
-		Vector2 temp = new Vector2(Start.pane.getWidth() / 2, Start.pane.getHeight() / 2);
+	public static void draw_grid() {
+		Color col = new Color(210, 210, 210);
 		
-		int x_offset = (int)(temp.x % Camera.pixel_size), y_offset = (int)(temp.y % Camera.pixel_size);
+		double left = pos.x - Camera.res_width / 2, right = pos.x + Camera.res_width / 2;
+		double bottom = pos.y - Camera.res_height / 2, top = pos.y + Camera.res_height / 2;
 		
-		for (int x = - Start.pane.getWidth() / grid_size / 2; x<Start.pane.getWidth() / grid_size / 2; x++) {
-			for (int y = - Start.pane.getHeight() / grid_size / 2; y<Start.pane.getHeight() / grid_size / 2; y++) {
-				g.drawRect((int)temp.x + x * grid_size + grid_size / 2, (int)temp.y + y * grid_size - y_offset, grid_size, grid_size);
-			}
+		//vertical lines
+		for (double x = Math.floor(left / grid_size) * grid_size; x <= right; x += grid_size) {
+			new Line(new Vector2(x + 0.5, bottom), new Vector2(x + 0.5, top)).draw_line(col, pos.x, pos.y, false);
+		}
+		//horizontal lines
+		for (double y = Math.floor(bottom / grid_size) * grid_size; y <= top; y += grid_size) {
+			new Line(new Vector2(left, y + 0.5), new Vector2(right, y + 0.5)).draw_line(col, pos.x, pos.y, false);
 		}
 	}
 	public static void add_mouse_functions() {
-		Start.frame.addMouseListener(new MouseListener() {
+		glfwSetMouseButtonCallback(Start.window, (win, button, action, mods) -> {
+			if (action == GLFW_PRESS) {
 
-			@Override
-			public void mouseClicked(MouseEvent e) {}
-
-			@Override
-			public void mousePressed(MouseEvent e) {
-				
-		//if ()
-				click = convert_mouse_pos(new Vector2(e.getX(), e.getY() - Start.frame.getInsets().top), LevelEditor.pos);
+				click = mouse_pos();
 				
 				if (Start.o_pane != null) {
-					UI.OptionPane current_pane = Start.o_pane;
+					OptionPane current_pane = Start.o_pane;
 					System.out.println(Start.o_pane);
 					for (int x = 0; x<current_pane.buttons.length; x++) {
 						current_pane.buttons[x].button_clicked(click);
@@ -189,68 +142,54 @@ public class LevelEditor {
 				System.out.println("c: " + click);
 				//overall game editor
 				if (!in_room_editor) {
-					GameEditor.mouse_pressed_function(e);	
+					GameEditor.mouse_pressed_function(button);	
 				}
 				
 				if (in_room_editor) {
-					RoomEditor.mouse_pressed_function(e);
+					RoomEditor.mouse_pressed_function(button);
 				}
-				
-				//TODO: room editor
 			}
-
-			@Override
-			public void mouseReleased(MouseEvent e) {
-				//overall game editor
+			else if (action == GLFW_RELEASE) {
 				if (!in_room_editor) {
-					GameEditor.mouse_released_function(e);
+					GameEditor.mouse_released_function(button);
 				}
 				
 				if (in_room_editor) {
-					RoomEditor.mouse_released_function(e);
+					RoomEditor.mouse_released_function(button);
 				}
-				
-				//TODO: room editor
 			}
-
-			@Override
-			public void mouseEntered(MouseEvent e) {}
-
-			@Override
-			public void mouseExited(MouseEvent e) {}
 		});
 	}
 	public static void add_key_functions() {
-		Start.frame.addKeyListener(new KeyListener() {
+		glfwSetKeyCallback(Start.window, (win, key, scancode, action, mods) -> {
+			if (action == GLFW_REPEAT || action == GLFW_PRESS) {
+				if (Start.typing) {
+					if (key == 259) {
+						if (Start.o_pane.input_text.equals("")) return;
+						Start.o_pane.input_text = Start.o_pane.input_text.substring(0, Start.o_pane.input_text.length() - 1);
+						Start.o_pane.buttons[0].text = Start.o_pane.input_text;
+						return;
+					}
+					
+					if (action == GLFW_PRESS && key == 257) {
+						Start.o_pane.run.run();
+						
+						Start.o_pane.done();
+						
+						Start.typing = false;
+						return;
+					}
+					return;
+				}
 
-			@Override
-			public void keyTyped(KeyEvent e) {
+				if (key == 263) pos.x -= grid_size;
+				if (key == 262) pos.x += grid_size;
 				
-				if (!Start.typing) return;
-				
-				char c = e.getKeyChar();
-				
-				if (!Character.isLetterOrDigit(c) && !Character.isSpaceChar(c) && "!@#$%^&*()-_=+[{]}\\|;:'\",<.>/?".indexOf(c) == -1) return;
-				
-				Start.o_pane.input_text += c;
-				
-				Start.o_pane.buttons[0].text = Start.o_pane.input_text;
-				
-				System.out.println(Start.o_pane.buttons[0].text);
-				
-				System.out.println("TYPED: " + e.getKeyCode() + " " + e.getKeyChar());
-			}
+				if (key == 265) pos.y += grid_size;
+				if (key == 264) pos.y -= grid_size;
 
-			@Override
-			public void keyPressed(KeyEvent e) {
-				if (e.getKeyCode() == 37) pos.x -= grid_size;
-				if (e.getKeyCode() == 39) pos.x += grid_size;
-				
-				if (e.getKeyCode() == 38) pos.y += grid_size;
-				if (e.getKeyCode() == 40) pos.y -= grid_size;
-				
 				//'p' to end
-				if (e.getKeyCode() == 80) {
+				if (action == GLFW_PRESS && key == 80) {
 					
 					if (in_room_editor) {
 						DataManager.save(RoomEditor.room, RoomEditor.room_editing, grid_size, false, DataManager.DATA_FILE);
@@ -259,51 +198,47 @@ public class LevelEditor {
 				}
 				
 				//s to save to backup
-				if (e.getKeyCode() == 83) {
+				if (action == GLFW_PRESS && key == 83) {
 					DataManager.save(RoomEditor.room, RoomEditor.room_editing, grid_size, false, DataManager.BACKUP);
 
 				}
 				
-				if (!Start.typing) return;
-				
-				System.out.println("PRESSED: " + e.getKeyCode());
-				
-				if (e.getKeyCode() == 8) {
-					if (Start.o_pane.input_text.equals("")) return;
-					Start.o_pane.input_text = Start.o_pane.input_text.substring(0, Start.o_pane.input_text.length() - 1);
-					Start.o_pane.buttons[0].text = Start.o_pane.input_text;
-					return;
-				}
-				
-				if (e.getKeyCode() == 10) {
-					Start.o_pane.run.run();
-					
-					Start.o_pane.done();
-					
-					Start.typing = false;
-					return;
-				}
-				
+				// System.out.println("PRESSED: " + e.getKeyCode());
 			}
+			if (action == GLFW_REPEAT) {
 
-			@Override
-			public void keyReleased(KeyEvent e) {}
+			}
+			if (action == GLFW_RELEASE) {
+
+			}
+		});
+
+		glfwSetCharCallback(Start.window, (win, codepoint) -> {
+			if (!Start.typing) return;
+			char c = (char) codepoint;
+			if (!Start.typing) return;
 			
+			if (!Character.isLetterOrDigit(c) && !Character.isSpaceChar(c) && "!@#$%^&*()-_=+[{]}\\|;:'\",<.>/?".indexOf(c) == -1) return;
+			
+			Start.o_pane.input_text += c;
+			
+			Start.o_pane.buttons[0].text = Start.o_pane.input_text;
+			
+			// System.out.println(Start.o_pane.buttons[0].text);
+			
+			// System.out.println("TYPED: " + e.getKeyCode() + " " + e.getKeyChar());
 		});
 	}
-	public static Vector2 current_mouse_pos() {
-		return new Vector2(MouseInfo.getPointerInfo().getLocation().getX() - Start.frame.getLocationOnScreen().getX(), MouseInfo.getPointerInfo().getLocation().getY() - Start.frame.getLocationOnScreen().getY() - Start.frame.getInsets().top);
+
+	public static Vector2 mouse_pos() {
+		UI.current_mouse_pos();
+		Vector2 temp = new Vector2(UI.xmouse.get(0), UI.ymouse.get(0));
+		return convert_mouse_pos(temp, LevelEditor.pos);
 	}
 	
 	public static Vector2 convert_mouse_pos(Vector2 in, Vector2 pos) {
-		return new Vector2(pos.x + (in.x - Start.pane.getWidth() / 2) / Camera.pixel_size, pos.y + (Start.pane.getHeight() / 2 - in.y) / Camera.pixel_size);
-		
-		//return new Vector2(pos.x - (Start.pane.getWidth() / 2 - in.x) / Camera.pixel_size, pos.y - (in.y - Start.pane.getHeight() / 2) / Camera.pixel_size);
-		//return new Vector2((int)(Game.cam.pos.x + in.x - Game.pane.getWidth()/2) / Camera.pixel_size, (int)(Game.pane.getHeight()/2 + Game.cam.pos.y - in.y) / Camera.pixel_size);
+		return new Vector2(pos.x + (in.x - Start.mode.width() / 2) / Camera.pixel_size, pos.y + (Start.mode.height() / 2 - in.y) / Camera.pixel_size);
 	}
-	/*public static Vector2 convert_mouse_pos(Vector2 in) {
-		return new Vector2((int)(pos.x + in.x - Start.pane.getWidth()/2) / Camera.pixel_size, (int)(Start.pane.getHeight()/2 + pos.y - in.y) / Camera.pixel_size);
-	}*/
 	
 	public static double dist(Vector2 a, Vector2 b) {
 		return Vector2.dist(a, b);

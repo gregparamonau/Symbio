@@ -1,8 +1,6 @@
 package LevelEdit;
 
 import java.awt.Color;
-import java.awt.Graphics;
-import java.awt.event.MouseEvent;
 
 import DataManager.Room;
 import GameObject.EditObject;
@@ -10,6 +8,7 @@ import GameObject.GameObject;
 import Logic.Vector2;
 import Logic.Collision.Rectangle;
 import Main.Start;
+import Rendering.Text;
 import UI.OptionPane;
 
 public class RoomEditor {	
@@ -46,9 +45,9 @@ public class RoomEditor {
 		
 	}
 	
-	public static void draw_view(Graphics g) {
+	public static void draw_view() {
 		try {
-			room.draw(g, LevelEditor.pos.x, LevelEditor.pos.y,false);
+			room.draw(LevelEditor.pos.x, LevelEditor.pos.y,false);
 		}catch(Exception e) {e.printStackTrace();}	
 		
 		
@@ -61,48 +60,49 @@ public class RoomEditor {
 			if (x != last_object_selected) room.objects[x].fill = new Color(153, 217, 140, 192);
 			
 			
-			room.objects[x].draw_object(g, LevelEditor.pos.x, LevelEditor.pos.y, "edit");
+			room.objects[x].draw_object(LevelEditor.pos.x, LevelEditor.pos.y, "edit");
 			
 			Vector2 conv = Vector2.converted_pos(room.objects[x].pos, LevelEditor.pos.x, LevelEditor.pos.y);
-			g.setColor(Color.black);
-			g.drawString(x + "", (int)conv.x, (int)conv.y);
+			// g.setColor(Color.black);
+			Text.draw_string(LevelEditor.pos.x, LevelEditor.pos.y, "edit", x + "", new Rectangle(room.objects[x].pos.x, room.objects[x].pos.y, 18, 10), 3);
+			// g.drawString(x + "", (int)conv.x, (int)conv.y);
 		}
 		
-		if (object_select[0] != -1 && object_select[1] != -1) room.objects[object_select[0]].nodes[object_select[1]].draw_node(g, LevelEditor.pos.x, LevelEditor.pos.y, Color.red);
+		if (object_select[0] != -1 && object_select[1] != -1) room.objects[object_select[0]].nodes[object_select[1]].draw_node(LevelEditor.pos.x, LevelEditor.pos.y, Color.red);
 		
-		draw_tile_grid(g);
+		draw_tile_grid();
 
 	}
 	
-	public static void draw_tile_grid(Graphics g) {
+	public static void draw_tile_grid() {
 		
-		Vector2 corner = new Vector2(room.pos.x - room.width / 2, room.pos.y + room.height / 2);
-		int tile_temp = LevelEditor.grid_size * 16;
+		// Vector2 corner = new Vector2(room.pos.x - room.width / 2, room.pos.y + room.height / 2);
+		// int tile_temp = LevelEditor.grid_size * 16;
 		
-		g.setColor(Color.red);
-		for (int x = 0; x<room.width / tile_temp; x++) {
-			for (int y = 0; y<room.height / tile_temp; y++) {
-				new Rectangle(corner.x + tile_temp * (x + 0.5), corner.y - tile_temp * (y + 0.5), tile_temp - 2, tile_temp - 2).draw_border(g, LevelEditor.pos.x, LevelEditor.pos.y);
-				new Rectangle(corner.x + tile_temp * (x + 0.5), corner.y - tile_temp * (y + 0.5), tile_temp, tile_temp).draw_border(g, LevelEditor.pos.x, LevelEditor.pos.y);
-			}
-		}
+		// g.setColor(Color.red);
+		// for (int x = 0; x<room.width / tile_temp; x++) {
+		// 	for (int y = 0; y<room.height / tile_temp; y++) {
+		// 		new Rectangle(corner.x + tile_temp * (x + 0.5), corner.y - tile_temp * (y + 0.5), tile_temp - 2, tile_temp - 2).draw_border(g, LevelEditor.pos.x, LevelEditor.pos.y);
+		// 		new Rectangle(corner.x + tile_temp * (x + 0.5), corner.y - tile_temp * (y + 0.5), tile_temp, tile_temp).draw_border(g, LevelEditor.pos.x, LevelEditor.pos.y);
+		// 	}
+		// }
 	}
 	
-	public static void mouse_pressed_function(MouseEvent e) {
+	public static void mouse_pressed_function(int mouse) {
 		find_select();
 		for (int x = 0; x<room.objects.length; x++) room.objects[x].save_nodes = room.objects[x].nodes;
 		LevelEditor.mouse_pressed = true;
 		
-		if (e.getButton() == 1) {
+		if (mouse == 0) {
 			//for (int x = 0; x<room.objects.length; x++) room.objects[x].save_nodes = room.objects[x].nodes;
 			//left click: ie mouse 1
 				//if inside shape itself: move shape / platform around
 				//if clicking on node: change shape & drag node around
 		}
-		if (e.getButton() == 2) {
+		if (mouse == 2) {
 			
 		}
-		if (e.getButton() == 3) {
+		if (mouse == 1) {
 			display_options();
 			
 			
@@ -118,7 +118,7 @@ public class RoomEditor {
 		last_node_selected = object_select[1];
 	}
 	
-	public static void mouse_released_function(MouseEvent e) {
+	public static void mouse_released_function(int mouse) {
 		LevelEditor.mouse_pressed = false;
 		
 		object_select = new int[] {-1, -1};

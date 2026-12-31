@@ -1,7 +1,6 @@
 package Logic.Softbody;
 
 import java.awt.Color;
-import java.awt.Graphics;
 import java.io.BufferedReader;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -134,6 +133,7 @@ public class SoftBody {
 			this.fill = Color.red;
 			
 			this.pol = new Polygon(this);
+			this.pol.triags = this.pol.triangulate();
 			
 			read.close();
 			
@@ -586,62 +586,64 @@ public class SoftBody {
 	
 	
 	//draw TODO: make this work with proper texture rendering
-	public void draw(Graphics g, double xpos, double ypos) {
-		if (!Rectangle.intersect(this.pol.bounds, Start.cam.bounds)) return;
-		//if (!(this.id == 2 || this.id == 3 || this.id == 4 || this.id == 6 || this.id == 14)) return;
+	public void draw(double xpos, double ypos) {
+		int id = Start.cam.gpu.get_color_id(this.fill);
+		Start.cam.gpu.draw_polygon(id, this.pol.pnts, this.pol.pnts, this.pol.triags); //doesn't matter what you give for uvs
+		// if (!Rectangle.intersect(this.pol.bounds, Start.cam.bounds)) return;
+		// //if (!(this.id == 2 || this.id == 3 || this.id == 4 || this.id == 6 || this.id == 14)) return;
 		
-		int[][] temp = this.to_polygon(xpos, ypos);
-		g.setColor(this.fill);		
-		g.fillPolygon(temp[0], temp[1], this.external_nodes);
+		// int[][] temp = this.to_polygon(xpos, ypos);
+		// g.setColor(this.fill);		
+		// g.fillPolygon(temp[0], temp[1], this.external_nodes);
 		
-		g.setColor(Color.blue);		
-		g.drawPolygon(temp[0], temp[1], this.external_nodes);
+		// g.setColor(Color.blue);		
+		// g.drawPolygon(temp[0], temp[1], this.external_nodes);
 		
-		if (!Game.debug_mode) return;
+		// if (!Game.debug_mode) return;
 		
-		for (int x = 0; x<this.frame_inds.length; x++) {
-			temp = this.to_polygon(this.rest_pos[x], xpos, ypos);
+		// for (int x = 0; x<this.frame_inds.length; x++) {
+		// 	temp = this.to_polygon(this.rest_pos[x], xpos, ypos);
 			
-			g.setColor(Color.orange);
+		// 	g.setColor(Color.orange);
 			
-			g.drawPolygon(temp[0], temp[1], this.rest_pos[x].length);
-		}
+		// 	g.drawPolygon(temp[0], temp[1], this.rest_pos[x].length);
+		// }
 		
-		for (int x = 0; x<this.nodes.length; x++) {
-			this.nodes[x].pos.draw_node(g, xpos, ypos, Color.blue);
-		}
+		// for (int x = 0; x<this.nodes.length; x++) {
+		// 	this.nodes[x].pos.draw_node(xpos, ypos, Color.blue);
+		// }
 		
 		
-		/*for (int x = 0; x<this.pol.sides.length; x++) {
-			Vector2 cent = Vector2.add(this.pol.sides[x].a, this.pol.sides[x].b)._mult(0.5);
-			Vector2 norm = Vector2.add(this.pol.sides[x].norm()._mult(5), cent);
+		// /*for (int x = 0; x<this.pol.sides.length; x++) {
+		// 	Vector2 cent = Vector2.add(this.pol.sides[x].a, this.pol.sides[x].b)._mult(0.5);
+		// 	Vector2 norm = Vector2.add(this.pol.sides[x].norm()._mult(5), cent);
 			
-			Vector2 conv_a = Vector2.converted_pos(cent, pane, xpos, ypos, location);
-			Vector2 conv_b = Vector2.converted_pos(norm, pane, xpos, ypos, location);
+		// 	Vector2 conv_a = Vector2.converted_pos(cent, pane, xpos, ypos, location);
+		// 	Vector2 conv_b = Vector2.converted_pos(norm, pane, xpos, ypos, location);
 			
-			g.drawLine((int)conv_a.x, (int)conv_a.y, (int)conv_b.x, (int)conv_b.y);
-		}*/
+		// 	g.drawLine((int)conv_a.x, (int)conv_a.y, (int)conv_b.x, (int)conv_b.y);
+		// }*/
 		
-		//this.pol.bounds.draw_border(g, pane, xpos, ypos, location);
+		// //this.pol.bounds.draw_border(g, pane, xpos, ypos, location);
 		
-		//Vector2 tempA = Vector2.add(this.pos, new Vector2(Base.screen_width / 2, Base.screen_height / 2));
+		// //Vector2 tempA = Vector2.add(this.pos, new Vector2(Base.screen_width / 2, Base.screen_height / 2));
 		
-		//g.drawString(this.id + "", (int)tempA.x, (int)tempA.y);
+		// //g.drawString(this.id + "", (int)tempA.x, (int)tempA.y);
 		
-		/*for (int x = 0; x<this.nodes.length; x++) {
-			Vector2 tempB = Vector2.add(this.nodes[x].pos, new Vector2(Base.screen_width / 2, Base.screen_height / 2));
+		// /*for (int x = 0; x<this.nodes.length; x++) {
+		// 	Vector2 tempB = Vector2.add(this.nodes[x].pos, new Vector2(Base.screen_width / 2, Base.screen_height / 2));
 			
-			g.drawString(x + "", (int)tempB.x, (int)tempB.y);
+		// 	g.drawString(x + "", (int)tempB.x, (int)tempB.y);
 			
-			this.nodes[x].draw_node(g);
-		}*/
+		// 	this.nodes[x].draw_node(g);
+		// }*/
 		
 		
-		for (int x = 0; x<this.springs.length; x++) {
-			if (this.springs[x] == null) continue;
-			this.springs[x].draw(g, xpos, ypos, false);
-		}
-		//for (int x = this.nodes.length * (this.nodes.length - 1) / 2; x<this.springs.length; x++) this.springs[x].draw(g);
+		// for (int x = 0; x<this.springs.length; x++) {
+		// 	if (this.springs[x] == null) continue;
+		// 	this.springs[x].draw(g, xpos, ypos, false);
+		// }
+		// //for (int x = this.nodes.length * (this.nodes.length - 1) / 2; x<this.springs.length; x++) this.springs[x].draw(g);
 	
 	}
 	
