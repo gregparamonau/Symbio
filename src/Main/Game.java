@@ -89,14 +89,14 @@ public class Game {
 			
 			//draw next frame
 			Start.cam.draw_view(delta_time);
+
+			long b = System.currentTimeMillis();
+			long end = System.nanoTime();
 			Start.paint_frame();
 			
 			if (hit_stop > 0) hit_stop--;
 			
 			Start.count++;
-			
-			long b = System.currentTimeMillis();
-			long end = System.nanoTime();
 			
 			delta_time = (double)(end - start) / 1000000;
 			
