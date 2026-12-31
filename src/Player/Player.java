@@ -1,22 +1,7 @@
 package Player;
 
-import java.awt.Color;
-import java.awt.Graphics;
-import java.awt.Image;
-import java.awt.image.BufferedImage;
-import java.io.IOException;
-
-import javax.imageio.ImageIO;
-
-import DataManager.Room;
-import GameObject.GameObject;
 import Logic.Vector2;
 import Logic.Collision.Rectangle;
-import Logic.Softbody.SoftBody;
-import Logic.Utilities.Utility;
-import Main.Game;
-import Rendering.Animation;
-import Rendering.Camera;
 
 public class Player extends Rectangle{
 	//TODO:

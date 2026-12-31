@@ -1,28 +1,10 @@
 package GameObject;
 
-import java.awt.Color;
 import java.awt.Graphics;
 import java.lang.reflect.Method;
 
-import javax.swing.JOptionPane;
-import javax.swing.JPanel;
-
-import GameObject.Objects.Acid;
-import GameObject.Objects.BezierTerrain;
-import GameObject.Objects.Bouncer;
-import GameObject.Objects.Circle;
-import GameObject.Objects.EnemySpawner;
-import GameObject.Objects.Mover;
-import GameObject.Objects.OneWay;
-import GameObject.Objects.Slope;
-import GameObject.Objects.Sprite;
 import LevelEdit.LevelEditor;
-import LevelEdit.RoomEditor;
 import Logic.Vector2;
-import Logic.Collision.Rectangle;
-import Logic.Utilities.Utility;
-import Main.Start;
-import UI.OptionPane;
 
 public class EditObject extends GameObject{
 	public int id;
@@ -97,8 +79,8 @@ public class EditObject extends GameObject{
 	}
 	
 	public void draw_object(Graphics g, double xin, double yin) {
-		this.draw(g, xin, yin, true);
-		this.draw_nodes(g, xin, yin);
+		this.draw(xin, yin, true);
+		this.draw_nodes(xin, yin);
 	}
 	public static GameObject default_object(Vector2 loc) {
 		return new EditObject(loc.x, loc.y, LevelEditor.grid_size, LevelEditor.grid_size, -1, sprite_name_default, 0);

@@ -1,15 +1,11 @@
 package GameObject.EditorObjects;
 
-import javax.swing.JList;
-import javax.swing.JOptionPane;
-
 import GameObject.GameObject;
 import GameObject.Objects.BezierTerrain;
 import LevelEdit.LevelEditor;
 import LevelEdit.RoomEditor;
 import Logic.Vector2;
 import Logic.Collision.Bezier;
-import Logic.Collision.Rectangle;
 import Logic.Utilities.Utility;
 import Main.Start;
 import UI.OptionPane;

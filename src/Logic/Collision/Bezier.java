@@ -1,8 +1,5 @@
 package Logic.Collision;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import Logic.Vector2;
 
 //very useful class

@@ -1,21 +1,12 @@
 package GameObject.Objects;
 
 import java.awt.Color;
-import java.awt.Graphics;
-import java.awt.image.BufferedImage;
-
-import javax.swing.JPanel;
 
 import GameObject.GameObject;
 import LevelEdit.LevelEditor;
 import Logic.Vector2;
-import Logic.Collision.Polygon;
 import Logic.Collision.Rectangle;
 import Logic.Softbody.SoftBody;
-import Main.Game;
-import Player.Player;
-import Rendering.Camera;
-import DataManager.DataManager;
 
 public class SBTerrain extends GameObject{
 	public  double radius;
@@ -127,15 +118,16 @@ public class SBTerrain extends GameObject{
 		this.contact_lines(this.sb.pol.sides, new Rectangle(in.pos.x, in.pos.y, in.width + 1.8, in.height + 1.8));
 	}
 	
-	public void draw_object(Graphics g, double xin, double yin, String location) {
-		if (location.equals("game")) this.sb.draw(g, xin, yin);
+	@Override
+	public void draw_object(double xin, double yin, String location) {
+		if (location.equals("game")) this.sb.draw(xin, yin);
 		if (location.equals("edit")) {
 			Vector2 conv = Vector2.converted_pos(this.pos, xin, yin);
-			g.setColor(new Color(255, 0, 0, 64));
-			g.fillOval((int)(conv.x - this.radius), (int)(conv.y - this.radius), (int)(2 * this.radius), (int)(2 * this.radius));
+			// g.setColor(new Color(255, 0, 0, 64));
+			// g.fillOval((int)(conv.x - this.radius), (int)(conv.y - this.radius), (int)(2 * this.radius), (int)(2 * this.radius));
 			
-			this.pos.draw_node(g, xin, yin, Color.red);
-			this.nodes[1].draw_node(g, xin, yin, Color.green);
+			this.pos.draw_node(xin, yin, Color.red);
+			this.nodes[1].draw_node(xin, yin, Color.green);
 		}
 	}
 	

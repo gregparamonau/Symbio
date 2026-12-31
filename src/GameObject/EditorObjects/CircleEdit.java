@@ -1,7 +1,5 @@
 package GameObject.EditorObjects;
 
-import java.awt.Color;
-
 import GameObject.GameObject;
 import GameObject.Objects.Circle;
 import LevelEdit.LevelEditor;

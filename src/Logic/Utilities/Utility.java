@@ -3,13 +3,10 @@ package Logic.Utilities;
 import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.image.BufferedImage;
-import java.io.OutputStream;
 
 import GameObject.GameObject;
 import Logic.Vector2;
 import Logic.Collision.Rectangle;
-import Main.Game;
-import Main.Start;
 
 public class Utility {
 	public static boolean gray_scale;

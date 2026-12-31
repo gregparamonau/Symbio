@@ -1,12 +1,12 @@
 package Logic;
 
 import java.awt.Color;
-import java.awt.Graphics;
 
 import javax.swing.JPanel;
 
+import Logic.Collision.Line;
+import Logic.Collision.Rectangle;
 import Logic.Utilities.Utility;
-import Main.Start;
 import Rendering.Camera;
 
 public class Vector2 {
@@ -168,22 +168,24 @@ public class Vector2 {
 	public static Vector2 converted_pos(Vector2 pos, double xin, double yin) {
 		return new Vector2((int)Math.round(pos.x + Camera.res_width/2 - xin), (int)Math.round(Camera.res_height/2 - pos.y + yin));
 	}
-	public void draw_node(Graphics g, double xin, double yin, Color fill) {
-		g.setColor(fill);
+	public void draw_node(double xin, double yin, Color fill) {
+		new Rectangle(this.x, this.y, radius * 2, radius * 2).draw_border(fill, xin, yin);
+		// g.setColor(fill);
 
-		Vector2 temp = converted_pos(this, xin, yin);
+		// Vector2 temp = converted_pos(this, xin, yin);
 
-		g.drawOval((int)(temp.x - radius), (int)(temp.y - radius), radius * 2, radius * 2);
+		// g.drawOval((int)(temp.x - radius), (int)(temp.y - radius), radius * 2, radius * 2);
 	}
-	public void draw_vector(Graphics g, double xin, double yin, Color fill, Vector2 start) {
-		g.setColor(fill);
+	public void draw_vector(double xin, double yin, Color fill, Vector2 start) {
+		new Line(start, Vector2.add(start, this)).draw_line(fill, xin, yin, false);
+		// g.setColor(fill);
 		
-		Vector2 end = add(this, start);
+		// Vector2 end = add(this, start);
 		
-		Vector2 conv_start = converted_pos(start, xin, yin);
-		Vector2 conv_end = converted_pos(end, xin, yin);
+		// Vector2 conv_start = converted_pos(start, xin, yin);
+		// Vector2 conv_end = converted_pos(end, xin, yin);
 		
-		g.drawLine((int)conv_start.x, (int)conv_start.y, (int)conv_end.x, (int)conv_end.y);
+		// g.drawLine((int)conv_start.x, (int)conv_start.y, (int)conv_end.x, (int)conv_end.y);
 	}
 	public static double angle(Vector2 a, Vector2 b) {
 		

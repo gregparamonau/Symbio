@@ -7,25 +7,17 @@ import java.awt.image.DataBufferInt;
 import java.io.BufferedWriter;
 import java.io.IOException;
 
-import java.util.Arrays;
-
 import javax.imageio.ImageIO;
 
 import Enemies.Enemy;
 import GameObject.GameObject;
-import GameObject.EditObject;
-import GameObject.Objects.BezierTerrain;
 import GameObject.Objects.Mover;
 import Logic.Vector2;
-import Logic.Collision.Polygon;
 import Logic.Collision.Rectangle;
 import Main.Game;
 import Main.Start;
 import Rendering.Animation;
 import Rendering.Camera;
-
-import Logic.Softbody.SoftBody;
-import Logic.Utilities.ArrayHandler;
 
 public class Room extends Rectangle{
 	
@@ -92,7 +84,6 @@ public class Room extends Rectangle{
 		
 		
 		this.generate_terrain_sprites("/object_textures/alina_colors.png");
-		
 		
 		//System.exit(0);
 		
@@ -316,11 +307,14 @@ public class Room extends Rectangle{
 
 		    if (cw <= 0 || ch <= 0) {
 		        // Nothing visible inside the room; skip to avoid RasterFormatException.
-		        o.sprite = null;
+		        
 		        continue;
 		    }
 
-		    this.objects[x].sprite = terr[sample_terr].getSubimage(ix0, iy0, cw, ch);
+		    BufferedImage temp = terr[sample_terr].getSubimage(ix0, iy0, cw, ch);
+			this.objects[x].tex_id = Start.cam.gpu.load_texture(temp, true);
+			this.objects[x].tex_w = temp.getWidth();
+			this.objects[x].tex_h = temp.getHeight();
 		}
 		/*for (int x = 0; x<this.objects.length; x++) {
 			if (!this.objects[x].terrain) continue;
@@ -388,6 +382,7 @@ public class Room extends Rectangle{
 				room_num = x;
 				respawn_point_set = false;
 				Animation.clear_anims();
+				Start.cam.gpu.clear_room_tex();
 				//Animation.update_anims();
 				Game.current_room = DataManager.load_room(room_num, Camera.tile_size, false);
 				Start.cam.recalculate_bounds();

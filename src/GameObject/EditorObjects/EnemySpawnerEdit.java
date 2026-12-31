@@ -1,11 +1,5 @@
 package GameObject.EditorObjects;
 
-import java.awt.Color;
-import java.awt.image.BufferedImage;
-
-import javax.swing.JList;
-import javax.swing.JOptionPane;
-
 import GameObject.GameObject;
 import GameObject.Objects.EnemySpawner;
 import LevelEdit.LevelEditor;
@@ -27,9 +21,6 @@ public class EnemySpawnerEdit extends EnemySpawner{
 		return new EnemySpawnerEdit(loc.x, loc.y, 1, default_enemy, default_respawn, 0);
 	}
 	
-	public void generate_sprite(GameObject[] objects, String in) {
-		this.sprite = new BufferedImage(1, 1, BufferedImage.TYPE_INT_ARGB);
-	}
 	public void update_nodes(Vector2 in, int place, int grid_size) {
 		this.nodes[place] = in;
 		

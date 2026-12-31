@@ -1,105 +1,76 @@
 package Rendering;
 
-import static org.lwjgl.glfw.GLFW.*;
-import static org.lwjgl.opengl.GL11.GL_BLEND;
-import static org.lwjgl.opengl.GL11.GL_COLOR_BUFFER_BIT;
-import static org.lwjgl.opengl.GL11.GL_FLOAT;
-import static org.lwjgl.opengl.GL11.GL_NEAREST;
-import static org.lwjgl.opengl.GL11.GL_ONE_MINUS_SRC_ALPHA;
-import static org.lwjgl.opengl.GL11.GL_RGBA8;
-import static org.lwjgl.opengl.GL11.GL_SRC_ALPHA;
-import static org.lwjgl.opengl.GL11.GL_TEXTURE_2D;
-import static org.lwjgl.opengl.GL11.GL_TEXTURE_MAG_FILTER;
-import static org.lwjgl.opengl.GL11.GL_TEXTURE_MIN_FILTER;
-import static org.lwjgl.opengl.GL11.GL_TEXTURE_WRAP_S;
-import static org.lwjgl.opengl.GL11.GL_TEXTURE_WRAP_T;
-import static org.lwjgl.opengl.GL11.GL_TRIANGLES;
-import static org.lwjgl.opengl.GL11.GL_UNSIGNED_INT;
-import static org.lwjgl.opengl.GL11.glBindTexture;
-import static org.lwjgl.opengl.GL11.glBlendFunc;
-import static org.lwjgl.opengl.GL11.glClear;
-import static org.lwjgl.opengl.GL11.glClearColor;
-import static org.lwjgl.opengl.GL11.glDrawElements;
-import static org.lwjgl.opengl.GL11.glEnable;
-import static org.lwjgl.opengl.GL11.glGenTextures;
-import static org.lwjgl.opengl.GL11.glTexImage2D;
-import static org.lwjgl.opengl.GL11.glTexParameteri;
-import static org.lwjgl.opengl.GL11.glViewport;
-import static org.lwjgl.opengl.GL12.GL_BGRA;
-import static org.lwjgl.opengl.GL12.GL_CLAMP_TO_EDGE;
-import static org.lwjgl.opengl.GL12.GL_UNSIGNED_INT_8_8_8_8_REV;
-import static org.lwjgl.opengl.GL15.GL_ARRAY_BUFFER;
-import static org.lwjgl.opengl.GL15.GL_DYNAMIC_DRAW;
-import static org.lwjgl.opengl.GL15.GL_ELEMENT_ARRAY_BUFFER;
-import static org.lwjgl.opengl.GL15.GL_STATIC_DRAW;
-import static org.lwjgl.opengl.GL15.glBindBuffer;
-import static org.lwjgl.opengl.GL15.glBufferData;
-import static org.lwjgl.opengl.GL15.glBufferSubData;
-import static org.lwjgl.opengl.GL15.glGenBuffers;
-import static org.lwjgl.opengl.GL20.GL_COMPILE_STATUS;
-import static org.lwjgl.opengl.GL20.GL_FRAGMENT_SHADER;
-import static org.lwjgl.opengl.GL20.GL_LINK_STATUS;
-import static org.lwjgl.opengl.GL20.GL_VERTEX_SHADER;
-import static org.lwjgl.opengl.GL20.glAttachShader;
-import static org.lwjgl.opengl.GL20.glCompileShader;
-import static org.lwjgl.opengl.GL20.glCreateProgram;
-import static org.lwjgl.opengl.GL20.glCreateShader;
-import static org.lwjgl.opengl.GL20.glEnableVertexAttribArray;
-import static org.lwjgl.opengl.GL20.glGetProgramInfoLog;
-import static org.lwjgl.opengl.GL20.glGetProgrami;
-import static org.lwjgl.opengl.GL20.glGetShaderInfoLog;
-import static org.lwjgl.opengl.GL20.glGetShaderi;
-import static org.lwjgl.opengl.GL20.glLinkProgram;
-import static org.lwjgl.opengl.GL20.glShaderSource;
-import static org.lwjgl.opengl.GL20.glVertexAttribPointer;
-import static org.lwjgl.opengl.GL30.glBindVertexArray;
-import static org.lwjgl.opengl.GL30.glGenVertexArrays;
-import static org.lwjgl.opengl.GL33.*;
+import static org.lwjgl.opengl.GL11.*;
+import static org.lwjgl.opengl.GL12.*;
+import static org.lwjgl.opengl.GL15.*;
+import static org.lwjgl.opengl.GL20.*;
+import static org.lwjgl.opengl.GL30.*;
 
+import java.awt.Color;
 import java.awt.image.BufferedImage;
 import java.io.BufferedReader;
 import java.io.IOException;
-import java.nio.ByteBuffer;
+import java.nio.FloatBuffer;
+import java.nio.IntBuffer;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.stream.Collectors;
 
 import javax.imageio.ImageIO;
-import javax.swing.JPanel;
 
 import org.lwjgl.BufferUtils;
-import org.lwjgl.glfw.GLFWErrorCallback;
-import org.lwjgl.opengl.GL;
 
 import DataManager.DataManager;
 import Logic.Vector2;
-import Main.Start;
 
 public class GPU {
     public float camx, camy;
+    public static int win_w, win_h;
 
-    public int vao, vbo, ebo, shader; //however m
-    public int vbo_ind, ebo_ind;
+    public int vao, vbo, ebo, fbo, shader; //however m
+    public int vbo_ind, ebo_ind, fbo_tex;
+
+    public FloatBuffer vert_data = BufferUtils.createFloatBuffer(100_000);
+    public IntBuffer ind_data = BufferUtils.createIntBuffer(100_000);
+
     public ArrayList<DrawCall> calls = new ArrayList<>();
-    public ArrayList<Integer> room_tex = new ArrayList<>(); 
+    public ArrayList<Integer> room_tex = new ArrayList<>();
+    public HashMap<Color, Integer> cols = new HashMap<>();
 
     public GPU() {
+        //vao
         this.vao = glGenVertexArrays();
         glBindVertexArray(this.vao);
 
+        //vbo
         this.vbo = glGenBuffers();
         glBindBuffer(GL_ARRAY_BUFFER, this.vbo);
-        glBufferData(GL_ARRAY_BUFFER, 10_000L * 4L, GL_DYNAMIC_DRAW); //allocate 2500 vertices for rendering purposes.
+        glBufferData(GL_ARRAY_BUFFER, 100_000L * 4L, GL_DYNAMIC_DRAW); //allocate 2500 vertices for rendering purposes.
 
-         //make layout of floats,
+        //make layout of floats,
         glVertexAttribPointer(0, 2, GL_FLOAT, false, 16, 0); //location 0
         glEnableVertexAttribArray(0);
         glVertexAttribPointer(1, 2, GL_FLOAT, false, 16, 8); //loction 1
         glEnableVertexAttribArray(1);
 
+        //ebo
         this.ebo = glGenBuffers();
         glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, this.ebo);
-        glBufferData(GL_ELEMENT_ARRAY_BUFFER, 9_000L * 4L, GL_DYNAMIC_DRAW); //3000 triangles ish.
+        glBufferData(GL_ELEMENT_ARRAY_BUFFER, 100_000L * 4L, GL_DYNAMIC_DRAW); //3000 triangles ish.
 
+        //fbo
+        this.fbo_tex = glGenTextures();
+        glBindTexture(GL_TEXTURE_2D, this.fbo_tex);
+        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, Camera.res_width, Camera.res_height, 0, GL_RGBA, GL_UNSIGNED_BYTE, 0L);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+
+        this.fbo = glGenFramebuffers();
+        glBindFramebuffer(GL_FRAMEBUFFER, this.fbo);
+        glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, this.fbo_tex, 0);
+        if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) throw new RuntimeException("fbo broken");
+        glBindFramebuffer(GL_FRAMEBUFFER, 0);
+        
         glEnable(GL_BLEND);
         glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 
@@ -117,23 +88,26 @@ public class GPU {
         return load_texture(img, room);
     }
 
-    public int load_texture(BufferedImage in, boolean room) throws Exception{
-        int w = in.getWidth(), h = in.getHeight();
-        int[] tex = in.getRGB(0, 0, w, h, null, 0, w);
-        
-        int id = glGenTextures();
-        glBindTexture(GL_TEXTURE_2D, id);
+    public int load_texture(BufferedImage in, boolean room){
+        int id = 0;
+        try {
+            int w = in.getWidth(), h = in.getHeight();
+            int[] tex = in.getRGB(0, 0, w, h, null, 0, w);
+            
+            id = glGenTextures();
+            glBindTexture(GL_TEXTURE_2D, id);
 
-        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
-        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
 
-        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
-		glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
 
 
-        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, w, h, 0, GL_BGRA, GL_UNSIGNED_INT_8_8_8_8_REV, tex);
+            glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, w, h, 0, GL_BGRA, GL_UNSIGNED_INT_8_8_8_8_REV, tex);
 
-        if (room) this.room_tex.add(id);
+            if (room) this.room_tex.add(id);
+        }catch (Exception e) {e.printStackTrace();}
         
         return id;
     }
@@ -154,6 +128,10 @@ public class GPU {
     //(u0, v0)     x
     //x     (u1, v1)
     public void draw_sprite(int tex_id, Vector2 in, double width, double height, double u0, double v0, double u1, double v1) {
+        double left = Math.floor(Math.round(in.x - camx) - width / 2);
+        double top  = Math.ceil(Math.round(in.y - camy) + height / 2);
+        in = new Vector2(camx + left + width / 2, camy + top - height / 2);
+
         Vector2 offs = new Vector2(width / 2, height / 2);
         float[] verttl = converted_pos(Vector2.add(in, offs._invert_x()));
         float[] verttr = converted_pos(Vector2.add(in, offs));
@@ -202,14 +180,28 @@ public class GPU {
 
     }
 
+    public int get_color_id(Color in) {
+        if (cols.containsKey(in)) return cols.get(in);
+
+        BufferedImage temp = new BufferedImage(1, 1, BufferedImage.TYPE_INT_ARGB);
+        temp.setRGB(0, 0, in.getRGB());
+
+        int id = load_texture(temp, false);
+        cols.put(in, id);
+
+        return id;
+    }
+
     public void bind_draw(float[] verts, int[] inds) {
-        glBindBuffer(GL_ARRAY_BUFFER, this.vbo);
-        glBufferSubData(GL_ARRAY_BUFFER, this.vbo_ind, verts);
+        // glBindBuffer(GL_ARRAY_BUFFER, this.vbo);
+        // glBufferSubData(GL_ARRAY_BUFFER, this.vbo_ind, verts);
+        vert_data.put(verts);
         this.vbo_ind += verts.length * 4;
 
         // glBindVertexArray(this.vao); //technically optional since we never rebind a new VAO
-        glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, this.ebo);
-        glBufferSubData(GL_ELEMENT_ARRAY_BUFFER, this.ebo_ind, inds);
+        // glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, this.ebo);
+        // glBufferSubData(GL_ELEMENT_ARRAY_BUFFER, this.ebo_ind, inds);
+        ind_data.put(inds);
         this.ebo_ind += inds.length * 4;
     }
 
@@ -231,14 +223,33 @@ public class GPU {
     }
 
     public void render() {
+        glBindFramebuffer(GL_FRAMEBUFFER, this.fbo);
+        glViewport(0, 0, Camera.res_width, Camera.res_height);
+
         glClearColor(0.2f, 0.3f, 0.5f, 1);
         glClear(GL_COLOR_BUFFER_BIT);
         glUseProgram(this.shader);
+
+        //bind buffers to vbo and ebo
+        this.vert_data.flip(); this.ind_data.flip();
+
+        glBindBuffer(GL_ARRAY_BUFFER, this.vbo);
+        glBufferSubData(GL_ARRAY_BUFFER, 0, this.vert_data);
+
+        glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, this.ebo);
+        glBufferSubData(GL_ELEMENT_ARRAY_BUFFER, 0, this.ind_data);
+        
+        this.vert_data.clear(); this.ind_data.clear();
+
 
         for (DrawCall i: this.calls) {
             glBindTexture(GL_TEXTURE_2D, i.tex_id);
             glDrawElements(GL_TRIANGLES, i.index_count, GL_UNSIGNED_INT, i.start_ind);
         }
+
+        glBindFramebuffer(GL_READ_FRAMEBUFFER, this.fbo);
+        glBindFramebuffer(GL_DRAW_FRAMEBUFFER, 0);
+        glBlitFramebuffer(0, 0, Camera.res_width, Camera.res_height, 0, 0, win_w, win_h, GL_COLOR_BUFFER_BIT, GL_NEAREST);
 
         this.calls.clear();
         this.vbo_ind = this.ebo_ind = 0;

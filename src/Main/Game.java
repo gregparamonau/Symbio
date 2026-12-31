@@ -1,37 +1,12 @@
 package Main;
 
-import static org.lwjgl.glfw.GLFW.GLFW_PRESS;
-import static org.lwjgl.glfw.GLFW.GLFW_RELEASE;
-import static org.lwjgl.glfw.GLFW.glfwPollEvents;
-import static org.lwjgl.glfw.GLFW.glfwSetKeyCallback;
-import static org.lwjgl.glfw.GLFW.glfwSwapBuffers;
-
-import java.awt.Color;
-import java.awt.Graphics;
-import java.awt.Graphics2D;
-import java.awt.GraphicsDevice;
-import java.awt.GraphicsEnvironment;
-import java.awt.Image;
-import java.awt.Toolkit;
-import java.awt.event.KeyEvent;
-import java.awt.event.KeyListener;
-import java.awt.geom.AffineTransform;
-import java.awt.image.AffineTransformOp;
-import java.awt.image.BufferedImage;
-
-import javax.swing.JFrame;
-import javax.swing.JPanel;
+import static org.lwjgl.glfw.GLFW.*;
 
 import DataManager.DataManager;
 import DataManager.Room;
 import Logic.Vector2;
-import Logic.Utilities.Utility;
 import Player.Player;
-import Player.PlayerMovement;
-import Player.PlayerRender;
 import Rendering.Camera;
-import Rendering.Text;
-import UI.Settings;
 import UI.UI;
 
 public class Game {	
@@ -69,13 +44,13 @@ public class Game {
 			if (UI.in_pause_menu) {
 				
 				long a = System.currentTimeMillis();
-				Start.cam.draw_view(Start.gs[Start.count % 2], 0);
+				Start.cam.draw_view(0);
 				
-				UI.draw_pause(Start.gs[Start.count%2]);
+				UI.draw_pause();
 				
 				UI.hovering();
 				
-				paint_frame();
+				Start.paint_frame();
 				//Start.g.drawImage(Start.op.filter(Start.imgs[Start.count % 2], null), 0, 0, Start.pane);
 				
 				UI.update_pause_menu();
@@ -95,15 +70,14 @@ public class Game {
 			
 			if (hit_stop == 0) {
 				//draws previously rendered image to screen
-				paint_frame();
 				//Start.g.drawImage(Start.op.filter(Start.imgs[(count+1)%2], null), 0, 0, Start.pane);
 				
 				//updates plat_ents & player
 				for (int x = 0; x<current_room.objects.length; x++) current_room.objects[x].update();
 				
-				long c = System.nanoTime();
+				// long c = System.nanoTime();
 				for (int x = 0; x<current_room.enemies.length; x++) current_room.enemies[x].update();
-				long d = System.nanoTime();
+				// long d = System.nanoTime();
 				
 				player.update();
 				
@@ -114,7 +88,8 @@ public class Game {
 			}
 			
 			//draw next frame
-			Start.cam.draw_view(Start.gs[Start.count%2], (int)delta_time);
+			Start.cam.draw_view(delta_time);
+			Start.paint_frame();
 			
 			if (hit_stop > 0) hit_stop--;
 			
@@ -188,20 +163,6 @@ public class Game {
 		// 		player.input.key_released(e);
 		// 	}
 		// });
-	}
-
-	public static void paint_frame() {
-		try {
-			Start.cam.gpu.set_camera(Start.cam.pos.x, Start.cam.pos.y);
-			int canvas = Start.cam.gpu.load_texture(Start.imgs[(Start.count+1)%2], false);
-			Start.cam.gpu.draw_sprite(canvas, Start.cam.pos, Camera.res_width, Camera.res_height, 0, 0, 1, 1);
-			Start.cam.gpu.render();
-
-			glfwSwapBuffers(Start.window);
-			glfwPollEvents();
-			Start.cam.gpu.delete_texture(canvas);
-
-		}catch(Exception e) {e.printStackTrace();}
 	}
 }
 

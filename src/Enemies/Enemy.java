@@ -1,15 +1,10 @@
 package Enemies;
 
 import java.awt.Color;
-import java.awt.Graphics;
-
-import javax.swing.JPanel;
 
 import Logic.Vector2;
 import Logic.Collision.Rectangle;
-import Logic.Utilities.Utility;
 import Main.Game;
-import Rendering.Animation;
 
 public class Enemy extends Rectangle{
 	
@@ -96,16 +91,16 @@ public class Enemy extends Rectangle{
 		}
 	}
 	
-	public void draw_enemy(Graphics g, double xin, double yin) {
+	public void draw_enemy(double xin, double yin) {
 		if (this.damaged) this.fill = Color.red;
 		else this.fill = Color.gray;
 		
 		this.damaged = false;
 		
-		this.draw(g, xin, yin, false);
+		this.draw(xin, yin, false);
 		Vector2 temp = Vector2.converted_pos(this.pos, xin, yin);
 		
-		g.drawString("health: " + this.health, (int)temp.x, (int)temp.y);
+		// g.drawString("health: " + this.health, (int)temp.x, (int)temp.y);
 		
 		//this.draw_with_sprite(g, Game.pane, Game.cam.pos.x, Game.cam.pos.y, this.sprite, "game");
 	}

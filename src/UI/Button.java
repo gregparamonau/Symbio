@@ -1,16 +1,10 @@
 package UI;
 
 import java.awt.Color;
-import java.awt.Graphics;
 
-import javax.swing.JPanel;
-
-import LevelEdit.LevelEditor;
 import Logic.Vector2;
 import Logic.Collision.Rectangle;
-import Main.Game;
 import Main.Start;
-import Rendering.Camera;
 import Rendering.Text;
 
 public class Button extends Rectangle{
@@ -75,9 +69,9 @@ public class Button extends Rectangle{
 	}
 	
 	//visual
-	public void draw_button(Graphics g, double xin, double yin, String location) {
-		this.draw(g, xin, yin, false);		
-		Text.draw_string(g, xin, yin, location, this.text, this, padding);
+	public void draw_button(double xin, double yin, String location) {
+		this.draw(xin, yin, false);		
+		Text.draw_string(xin, yin, location, this.text, this, padding);
 	}
 	
 	//logic

@@ -6,11 +6,8 @@ import java.awt.image.BufferedImage;
 import java.io.IOException;
 
 import javax.imageio.ImageIO;
-import javax.swing.JPanel;
 
 import GameObject.GameObject;
-import GameObject.GameTemplate;
-import LevelEdit.LevelEditor;
 import Logic.Vector2;
 import Logic.Collision.Polygon;
 import Logic.Collision.Rectangle;
@@ -79,25 +76,30 @@ public class Acid extends GameObject{
 		//nothing to see here :)
 	}
 	
-	public void draw_object(Graphics g, double xin, double yin, String location) {
+	@Override
+	public void draw_object(double xin, double yin, String location) {
 		if (location.equals("game")) {
-			this.draw_bubbles(g, xin, yin);
-			this.draw_with_sprite(g, xin, yin, this.sprite);
+			this.draw_bubbles(xin, yin);
+			this.draw_tex(xin, yin);
 		}
-		if (location.equals("edit")) this.draw(g, xin, yin, true);
+		if (location.equals("edit")) this.draw(xin, yin, true);
 	}
 	
+	@Override
 	public void generate_sprite(GameObject[] objects, String in) {
 		BufferedImage[] sprites_temp = return_sprite_array(in);
 		
-		this.sprite = new BufferedImage((int)this.width, (int)this.height, BufferedImage.TYPE_INT_ARGB);
-		Graphics g = this.sprite.getGraphics();
+		BufferedImage temp = new BufferedImage((int)this.width, (int)this.height, BufferedImage.TYPE_INT_ARGB);
+		Graphics g = temp.getGraphics();
 		
 		for (int y = 0; y < this.height / Camera.tile_size; y++) {
 			for (int x = 0; x<this.width / Camera.tile_size; x++) {
 				g.drawImage(sprites_temp[this.return_sprite_type(new Vector2(x, y), objects)], x * Camera.tile_size, y * Camera.tile_size, null);
 			}
 		}
+
+		this.tex_id = Start.cam.gpu.load_texture(temp, true);
+		this.tex_w = temp.getWidth(); this.tex_h = temp.getHeight();
 		
 		this.start_bubbles();
 	}
@@ -156,10 +158,10 @@ public class Acid extends GameObject{
 		long b = System.nanoTime();
 		// System.out.println("	UB: " + (double)(b - a) / 1000000);
 	}
-	void draw_bubbles(Graphics g, double xin, double yin) {
+	void draw_bubbles(double xin, double yin) {
 		for (int x = 0; x<this.bubbles.length; x++) {
 			if (!Start.cam.bounds.contains(Vector2.add(this.bubbles[x], this.pos))) continue;
-			this.bubble_anims[x].play(true, Vector2.add(this.pos, this.bubbles[x]), false, g, xin, yin);
+			this.bubble_anims[x].play(true, Vector2.add(this.pos, this.bubbles[x]), false, xin, yin);
 		}
 	}
 	public void respawn_bubble(int id) {

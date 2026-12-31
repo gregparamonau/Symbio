@@ -1,12 +1,9 @@
 package Logic.Collision;
 
 import java.awt.Color;
-import java.awt.Graphics;
-
-import javax.swing.JPanel;
 
 import Logic.Vector2;
-import Rendering.Camera;
+import Main.Start;
 
 public class Line {
 	boolean vertical = false, horizontal = false;
@@ -162,20 +159,16 @@ public class Line {
 		a.add(Vector2.scale_to_length(temp, -margin));
 		b.add(Vector2.scale_to_length(temp, margin));
 	}
-	public void draw_line(Graphics g, Color a, double xpos, double ypos, boolean draw_nodes) {
-		g.setColor(a);
-		
-		Vector2 temp_a = Vector2.converted_pos(this.a, xpos, ypos);
-		Vector2 temp_b = Vector2.converted_pos(this.b, xpos, ypos);
-		
-		g.drawLine((int)temp_a.x, (int)temp_a.y, (int)temp_b.x, (int)temp_b.y);
-		
-		g.setColor(Color.blue);
-		
-		if (draw_nodes) {
-			g.fillOval((int)temp_a.x - 2, (int)temp_a.y - 2, 4, 4);
-			g.fillOval((int)temp_b.x - 2, (int)temp_b.y - 2, 4, 4);
-		}
+	public void draw_line(Color a, double xpos, double ypos, boolean draw_nodes) {
+		Vector2 dir = Vector2.sub(this.b, this.a).norm().perp()._mult(0.5);
+
+		//corners
+		Vector2[] verts = {Vector2.add(this.a, dir), Vector2.sub(this.a, dir), Vector2.sub(this.b, dir), Vector2.add(this.b, dir)};
+		int[] triags = {0, 1, 2, 0, 2, 3};
+
+		int id = Start.cam.gpu.get_color_id(a);
+
+		Start.cam.gpu.draw_polygon(id, verts, verts, triags);
 	}
 	
 	public Line offset_line(double y) {

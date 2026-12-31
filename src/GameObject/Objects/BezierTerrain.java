@@ -4,14 +4,11 @@ import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.image.BufferedImage;
 import java.io.File;
-import java.io.IOException;
 
 import javax.imageio.ImageIO;
-import javax.swing.JPanel;
 
 import Enemies.Enemy;
 import GameObject.GameObject;
-import GameObject.GameTemplate;
 import LevelEdit.LevelEditor;
 import Logic.Vector2;
 import Logic.Collision.Bezier;
@@ -20,7 +17,6 @@ import Logic.Collision.Polygon;
 import Logic.Collision.Rectangle;
 import Logic.Utilities.Utility;
 import Main.Game;
-import Main.Start;
 import Player.Player;
 
 public class BezierTerrain extends GameObject{
@@ -186,8 +182,9 @@ public class BezierTerrain extends GameObject{
 	
 	//TODO: 4 momentum methods
 	
-	
-	public void draw_object(Graphics g, double xin, double yin, String location) {
+	//TODO: fix this method here
+	@Override
+	public void draw_object(double xin, double yin, String location) {
 		if (location.equals("edit")) {
 			
 			//System.out.println("lines.length: " + this.shape.lines.length);
@@ -195,59 +192,51 @@ public class BezierTerrain extends GameObject{
 			//System.out.println("lines[0].b: " + this.shape.lines[0].b);
 			
 			
-			g.setColor(Color.black);
+			// g.setColor(Color.black);
 			for (int x = 0; x<this.shape.lines.length; x++) {
-				
-				Vector2 cent = Vector2.add(this.shape.lines[x].a, this.shape.lines[x].b)._mult(0.5);
-				Vector2 norm = Vector2.add(this.shape.lines[x].norm()._mult(5), cent);
-				
-				
-				Vector2 conv_a = Vector2.converted_pos(this.shape.lines[x].a, xin, yin);
-				Vector2 conv_b = Vector2.converted_pos(this.shape.lines[x].b, xin, yin);
-				
-				g.drawLine((int)conv_a.x, (int)conv_a.y, (int)conv_b.x, (int)conv_b.y);
-				
-				conv_a = Vector2.converted_pos(cent, xin, yin);
-				conv_b = Vector2.converted_pos(norm, xin, yin);
-				
-				g.drawLine((int)conv_a.x, (int)conv_a.y, (int)conv_b.x, (int)conv_b.y);
+				this.shape.lines[x].draw_line(Color.black, xin, yin, false);
 				
 			}
 			
-			g.setColor(new Color(45, 223, 255, 128));
-			this.fill_shape_edit(g, xin, yin);
+			// int id = Start.cam.gpu.get_color_id(new Color(45, 223, 255, 128));
+
+			// Vector2[] verts = this.to_polygon();
+			// Polygon temp = new Polygon(verts);
+			// int[] triags = temp.triangulate();
+
+			// Start.cam.gpu.draw_polygon(id, verts, verts, triags);
 			
 			
 			
 			for (int x = 0; x<this.shape.control_points.length; x++) {
 				if (x == 0) {
-					this.shape.control_points[x].draw_node(g, xin, yin, Color.green);
+					this.shape.control_points[x].draw_node(xin, yin, Color.green);
 					continue;
 				}
 				if (x == this.shape.control_points.length - 1) {
-					this.shape.control_points[x].draw_node(g, xin, yin, Color.red);
+					this.shape.control_points[x].draw_node(xin, yin, Color.red);
 					continue;
 				}
 				
-				this.shape.control_points[x].draw_node(g, xin, yin, Color.magenta);
+				this.shape.control_points[x].draw_node(xin, yin, Color.magenta);
 
 
 			}
 			
 		}
 		if (location.equals("game")) {
-			this.draw_with_sprite(g, xin, yin, this.sprite);
+			this.draw_tex(xin, yin);
 			
 			if (!Game.debug_mode) return;
 			
-			this.shape.bounding_box.draw_border(g, xin, yin);
+			// this.shape.bounding_box.draw_border(g, xin, yin);
 			//this.draw_border(g, xin, yin);
 			
 			//this.shape.test.draw_border(g, xin, yin);
 			
 			for (int x = 0; x<this.shape.lines.length; x++) {
-				g.setColor(Color.red);
-				if (x == 0) g.setColor(Color.cyan);
+				// g.setColor(Color.red);
+				// if (x == 0) g.setColor(Color.cyan);
 				
 				Vector2 cent = Vector2.add(this.shape.lines[x].a, this.shape.lines[x].b)._mult(0.5);
 				Vector2 norm = Vector2.add(this.shape.lines[x].norm()._mult(5), cent);
@@ -256,13 +245,13 @@ public class BezierTerrain extends GameObject{
 				Vector2 conv_a = Vector2.converted_pos(this.shape.lines[x].a, xin, yin);
 				Vector2 conv_b = Vector2.converted_pos(this.shape.lines[x].b, xin, yin);
 				
-				g.drawLine((int)conv_a.x, (int)conv_a.y, (int)conv_b.x, (int)conv_b.y);
-				this.shape.lines[x].a.draw_node(g, xin, yin, fill);
+				// g.drawLine((int)conv_a.x, (int)conv_a.y, (int)conv_b.x, (int)conv_b.y);
+				this.shape.lines[x].a.draw_node(xin, yin, fill);
 				
 				conv_a = Vector2.converted_pos(cent, xin, yin);
 				conv_b = Vector2.converted_pos(norm, xin, yin);
 				
-				g.drawLine((int)conv_a.x, (int)conv_a.y, (int)conv_b.x, (int)conv_b.y);
+				// g.drawLine((int)conv_a.x, (int)conv_a.y, (int)conv_b.x, (int)conv_b.y);
 				
 				
 			}
@@ -273,15 +262,15 @@ public class BezierTerrain extends GameObject{
 		
 		for (int x = 0; x<this.shape.control_points.length; x++) {
 			if (x == 0) {
-				this.shape.control_points[x].draw_node(g, xin, yin, Color.green);
+				this.shape.control_points[x].draw_node(xin, yin, Color.green);
 				continue;
 			}
 			if (x == this.shape.control_points.length - 1) {
-				this.shape.control_points[x].draw_node(g, xin, yin, Color.red);
+				this.shape.control_points[x].draw_node(xin, yin, Color.red);
 				continue;
 			}
 			
-			this.shape.control_points[x].draw_node(g, xin, yin, Color.magenta);
+			this.shape.control_points[x].draw_node(xin, yin, Color.magenta);
 
 
 		}
@@ -323,36 +312,8 @@ public class BezierTerrain extends GameObject{
 		g.fillPolygon(pnts[0], pnts[1], polygon.length);
 	}
 	
-	public void fill_shape_edit(Graphics g, double xin, double yin) {
-	    Vector2[] polygon = this.shape.to_polygon(this.start_full);
-	    
-	    int[][] pnts = new int[2][polygon.length];
-	    for (int x = 0; x < polygon.length; x++) {
-	        Vector2 conv = Vector2.converted_pos(polygon[x], xin, yin);
-	        pnts[0][x] = (int)conv.x;
-	        pnts[1][x] = (int)conv.y;
-	    }
-	    
-	    g.fillPolygon(pnts[0], pnts[1], polygon.length);
-	}
-
-
-	
 	public void draw_blank_object(Graphics g, Rectangle bounds) {
 		this.fill_shape(g, bounds);
-	}
-	
-	public boolean vis_intersect(Rectangle in) {
-		if (this.sprite == null) return false;
-		if (!Rectangle.intersect(this, in)) return false;
-		
-		Vector2 temp = new Vector2(this.pos.x - this.width / 2, this.pos.y + this.height / 2);
-		
-		Vector2 rel = Vector2.sub(temp, in.pos);
-		rel.x *= -1;
-
-		//System.out.println("REL: " + rel + " THIS: " + this); 
-		return this.sprite.getRGB((int)Utility.clamp(rel.x, 0, this.sprite.getWidth() - 1), (int)Utility.clamp(rel.y, 0, this.sprite.getHeight() - 1)) != 0;
 	}
 	
 	public double find_closest_dist(double[][] in, int x, int y) {

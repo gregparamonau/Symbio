@@ -1,7 +1,5 @@
 package GameObject.EditorObjects;
 
-import java.awt.Color;
-
 import GameObject.GameObject;
 import GameObject.Objects.OneWay;
 import LevelEdit.LevelEditor;

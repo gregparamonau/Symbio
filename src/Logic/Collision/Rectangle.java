@@ -1,16 +1,10 @@
 package Logic.Collision;
 
 import java.awt.Color;
-import java.awt.Graphics;
-import java.awt.Graphics2D;
-import java.awt.image.BufferedImage;
-
-import javax.swing.JPanel;
 
 import LevelEdit.LevelEditor;
 import Logic.Vector2;
 import Logic.Utilities.Utility;
-import Main.Game;
 import Main.Start;
 import Rendering.Animation;
 import Rendering.Camera;
@@ -19,7 +13,6 @@ public class Rectangle {
 	public Vector2 pos = new Vector2(0, 0); 
 	public double width, height;
 	public Color fill = new Color(0, 0, 0, 128);
-	public BufferedImage sprite;
 	public Animation anim;
 	
 	boolean rotated = false;
@@ -58,34 +51,52 @@ public class Rectangle {
 		this.height = Math.abs(a.y - b.y);
 	}
 	//rendering
-	public void draw(Graphics g, double xin, double yin, boolean draw_nodes) {		
-		this.start_nodes();
-		
-		g.setColor(this.fill);
-		
-		Vector2 loc = Vector2.converted_pos(this.pos, xin, yin);
-		g.fillRect((int)(loc.x - this.width / 2), (int)(loc.y - this.height / 2), (int)this.width, (int)this.height);
+	public void draw(double xin, double yin, boolean draw_nodes) {
+
+		Vector2[] corns = this.get_corners();
+		int[] triags = {0, 1, 2, 2, 3, 0};
+
+		int id = Start.cam.gpu.get_color_id(this.fill);
+
+		Start.cam.gpu.draw_polygon(id, corns, corns, triags);
 
 		if (draw_nodes) {
-			this.draw_border(g, xin, yin);
-			this.draw_nodes(g, xin, yin);
+			this.start_nodes();
+			this.draw_border(Color.magenta, xin, yin);
+			this.draw_nodes(xin, yin);
 		}
 
 	}
-	public void draw_with_sprite(Graphics g, double xin, double yin, BufferedImage draw) {
+	
+	public void draw_with_sprite(int tex_id, double xin, double yin, float u0, float v0, float u1, float v1) {
+		Start.cam.gpu.draw_sprite(tex_id, this.pos, this.width, this.height, u0, v0, u1, v1);
 		
-		Vector2 loc = Vector2.converted_pos(this.pos, xin, yin);
+		// Vector2 loc = Vector2.converted_pos(this.pos, xin, yin);
 		
-		g.drawImage(draw, (int)Math.floor(loc.x - draw.getWidth() / 2), (int)Math.floor(loc.y - draw.getHeight() / 2), null);
+		// g.drawImage(draw, (int)Math.floor(loc.x - draw.getWidth() / 2), (int)Math.floor(loc.y - draw.getHeight() / 2), null);
 	}
-	public void draw_border(Graphics g, double xin, double yin) {
-		g.setColor(Color.magenta);
+	public void draw_border(Color col, double xin, double yin) {
+		Vector2[] corns = this.get_corners();
+
+		new Line(corns[0], corns[1]).draw_line(col, xin, yin, false);
+		new Line(corns[1], corns[2]).draw_line(col, xin, yin, false);
+		new Line(corns[2], corns[3]).draw_line(col, xin, yin, false);
+		new Line(corns[3], corns[0]).draw_line(col, xin, yin, false);
+		// g.setColor(Color.magenta);
 		
-		Vector2 loc = Vector2.converted_pos(this.pos, xin, yin);
-		g.drawRect((int)(loc.x - this.width / 2), (int)(loc.y - this.height / 2), (int)this.width, (int)this.height);
+		// Vector2 loc = Vector2.converted_pos(this.pos, xin, yin);
+		// g.drawRect((int)(loc.x - this.width / 2), (int)(loc.y - this.height / 2), (int)this.width, (int)this.height);
 	}
-	public void draw_nodes(Graphics g, double xpos, double ypos) {
-		for (Vector2 temp: this.nodes) temp.draw_node(g, xpos, ypos, Color.magenta);
+	public Vector2[] get_corners() {
+		return new Vector2[] {
+			new Vector2(this.pos.x - this.width / 2, this.pos.y + this.height / 2),
+			new Vector2(this.pos.x + this.width / 2, this.pos.y + this.height / 2),
+			new Vector2(this.pos.x + this.width / 2, this.pos.y - this.height / 2),
+			new Vector2(this.pos.x - this.width / 2, this.pos.y - this.height / 2)
+		};
+	}
+	public void draw_nodes(double xpos, double ypos) {
+		for (Vector2 temp: this.nodes) temp.draw_node(xpos, ypos, Color.magenta);
 	}
 	public boolean on_screen(Vector2 cam_pos) {
 		return Rectangle.intersect(this, new Rectangle(cam_pos.x, cam_pos.y, Camera.res_width, Camera.res_height));

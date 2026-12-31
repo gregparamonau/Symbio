@@ -1,74 +1,14 @@
 package Main;
 
-import static org.lwjgl.opengl.GL11.glViewport;
-
-import static org.lwjgl.opengl.GL11.glViewport;
 import static org.lwjgl.glfw.GLFW.*;
-import static org.lwjgl.opengl.GL11.GL_BLEND;
-import static org.lwjgl.opengl.GL11.GL_COLOR_BUFFER_BIT;
-import static org.lwjgl.opengl.GL11.GL_FLOAT;
-import static org.lwjgl.opengl.GL11.GL_NEAREST;
-import static org.lwjgl.opengl.GL11.GL_ONE_MINUS_SRC_ALPHA;
-import static org.lwjgl.opengl.GL11.GL_RGBA8;
-import static org.lwjgl.opengl.GL11.GL_SRC_ALPHA;
-import static org.lwjgl.opengl.GL11.GL_TEXTURE_2D;
-import static org.lwjgl.opengl.GL11.GL_TEXTURE_MAG_FILTER;
-import static org.lwjgl.opengl.GL11.GL_TEXTURE_MIN_FILTER;
-import static org.lwjgl.opengl.GL11.GL_TEXTURE_WRAP_S;
-import static org.lwjgl.opengl.GL11.GL_TEXTURE_WRAP_T;
-import static org.lwjgl.opengl.GL11.GL_TRIANGLES;
-import static org.lwjgl.opengl.GL11.GL_UNSIGNED_INT;
-import static org.lwjgl.opengl.GL11.glBindTexture;
-import static org.lwjgl.opengl.GL11.glBlendFunc;
-import static org.lwjgl.opengl.GL11.glClear;
-import static org.lwjgl.opengl.GL11.glClearColor;
-import static org.lwjgl.opengl.GL11.glDrawElements;
-import static org.lwjgl.opengl.GL11.glEnable;
-import static org.lwjgl.opengl.GL11.glGenTextures;
-import static org.lwjgl.opengl.GL11.glTexImage2D;
-import static org.lwjgl.opengl.GL11.glTexParameteri;
-import static org.lwjgl.opengl.GL11.glViewport;
-import static org.lwjgl.opengl.GL12.GL_BGRA;
-import static org.lwjgl.opengl.GL12.GL_CLAMP_TO_EDGE;
-import static org.lwjgl.opengl.GL12.GL_UNSIGNED_INT_8_8_8_8_REV;
-import static org.lwjgl.opengl.GL15.GL_ARRAY_BUFFER;
-import static org.lwjgl.opengl.GL15.GL_DYNAMIC_DRAW;
-import static org.lwjgl.opengl.GL15.GL_ELEMENT_ARRAY_BUFFER;
-import static org.lwjgl.opengl.GL15.GL_STATIC_DRAW;
-import static org.lwjgl.opengl.GL15.glBindBuffer;
-import static org.lwjgl.opengl.GL15.glBufferData;
-import static org.lwjgl.opengl.GL15.glBufferSubData;
-import static org.lwjgl.opengl.GL15.glGenBuffers;
-import static org.lwjgl.opengl.GL20.glEnableVertexAttribArray;
-import static org.lwjgl.opengl.GL20.glVertexAttribPointer;
-import static org.lwjgl.opengl.GL30.glBindVertexArray;
-import static org.lwjgl.opengl.GL30.glGenVertexArrays;
-import static org.lwjgl.opengl.GL33.*;
+import static org.lwjgl.opengl.GL11.*;
 
-import java.awt.Color;
-import java.awt.Graphics;
 import java.awt.Graphics2D;
-import java.awt.GraphicsDevice;
-import java.awt.GraphicsEnvironment;
-import java.awt.Toolkit;
-import java.awt.geom.AffineTransform;
-import java.awt.image.AffineTransformOp;
-import java.awt.image.BufferedImage;
-import java.net.URL;
-
-import javax.swing.ImageIcon;
-import javax.swing.JFrame;
-import javax.swing.JPanel;
 
 import org.lwjgl.glfw.GLFWErrorCallback;
 import org.lwjgl.glfw.GLFWVidMode;
 import org.lwjgl.opengl.GL;
 
-import GameObject.Objects.BezierTerrain;
-import Logic.Vector2;
-import Logic.Collision.Bezier;
-import Logic.Collision.Line;
-import Logic.Collision.Rectangle;
 import Rendering.Camera;
 import Rendering.GPU;
 import Rendering.Text;
@@ -79,18 +19,11 @@ import UI.UI;
 public class Start {
 	// public static int screen_width = (int)Toolkit.getDefaultToolkit().getScreenSize().getWidth();
 	// public static int screen_height = (int)Toolkit.getDefaultToolkit().getScreenSize().getHeight();
-	static long window;
+	public static long window;
 	
-	public static JFrame frame = null;
-	public static JPanel pane = null;
 	public static GLFWVidMode mode;
 	public static Graphics2D g = null;
-	
-	public static BufferedImage[] imgs = new BufferedImage[2];
-	public static Graphics2D[] gs = new Graphics2D[2];
-	static AffineTransform transform = AffineTransform.getScaleInstance(Camera.pixel_size, Camera.pixel_size);
-	public static AffineTransformOp op = new AffineTransformOp(transform, AffineTransformOp.TYPE_NEAREST_NEIGHBOR);
-	
+
 	public static Camera cam = new Camera(0, 0);
 	
 	public static int count = 0, choice = 0;
@@ -104,12 +37,10 @@ public class Start {
 	
 	public static void main(String[] args) {
 		try {
-			Text.start_font(Text.font_name);
-			
 			init();
 			Settings.load_settings();
-			// UI.main_menu();
-			Game.game();
+			UI.main_menu();
+			// Game.game();
 		} catch (Exception e) {
 			e.printStackTrace();
 			System.exit(0);
@@ -122,14 +53,13 @@ public class Start {
 
 		Camera.res_width = (int)(mode.width() / Camera.pixel_size);
 		Camera.res_height = (int)(mode.height() / Camera.pixel_size);
-		
-		imgs[0] = new BufferedImage(Camera.res_width, Camera.res_height + 2, BufferedImage.TYPE_INT_ARGB);
-		imgs[1] = new BufferedImage(Camera.res_width, Camera.res_height + 2, BufferedImage.TYPE_INT_ARGB);
-		
-		gs[0] = (Graphics2D) imgs[0].getGraphics();
-		gs[1] = (Graphics2D) imgs[1].getGraphics();
 
 		cam.gpu = new GPU();
+		Text.start_font(Text.font_name);
+		cam.start_sprite();
+
+		glfwSetMouseButtonCallback(window, (w, button, action, mods) -> UI.mouse_clicked(button, action));
+		glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_HIDDEN);
 
 	}
 	// public static void init_vis_start() {
@@ -184,7 +114,7 @@ public class Start {
         // 4. connect OpenGL to it
         glfwMakeContextCurrent(window);
         GL.createCapabilities();      // no gl calls before this line
-		glfwSetFramebufferSizeCallback(window, (win, fw, fh) -> glViewport(0, 0, fw, fh));
+		glfwSetFramebufferSizeCallback(window, (win, fw, fh) -> { GPU.win_w = fw; GPU.win_h = fh; });
         glfwSwapInterval(1);          // vsync
 
         // 5. real pixel size (double on retina)
@@ -192,7 +122,20 @@ public class Start {
         glfwGetFramebufferSize(window, w, h);
         glViewport(0, 0, w[0], h[0]);
 
+		GPU.win_w = w[0];
+		GPU.win_h = h[0];
+
 
         return window;
     }
+
+	public static void paint_frame() {
+		try {
+			Start.cam.gpu.render();
+
+			glfwSwapBuffers(Start.window);
+			glfwPollEvents();
+
+		}catch(Exception e) {e.printStackTrace();}
+	}
 }
