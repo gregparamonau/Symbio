@@ -135,12 +135,12 @@ public class RoomEditor {
 		else list = new String[] {"properties", "new object", "cancel", "delete object"};
 		
 		
-		System.out.println("last_object_selected at display_options: " + last_object_selected);
+		// System.out.println("last_object_selected at display_options: " + last_object_selected);
 
 		
 		Start.o_pane = new OptionPane(LevelEditor.click_save, list, new Runnable[] {
 				() -> {
-					System.out.println("ROOM PROPERTIES");
+					// System.out.println("ROOM PROPERTIES");
 					
 					if (last_object_selected == -1) show_room_properties_panel();
 					
@@ -201,9 +201,9 @@ public class RoomEditor {
 	public static void show_object_properties_panel() {
 		in_managing_menu = true;
 		
-		System.out.println("OBJECT PROPERTIES PANEL");
+		// System.out.println("OBJECT PROPERTIES PANEL");
 		
-		System.out.println("OBJECT SELECT: " + object_select[0] + " " + object_select[1]);
+		// System.out.println("OBJECT SELECT: " + object_select[0] + " " + object_select[1]);
 		
 		//TODO: properties panels for all objects
 		in_managing_menu = room.objects[last_object_selected].properties(last_node_selected);
@@ -215,18 +215,18 @@ public class RoomEditor {
 	public static void show_room_properties_panel() {
 		in_managing_menu = true;
 		
-		System.out.println("ROOM PROPERTIES PANEL");
+		// System.out.println("ROOM PROPERTIES PANEL");
 		
 		String[] option_names = {"object type", "area", "cancel"};
 
 		
 		Start.o_pane = new OptionPane(LevelEditor.click_save, option_names, new Runnable[] {
 				() -> {
-					System.out.println("OBJECT SELECT");
+					// System.out.println("OBJECT SELECT");
 					show_object_select();
 				},
 				() -> {
-					System.out.println("AREA SELECT");
+					// System.out.println("AREA SELECT");
 					show_area_select();
 				},
 				() -> {
@@ -235,7 +235,7 @@ public class RoomEditor {
 				}
 		});
 		
-		System.out.println("BUTTON LENGTH: " + Start.o_pane.buttons.length);
+		// System.out.println("BUTTON LENGTH: " + Start.o_pane.buttons.length);
 		
 		/*JList options = new JList(option_names);
 		
@@ -257,14 +257,14 @@ public class RoomEditor {
 			final int index = x;
 			temp[x] = () -> {
 				
-				System.out.println("INDEX");
+				// System.out.println("INDEX");
 				object_type = cut(object_names[index] + " ");
 				Start.o_pane.done();
 				return;
 			};
 		}
 		
-		System.out.println("RUNNING OBJECT SELECT");
+		// System.out.println("RUNNING OBJECT SELECT");
 		
 		Start.o_pane = new OptionPane(LevelEditor.click_save, object_names, temp);
 		
@@ -303,7 +303,7 @@ public class RoomEditor {
 			for (int y = 0; y<room.objects[x].nodes.length; y++) {
 				if (Vector2.dist(room.objects[x].nodes[y], LevelEditor.click) < Vector2.radius) {
 					
-					System.out.println("OBJECT SELECT: " + x + " " + y);
+					// System.out.println("OBJECT SELECT: " + x + " " + y);
 					object_select = new int[] {x, y};
 					return;
 				}
@@ -312,7 +312,7 @@ public class RoomEditor {
 		
 		for (int x = 0; x<room.objects.length; x++) {
 			if (Rectangle.intersect(room.objects[x], new Rectangle(LevelEditor.click.x, LevelEditor.click.y, 0, 0))) {
-				System.out.println("OBJECT SELECT: " + x + " -1");
+				// System.out.println("OBJECT SELECT: " + x + " -1");
 				object_select = new int[] {x, -1};
 				return;
 			}

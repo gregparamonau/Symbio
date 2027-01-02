@@ -196,7 +196,7 @@ displaced rect: (-142.55720079832, 461.6706041925653) LINE: (-55.6367095600847, 
 			this.player.vel.set(Vector2.mult(wall_jump_force_dir, wall_jump_force));
 		}
 		if (in == 0) {
-			System.out.println("WHAT???: player movement 184");
+			// System.out.println("WHAT???: player movement 184");
 		}
 		
 		//TODO: make this line work...?

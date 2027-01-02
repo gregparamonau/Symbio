@@ -52,7 +52,7 @@ public class EditObject extends GameObject{
 			
 		} catch (Exception e) {
 			e.printStackTrace();
-			System.out.println("ERROR: EditObject 73");
+			// System.out.println("ERROR: EditObject 73");
 			System.exit(0);
 		}
 		
@@ -71,7 +71,7 @@ public class EditObject extends GameObject{
 			
 		} catch (Exception e) {
 			e.printStackTrace();
-			System.out.println("ERROR: EditObject 91");
+			// System.out.println("ERROR: EditObject 91");
 			System.exit(0);
 		}
 		

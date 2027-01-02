@@ -37,21 +37,21 @@ public class Button extends Rectangle{
 		Start.location = "GAME";
 		Start.choice = 0;
 		
-		System.out.println("PLAY");
+		// System.out.println("PLAY");
 	}
 	public static void level_edit_function() {
 		UI.in_main_menu = false;
 		Start.location = "EDIT";
 		Start.choice = 1;
-		System.out.println("EDIT");
+		// System.out.println("EDIT");
 	}
 	public static void main_options_function() {
 		//TODO: make code
 		Start.choice = 2;
-		System.out.println("OPTIONS");
+		// System.out.println("OPTIONS");
 	}
 	public static void main_quit_function() {
-		System.out.println("QUIT");
+		// System.out.println("QUIT");
 		System.exit(0);
 		
 	}
@@ -78,7 +78,7 @@ public class Button extends Rectangle{
 	public boolean on_button(Vector2 in) {
 		//TODO: huh?
 		boolean out = Rectangle.intersect(new Rectangle(in.x, in.y, 0, 0), this);
-		System.out.println("OUT: " + out);
+		// System.out.println("OUT: " + out);
 		return Rectangle.intersect(new Rectangle(in.x, in.y, 0, 0), this);
 	}
 }

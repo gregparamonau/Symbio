@@ -123,7 +123,7 @@ public class Game {
 			}
 			
 			long dd = System.nanoTime();
-			System.out.println("=============================" + (dd - cc) / 1000000.0 + " " + temp);
+			// System.out.println("=============================" + (dd - cc) / 1000000.0 + " " + temp);
 		}while(true);
 	}
 	

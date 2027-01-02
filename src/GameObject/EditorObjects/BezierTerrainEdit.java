@@ -36,14 +36,14 @@ public class BezierTerrainEdit extends BezierTerrain{
 	}
 	
 	public boolean properties(int node_sel) {
-		System.out.println("PROPS BEZIER");
+		// System.out.println("PROPS BEZIER");
 		//System.exit(0);
 
 		String[] options = new String[] {"add node", "fix node", "delete node", "fill right", "render padding", "object handle"};
 		
 		Start.o_pane = new OptionPane(LevelEditor.click_save, options, new Runnable[] {
 				() -> {
-					System.out.println("ADDING POINT: " + node_sel + " CLICK: " + LevelEditor.click);
+					// System.out.println("ADDING POINT: " + node_sel + " CLICK: " + LevelEditor.click);
 					
 					this.add_fix();
 					this.shape = new Bezier(this.shape.control_points.length + 1, Vector2.to_double_arr(Vector2.add_to_arr(this.shape.control_points, LevelEditor.click), this.shape.fixed));
@@ -56,14 +56,14 @@ public class BezierTerrainEdit extends BezierTerrain{
 					return;
 				},
 				() -> {
-					System.out.println("FIXING POINT: " + node_sel + " CLICK: " + LevelEditor.click);
+					// System.out.println("FIXING POINT: " + node_sel + " CLICK: " + LevelEditor.click);
 					this.shape.fixed[node_sel] = this.shape.fixed[node_sel] == 0 ? 1 : 0;
 					
 					Start.o_pane.done();
 					return;
 				},
 				() -> {
-					System.out.println("REMOVING POINT: " + node_sel + " CLICK: " + LevelEditor.click);
+					// System.out.println("REMOVING POINT: " + node_sel + " CLICK: " + LevelEditor.click);
 					if (node_sel == -1) {
 						//return false;
 					}
@@ -105,13 +105,13 @@ public class BezierTerrainEdit extends BezierTerrain{
 						    if (RoomEditor.room.objects[input].give_class().equals("mover")) {
 						        RoomEditor.room.objects[RoomEditor.last_object_selected].object_handle = input;
 						    } else {
-						    	System.out.println("	SET ID -1");
+						    	// System.out.println("	SET ID -1");
 						        RoomEditor.room.objects[RoomEditor.last_object_selected].object_handle = -1;
 						    }
 						}
 						else RoomEditor.room.objects[RoomEditor.last_object_selected].object_handle = -1;
 						
-						System.out.println(RoomEditor.room.objects[RoomEditor.last_object_selected].object_handle);
+						// System.out.println(RoomEditor.room.objects[RoomEditor.last_object_selected].object_handle);
 					});
 				}
 		});
@@ -123,7 +123,7 @@ public class BezierTerrainEdit extends BezierTerrain{
 		JOptionPane.showMessageDialog(Start.frame, mods, "Select Modification", JOptionPane.PLAIN_MESSAGE);
 		
 		if (mods.getSelectedIndex() == 0) {
-			System.out.println("ADDING POINT: " + RoomEditor.object_select[1] + " CLICK: " + LevelEditor.click);
+			// System.out.println("ADDING POINT: " + RoomEditor.object_select[1] + " CLICK: " + LevelEditor.click);
 			
 			
 			this.shape = new Bezier(this.shape.control_points.length + 1, Vector2.to_double_arr(Vector2.add_to_arr(this.shape.control_points, LevelEditor.click)));
@@ -133,7 +133,7 @@ public class BezierTerrainEdit extends BezierTerrain{
 			this.num++;
 		}
 		if (mods.getSelectedIndex() == 1) {
-			System.out.println("REMOVING POINT: " + RoomEditor.object_select[1] + " CLICK: " + LevelEditor.click);
+			// System.out.println("REMOVING POINT: " + RoomEditor.object_select[1] + " CLICK: " + LevelEditor.click);
 			if (RoomEditor.object_select[1] == -1) return false;
 			
 			this.shape = new Bezier(this.shape.control_points.length - 1, Vector2.to_double_arr(Vector2.remove_from_arr(this.shape.control_points, RoomEditor.object_select[1])));

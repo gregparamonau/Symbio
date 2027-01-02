@@ -21,7 +21,7 @@ public class OneWayEdit extends OneWay{
 	}
 	
 	public void update_nodes(Vector2 in, int place, int grid_size) {
-		for (Vector2 nd: this.nodes) System.out.println(nd);
+		// for (Vector2 nd: this.nodes) System.out.println(nd);
 		if (place < 4) {
 			this.nodes[place] = in;
 			switch(place) {

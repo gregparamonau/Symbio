@@ -63,7 +63,7 @@ public class Room extends Rectangle{
 		for (int x = this.objects.length - 1; x >= 0; x--) {
 		//System.out.println("	GC" + this.objects[x].give_class());
 			
-			System.out.println("OBJECT#: " + x);
+			// System.out.println("OBJECT#: " + x);
 			this.objects[x].generate_sprite(this.objects, this.objects[x].sprite_name);
 		}
 		
@@ -264,7 +264,7 @@ public class Room extends Rectangle{
 
 		//sample it for platforms.
 		try {
-		System.out.println(this);
+		// System.out.println(this);
 		for (int x = 0; x < this.objects.length; x++) {
 		    GameObject o = this.objects[x];
 		    if (!o.terrain) continue;
@@ -327,7 +327,7 @@ public class Room extends Rectangle{
 
 			Rectangle intersect = Rectangle.intersect_area(new Rectangle(this.width / 2, this.height / 2, this.width, this.height), new Rectangle(xc, yc, this.objects[x].width, this.objects[x].height));
 			
-			System.out.println("X: " + xc + " Y: " + yc);
+			// System.out.println("X: " + xc + " Y: " + yc);
 			
 			this.objects[x].sprite = terr.getSubimage((int)(intersect.pos.x - intersect.width / 2), (int)(intersect.pos.y - intersect.height / 2), (int)intersect.width, (int)intersect.height);
 			
@@ -394,20 +394,20 @@ public class Room extends Rectangle{
 	
 	public void add_enemy(Enemy in) {
 		
-		System.out.println("spawning enemy " + this.enemies.length);
+		// System.out.println("spawning enemy " + this.enemies.length);
 		Enemy[] out = new Enemy[this.enemies.length + 1];
 		
 		for (int x = 0; x<this.enemies.length; x++) {
 			out[x] = this.enemies[x];
 		}
 		
-		System.out.println("enemy spawning: " + in + " " + (out.length - 1));
+		// System.out.println("enemy spawning: " + in + " " + (out.length - 1));
 		
 		out[out.length - 1] = in;
 		
 		this.enemies = out;
 		
-		System.out.println("enemy length after spawn " + this.enemies.length);
+		// System.out.println("enemy length after spawn " + this.enemies.length);
 	}
 	public void remove_enemy(int id) {
 		Enemy[] out = new Enemy[this.enemies.length - 1];
@@ -491,7 +491,7 @@ public class Room extends Rectangle{
 		
 		int count = 0;
 		while(this.objects[count].give_class().equals("mover")) {
-			System.out.println(this.objects[count].give_class());
+			// System.out.println(this.objects[count].give_class());
 			
 			for (int x = 0; x < this.objects.length; x++) {
 				if (this.objects[x].object_handle == this.objects[count].id) {
@@ -550,7 +550,7 @@ public class Room extends Rectangle{
 			for (int x = 0; x<this.objects.length; x++) {
 				write.write(this.objects[x] + "\n");
 				
-				System.out.println("TS: " + this.objects[x].object_handle);
+				// System.out.println("TS: " + this.objects[x].object_handle);
 			}
 			
 			this.scale_room(1.0 / scale);

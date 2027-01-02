@@ -213,7 +213,7 @@ public class Camera {
 			this.parallax_id[1] = this.gpu.load_texture(temp_parallax[1], false);
 			this.parallax_id[2] = this.gpu.load_texture(temp_parallax[2], false);
 			
-			this.health_sprite = new Animation(health_sprite_name, this.pos, true, true);
+			this.health_sprite = new Animation(health_sprite_name, this.pos, true);
 			this.health_sprite.start();
 			//System.out.println("BW: " + this.back.getWidth() + " BH: " + this.back.getHeight());
 			//System.exit(0);

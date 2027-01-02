@@ -84,7 +84,7 @@ public class GameObject extends Rectangle{
 			
 		}catch (Exception e) {
 			e.printStackTrace();
-			System.out.println("ERROR: GameObject 83");
+			// System.out.println("ERROR: GameObject 83");
 			System.exit(0);
 		}
 		
@@ -301,7 +301,7 @@ public class GameObject extends Rectangle{
 						
 						RoomEditor.room.objects[RoomEditor.last_object_selected].object_handle = Integer.parseInt(Start.o_pane.input_text);
 						if (!RoomEditor.room.objects[RoomEditor.room.objects[RoomEditor.last_object_selected].object_handle].give_class().equals("mover")) RoomEditor.room.objects[RoomEditor.last_object_selected].object_handle = -1;
-						System.out.println("OBJECT PROPERTIES");*/
+						// System.out.println("OBJECT PROPERTIES");*/
 						
 						//System.out.println(RoomEditor.room.objects[RoomEditor.last_object_selected].object_handle);
 					});

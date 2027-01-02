@@ -132,14 +132,14 @@ public class LevelEditor {
 				
 				if (Start.o_pane != null) {
 					OptionPane current_pane = Start.o_pane;
-					System.out.println(Start.o_pane);
+					// System.out.println(Start.o_pane);
 					for (int x = 0; x<current_pane.buttons.length; x++) {
 						current_pane.buttons[x].button_clicked(click);
 					}
 					return;
 				}
 				
-				System.out.println("c: " + click);
+				// System.out.println("c: " + click);
 				//overall game editor
 				if (!in_room_editor) {
 					GameEditor.mouse_pressed_function(button);	

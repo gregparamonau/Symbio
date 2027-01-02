@@ -56,12 +56,12 @@ public class EnemySpawnerEdit extends EnemySpawner{
 						    if (RoomEditor.room.objects[input].give_class().equals("mover")) {
 						        RoomEditor.room.objects[RoomEditor.last_object_selected].object_handle = input;
 						    } else {
-						    	System.out.println("	SET ID -1");
+						    	// System.out.println("	SET ID -1");
 						        RoomEditor.room.objects[RoomEditor.last_object_selected].object_handle = -1;
 						    }
 						}
 						
-						System.out.println(RoomEditor.room.objects[RoomEditor.last_object_selected].object_handle);
+						// System.out.println(RoomEditor.room.objects[RoomEditor.last_object_selected].object_handle);
 					});
 				}, 
 				() -> {

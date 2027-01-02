@@ -18,7 +18,7 @@ public class SBTerrainEdit extends SBTerrain{
 	}
 	
 	public static GameObject default_object(Vector2 loc) {
-		System.out.println("DEFAULT_OBJECT SBTERRAIN: " + new SBTerrain(loc.x, loc.y, 20, 0));
+		// System.out.println("DEFAULT_OBJECT SBTERRAIN: " + new SBTerrain(loc.x, loc.y, 20, 0));
 		//System.exit(0);
 		return new SBTerrainEdit(loc.x, loc.y, 20, 0);
 	}

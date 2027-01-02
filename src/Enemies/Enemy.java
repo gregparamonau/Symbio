@@ -1,12 +1,19 @@
 package Enemies;
 
 import java.awt.Color;
+import java.util.HashMap;
 
 import Logic.Vector2;
 import Logic.Collision.Rectangle;
+import Logic.Control.FSM;
 import Main.Game;
+import Rendering.Animation;
 
 public class Enemy extends Rectangle{
+	public FSM fsm;
+
+	//setup needs
+	HashMap<String, String> anims;
 	
 	public String code;
 	public int id;
@@ -22,27 +29,42 @@ public class Enemy extends Rectangle{
 	public static final int enemy_knowckback = 0, contact_damage = 1, max_fall_speed = -10;
 	
 	public Enemy() {}
-	public Enemy(double a, double b) {
+	public Enemy(double a, double b, double c, double d, int health_save, HashMap<String, String> anims) {
 		this.pos = new Vector2(a, b);
+		this.width = c; this.height = d;
+
+		this.health = health_save;
+		this.anims = anims;
+	}
+
+	public void init() {
+		this.start_fsm();
+		this.anim = new Animation(anims.get(this.fsm.current_state.name), this.pos, false);
+		this.anim.start();
 	}
 	
 	public void update() {
-		//DAMAGE COOLDOWN IN ALL ENEMIES
-	}
-	
-	public void move(Vector2 move) {
-		this.pos.add(move);
+		if (this.damage_cooldown > 0) this.damage_cooldown--;
 
-		this.displace();
+		this.fsm.update();
+
+		this.move(this.vel);
 	}
-	public void apply_env_forces() {
-		//vertical
-		this.vel.y -= 0.75;
-		if (this.vel.y < max_fall_speed) this.vel.y = max_fall_speed;
-		
-		//horizontal
-		this.vel.x = Math.signum(this.vel.x) * Math.max(0, Math.abs(this.vel.x) - ground_drag);
-		//this.momentum.y = -2;//Math.max(max_fall_speed, this.momentum.y - 0.2);
+
+	public void start_fsm() {
+		//nothing here, but eveyr enemy defines on their own
+	}
+
+
+	//multi-purpose methods from now on
+
+	//movement
+	public void move(Vector2 move) {
+		int steps = (int)Math.ceil(move.l() / 2);
+		for (int x = 0; x < steps; x++) {
+			this.pos.add(move._mult(1.0 / steps));
+			this.displace();
+		}
 	}
 	public Vector2 displace() {
 		for (int x = 0; x<Game.current_room.objects.length; x++) {
@@ -56,11 +78,26 @@ public class Enemy extends Rectangle{
 		}
 		return Vector2.zero;
 	}
-	
-	public Vector2 ai() {
-		return new Vector2(0, 0);
+	public boolean collide(Vector2 move) {
+		for (int x = 0; x<Game.current_room.objects.length; x++) {
+			if (!Game.current_room.objects[x].solid && Game.current_room.objects[x].sb == null) continue;
+			if (Game.current_room.objects[x].collide_with(new Rectangle(this.pos.x + move.x, this.pos.y + move.y, this.width, this.height), false)) {
+				return true;
+			}
+		}
+		return false;
 	}
-	
+
+	public void apply_env_forces() {
+		//vertical
+		this.vel.y -= 0.75;
+		if (this.vel.y < max_fall_speed) this.vel.y = max_fall_speed;
+		
+		//horizontal
+		this.vel.x = Math.signum(this.vel.x) * Math.max(0, Math.abs(this.vel.x) - ground_drag);
+	}
+
+	//combat
 	public boolean damage(int damage, Vector2 dir) {
 		if (this.damage_cooldown > 0) return false;
 		this.health -= damage;
@@ -85,6 +122,7 @@ public class Enemy extends Rectangle{
 		Game.current_room.remove_enemy(this.id);
 	}
 	
+	//should be same for all enemies, will be removed when frame data system gets added
 	public void collision_action() {
 		if (Rectangle.intersect(this, Game.player)) {
 			Game.player.combat.damage(contact_damage, this);
@@ -99,9 +137,5 @@ public class Enemy extends Rectangle{
 		
 		this.draw(xin, yin, false);
 		Vector2 temp = Vector2.converted_pos(this.pos, xin, yin);
-		
-		// g.drawString("health: " + this.health, (int)temp.x, (int)temp.y);
-		
-		//this.draw_with_sprite(g, Game.pane, Game.cam.pos.x, Game.cam.pos.y, this.sprite, "game");
 	}
 }

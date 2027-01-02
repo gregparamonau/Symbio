@@ -18,15 +18,15 @@ public class GameEditor {
 	
 	public static void update() {
 		if (LevelEditor.mouse_pressed && select[0] != -1 && select[1] != -1) {
-			System.out.println("update_node");
+			// System.out.println("update_node");
 			rooms_display[select[0]].update_nodes(LevelEditor.mouse_pos, select[1], LevelEditor.grid_size);
 		}
 		else if (LevelEditor.mouse_pressed && select[0] != -1 && select[1] == -1) {
-			System.out.println("update_else");
+			// System.out.println("update_else");
 			rooms_display[select[0]].pos = new Vector2(LevelEditor.mouse_pos);
 			rooms_display[select[0]].move(LevelEditor.grid_size);
 			
-			System.out.println("     " + rooms_display[0]);
+			// System.out.println("     " + rooms_display[0]);
 		}
 	}
 	
@@ -71,11 +71,11 @@ public class GameEditor {
 	}
 	
 	public static void display_room_options() {
-		System.out.println("disp_room_options");
+		// System.out.println("disp_room_options");
 		
 		Start.o_pane = new OptionPane(LevelEditor.click, new String[] {"new room", "edit room", "delete room", "cancel"}, new Runnable[] {
 				() -> {
-					System.out.println("create");
+					// System.out.println("create");
 					//create
 					add_to_display();
 					DataManager.add_room(rooms_display[rooms_display.length - 1], LevelEditor.room_to_tile, LevelEditor.grid_size);
@@ -85,26 +85,26 @@ public class GameEditor {
 				() -> {
 					try {
 					
-					System.out.println("EDITING ROOM");
-					System.out.println("EDITING ROOM2: " + last_selected_room);
+					// System.out.println("EDITING ROOM");
+					// System.out.println("EDITING ROOM2: " + last_selected_room);
 					
 					
 					//System.exit(0);
 					//edit
 					if (last_selected_room == -1) {
-						System.out.println("NO ROOM SELECTED");
+						// System.out.println("NO ROOM SELECTED");
 						System.exit(0);
 						return;
 					}
-					System.out.println("EDITING ROOM3");
-					System.out.println("THREAD: " + Thread.currentThread().getContextClassLoader());
-					System.out.println("ROOME: " + Thread.currentThread().getContextClassLoader());
-					System.out.println("CODE SOURCE: " + RoomEditor.class.getProtectionDomain().getCodeSource().getLocation());
+					// System.out.println("EDITING ROOM3");
+					// System.out.println("THREAD: " + Thread.currentThread().getContextClassLoader());
+					// System.out.println("ROOME: " + Thread.currentThread().getContextClassLoader());
+					// System.out.println("CODE SOURCE: " + RoomEditor.class.getProtectionDomain().getCodeSource().getLocation());
 					
 					RoomEditor.room_editing = last_selected_room;
 					
-					System.out.println("EDITING ROOM4");
-					System.out.println("ROOM SELECT LAST: " + last_selected_room);
+					// System.out.println("EDITING ROOM4");
+					// System.out.println("ROOM SELECT LAST: " + last_selected_room);
 					
 					RoomEditor.room = DataManager.load_room(last_selected_room, LevelEditor.grid_size, true);
 					
@@ -131,18 +131,18 @@ public class GameEditor {
 					} catch (Throwable e) {
 					    Throwable t = e;
 					    while (t != null) {
-					        System.out.println(">>> " + t.toString());
+					        // System.out.println(">>> " + t.toString());
 					        for (StackTraceElement el : t.getStackTrace()) {
-					            System.out.println("    at " + el);
+					            // System.out.println("    at " + el);
 					        }
 					        t = t.getCause();
 					    }
-					    System.out.println("LINE: 130");
+					    // System.out.println("LINE: 130");
 					    System.exit(0);
 					}
 				}, 
 				() -> {
-					System.out.println("delete");
+					// System.out.println("delete");
 					//delete
 					if (last_selected_room == -1) {
 						return;
@@ -162,13 +162,13 @@ public class GameEditor {
 		
 		
 		if (list.getSelectedIndices()[0] == 0) {
-			System.out.println("create");
+			// System.out.println("create");
 			//create
 			add_to_display();
 			DataManager.add_room(rooms_display[rooms_display.length - 1], LevelEditor.room_to_tile, LevelEditor.grid_size);
 		}
 		if (list.getSelectedIndices()[0] == 1) {
-			System.out.println("edit");
+			// System.out.println("edit");
 			//edit
 			if (select[0] == -1) {
 				JOptionPane.showMessageDialog(Start.frame, "No Room Selected");
@@ -195,7 +195,7 @@ public class GameEditor {
 			}
 		}
 		if (list.getSelectedIndices()[0] == 2) {
-			System.out.println("delete");
+			// System.out.println("delete");
 			//delete
 			if (select[0] == -1) {
 				JOptionPane.showMessageDialog(Start.frame, "No Room Selected");
@@ -213,7 +213,7 @@ public class GameEditor {
 	}
 	
 	public static void find_select() {
-		System.out.println("find_select");
+		// System.out.println("find_select");
 		select[0] = -1;
 		select[1] = -1;
 		for (int x = 0; x<rooms_display.length; x++) {
@@ -233,7 +233,7 @@ public class GameEditor {
 	
 	
 	public static void delete_from_display(int place) {
-		System.out.println("-disp");
+		// System.out.println("-disp");
 		Rectangle[] temp = new Rectangle[rooms_display.length - 1];
 		for (int x = 0; x<temp.length; x++) {
 			temp[x] = rooms_display[x >= place ? x + 1 : x];
@@ -242,7 +242,7 @@ public class GameEditor {
 	}
 	
 	public static void add_to_display() {
-		System.out.println("+disp");
+		// System.out.println("+disp");
 		Rectangle[] temp = new Rectangle[rooms_display.length + 1];
 		for (int x = 0; x<rooms_display.length; x++) {
 			temp[x] = rooms_display[x];
@@ -250,7 +250,7 @@ public class GameEditor {
 		temp[rooms_display.length] = new Rectangle(LevelEditor.click.x, LevelEditor.click.y, 16, 16);
 		temp[rooms_display.length].move(LevelEditor.grid_size);
 		
-		System.out.println("HELPPPP");
+		// System.out.println("HELPPPP");
 		
 		rooms_display = temp;
 	}

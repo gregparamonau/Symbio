@@ -132,7 +132,7 @@ public class Mover extends GameObject{
 		
 		Game.player.collider.displace(0);
 		
-		System.out.println("MOVED DRAG: " + Vector2.sub(Game.player.pos, temp));
+		// System.out.println("MOVED DRAG: " + Vector2.sub(Game.player.pos, temp));
 	}
 	/*public void displace_player() {
 		Rectangle temp = Rectangle.intersect_area(this, Game.player);
@@ -278,7 +278,7 @@ public class Mover extends GameObject{
 		return false;
 	}
 	/*public void move(int grid_size) {
-		System.out.println("BEING A BITCH I SEE 290 mover");
+		// System.out.println("BEING A BITCH I SEE 290 mover");
 		Vector2 center = Vector2.mult(Vector2.add(this.nodes[0], this.nodes[1]), -0.5);
 		Vector2[] offsets = new Vector2[this.nodes.length];
 		

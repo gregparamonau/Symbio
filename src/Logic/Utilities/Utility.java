@@ -48,7 +48,7 @@ public class Utility {
 			}
 		}
 		long b = System.nanoTime();
-		System.out.println("	IMAGE_SCALE: " + (double)(b - a) / 1000000);
+		// System.out.println("	IMAGE_SCALE: " + (double)(b - a) / 1000000);
 	}
 	public static BufferedImage transformed_instance(BufferedImage in, int mult, Color change, double alpha) {
 		BufferedImage out = new BufferedImage(in.getWidth() * mult, in.getHeight() * mult, BufferedImage.TYPE_INT_ARGB);

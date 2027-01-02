@@ -65,7 +65,7 @@ public class PlayerCombat {
 	//ATTACK CODE
 	public void start_slash() {
 		this.slash_direction_buffer = slash_direction_buffer_max;
-		System.out.println("START_SLASH");
+		// System.out.println("START_SLASH");
 		//X frame window to choose slash direction (maybe not necessary)
 		//decide direction
 		//loop through enemies & other things we can attack & attack them as appropriate
@@ -74,7 +74,7 @@ public class PlayerCombat {
 	}
 	
 	public void slash() {
-		System.out.println("SLASHING");
+		// System.out.println("SLASHING");
 
 		if (this.slash_direction_buffer > 0 && this.player.input.down && !this.player.collider.col_down) {
 			this.slash_dir.set(this.find_slash_dir());
@@ -85,7 +85,7 @@ public class PlayerCombat {
 			this.slash_dir.set(this.find_slash_dir());
 			this.slash_direction_buffer--;
 			if (this.slash_direction_buffer == 0) this.slash_count = slash_length;
-			System.out.println("SLASH BUFFER");
+			// System.out.println("SLASH BUFFER");
 			return;
 		}
 		
@@ -98,7 +98,7 @@ public class PlayerCombat {
 				}
 			}
 		}
-		System.out.println("SLASH");
+		// System.out.println("SLASH");
 		
 		if (this.slash_count > 0) this.slash_count--;
 		if (this.slash_count == 0) this.slash_cooldown = slash_cooldown_max;
