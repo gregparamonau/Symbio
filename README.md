@@ -7,7 +7,7 @@ Symbio is a 2D pixel art game I've been working for a bit now about a robot in a
 - Enemies
 - Graphics are inspired by Celeste & other pixel art games
 - Physics System is inspired by Jellycar and some of my own ideas. This includes softbodies
-- `LevelEditor` was a necessary system for easy level design;
+- Level Editor was a necessary system for easy level design;
 
 ---
 
