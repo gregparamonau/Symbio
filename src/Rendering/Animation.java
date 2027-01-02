@@ -30,7 +30,7 @@ public class Animation {
 	public int counter = -1, frame = 0;
 	Vector2 pos;
 	String file_name;
-	public boolean repeating = false, ended = false, flip = false, persistent = false;
+	public boolean repeating = false, ended = false, persistent = false;
 	int frequency, length, frame_w, frame_h;
 	float init_offset, frame_offset;
 	public int id;
@@ -46,7 +46,8 @@ public class Animation {
 	//to them without needing a lot of memory
 	
 	
-	public Animation(String file, Vector2 pos, boolean create_flip, boolean persistent) {
+	// public Animation(String file, Vector2 pos, boolean create_flip, boolean persistent) {
+	public Animation(String file, Vector2 pos, boolean persistent) {
 		this.pos = pos;
 		this.persistent = persistent;
 		this.file_name = file;
@@ -94,7 +95,7 @@ public class Animation {
 			}
 			
 			
-			System.out.println("L: " + this.length + " F: " + this.frequency + " R: " + this.repeating);
+			// System.out.println("L: " + this.length + " F: " + this.frequency + " R: " + this.repeating);
 			
 			// BufferedImage[][] barr = new BufferedImage[this.length][2];
 			// for (int x = 0; x<this.length; x++) {

@@ -78,7 +78,7 @@ public class BouncerEdit extends Bouncer{
 		}
 	}
 	public void update_nodes(Vector2 in, int place, int grid_size) {
-		System.out.println("PLACEEEEE: " + place);
+		// System.out.println("PLACEEEEE: " + place);
 		if (place == 0) {
 			this.update_dimensions();
 			

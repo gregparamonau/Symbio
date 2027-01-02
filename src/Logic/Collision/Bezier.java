@@ -127,9 +127,9 @@ public class Bezier {
 			}
 		}while(!sorted && count < 200);
 		
-		if (count > 199) {
-			System.out.println("ISSUE IN THE SORT METHOD");
-		}
+		// if (count > 199) {
+		// 	System.out.println("ISSUE IN THE SORT METHOD");
+		// }
 		
 		count = 0;
 		
@@ -147,11 +147,11 @@ public class Bezier {
 			on_side = this.on_side(out[0], out[out.length - 1], corners[target]);
 		}
 		
-		if (count > 4) System.out.println("ISSUE IN THE ADD CORNERS PART");
+		// if (count > 4) System.out.println("ISSUE IN THE ADD CORNERS PART");
 		
-		for (int x = 0; x<out.length; x++) {
-			System.out.println("out[" + x + "] = " + out[x]);
-		}
+		// for (int x = 0; x<out.length; x++) {
+		// 	System.out.println("out[" + x + "] = " + out[x]);
+		// }
 		//System.exit(0);
 		
 		return out;
@@ -164,12 +164,24 @@ public class Bezier {
 	}
 	
 	public Line intersect_rect(Rectangle in) {
-		
 		for (int x = 0; x<this.lines.length; x++) {
+			//skip if too far away
+			if (this.not_intersect(this.lines[x], in)) continue;
+
 			if (!Rectangle.intersect_line(in, this.lines[x].a, this.lines[x].b)) continue;
 			return this.lines[x];
 		}
 		return null;
+	}
+
+	public boolean not_intersect(Line in, Rectangle box) {
+		//both right
+		if (Math.min(in.a.x, in.b.x) > box.pos.x + box.width / 2) return true;
+		if (Math.max(in.a.x, in.b.x) < box.pos.x - box.width / 2) return true;
+		if (Math.min(in.a.y, in.b.y) > box.pos.y + box.height / 2) return true;
+		if (Math.max(in.a.y, in.b.y) < box.pos.y - box.height / 2) return true;
+
+		return false;
 	}
 	
 	public void find_bounds() {

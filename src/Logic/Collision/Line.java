@@ -97,11 +97,11 @@ public class Line {
 				new Vector2(in.pos.x - in.width / 2, in.pos.y - in.height / 2),
 				new Vector2(in.pos.x + in.width / 2, in.pos.y - in.height / 2),
 		};
-		double min_dot = Vector2.ndot(Vector2.sub(nodes[0], p), normal);
+		double min_dot = Vector2.dot(Vector2.sub(nodes[0], p), normal);
 		
 		for (int x = 1; x<nodes.length; x++) {
 			
-			double d = Vector2.ndot(Vector2.sub(nodes[x], p), normal);
+			double d = Vector2.dot(Vector2.sub(nodes[x], p), normal);
 			
 			if (d < min_dot) min_dot = d;
 		}

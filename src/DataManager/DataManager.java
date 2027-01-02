@@ -9,8 +9,8 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.io.InputStreamReader;
 
-import GameObject.GameObject;
 import GameObject.EditObject;
+import GameObject.GameObject;
 import LevelEdit.LevelEditor;
 import Logic.Collision.Rectangle;
 
@@ -28,7 +28,7 @@ public class DataManager {
 			BufferedReader read = open(DATA_FILE);
 			
 			if (room_num == -1) {
-				System.out.println("BASTARD, ROOM# = -1");
+				// System.out.println("BASTARD, ROOM# = -1");
 				System.exit(0);
 			}
 			
@@ -40,7 +40,7 @@ public class DataManager {
 			
 			write.write(start);
 			
-			System.out.println("START: { \n" + start + " }");
+			// System.out.println("START: { \n" + start + " }");
 			
 			if (!delete_room) {
 				room.print_room(write, (double)1 / LevelEditor.grid_size);
@@ -48,7 +48,7 @@ public class DataManager {
 		//	System.out.println("ROOM: { \n " + room.print_room + " }");
 			
 			write.write(rest);
-			System.out.println("END: { \n" + rest + " }");
+			// System.out.println("END: { \n" + rest + " }");
 			
 			write.close();
 			
@@ -82,7 +82,7 @@ public class DataManager {
 	public static Room load_room(int room, int grid_size, boolean in_editor) {
 		try {
 			
-			System.out.println(room + " ROOM");
+			// System.out.println(room + " ROOM");
 			//System.exit(0);
 			
 			BufferedReader read = open(DATA_FILE);
@@ -100,7 +100,7 @@ public class DataManager {
 		Room out = new Room();
 		try {
 			String line = read.readLine();
-			System.out.println(line);
+			// System.out.println(line);
 			String[] bound = separate(line);
 			out = new Room(Double.parseDouble(bound[0]) * grid_size, Double.parseDouble(bound[1]) * grid_size, Double.parseDouble(bound[2]) * grid_size, Double.parseDouble(bound[3]) * grid_size);
 			out.fill = new Color(0, 255, 255, 128);
@@ -115,13 +115,13 @@ public class DataManager {
 			for (int x = 0; x<num; x++) {
 				String temp = read.readLine();
 				
-				System.out.println("LINE: " + temp);
+				// System.out.println("LINE: " + temp);
 				String[] sep = separate(temp);
 				
 				for (int y = 0; y<sep.length; y++) {
 					System.out.print(sep[y] + " ");
 				}
-				System.out.println();
+				// System.out.println();
 				
 				if (!load_contents) continue;
 				
@@ -129,7 +129,7 @@ public class DataManager {
 				if (!in_editor) out.objects[x] = GameObject.create_game_object(sep, x);
 				
 				
-				System.out.println("   OH: "+out.objects[x].object_handle);
+				// System.out.println("   OH: "+out.objects[x].object_handle);
 				out.objects[x].scale(grid_size);
 			}
 			
@@ -152,7 +152,7 @@ public class DataManager {
 				rects[x] = read_room(read, grid_size, false, false);
 				rects[x].scale((double)1/room_to_tile);
 				
-				System.out.println(rects[x]);
+				// System.out.println(rects[x]);
 			}
 			
 			return rects;
@@ -243,7 +243,7 @@ public class DataManager {
 			e.printStackTrace();
 		}
 		long b = System.nanoTime();
-		System.out.println("count rooms: " + (double)(b - a) / 1_000_000);
+		// System.out.println("count rooms: " + (double)(b - a) / 1_000_000);
 		return out;
 	}
 

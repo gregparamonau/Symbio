@@ -7,7 +7,6 @@ import java.io.File;
 
 import javax.imageio.ImageIO;
 
-import Enemies.Enemy;
 import GameObject.GameObject;
 import LevelEdit.LevelEditor;
 import Logic.Vector2;
@@ -17,7 +16,6 @@ import Logic.Collision.Polygon;
 import Logic.Collision.Rectangle;
 import Logic.Utilities.Utility;
 import Main.Game;
-import Player.Player;
 
 public class BezierTerrain extends GameObject{
 	public static int default_num = 3;
@@ -120,6 +118,8 @@ public class BezierTerrain extends GameObject{
 	public boolean collide_with(Rectangle in, boolean col_action) {
 		//TODO: rework collision code so that it always works, not just when 
 		if (!Rectangle.intersect(this.shape.bounding_box, in)) return false;
+
+		if (this.pol.intersect(in.pos)) return true;
 		
 		this.intersect = this.shape.intersect_rect(in);		
 		return this.intersect != null;
@@ -155,26 +155,40 @@ public class BezierTerrain extends GameObject{
 		//if (this.object_handle == -1) return;
 		if (!Rectangle.intersect(in, this.shape.bounding_box)) return Vector2.zero;
 		
-		System.out.println("PLAYER: " + (in instanceof Player));
-		if (!(in instanceof Player)) System.out.println(((Enemy)in).id + " " + in);
+		// System.out.println("PLAYER: " + (in instanceof Player));
+		// if (!(in instanceof Player)) System.out.println(((Enemy)in).id + " " + in);
 		
 		Line ln = this.shape.intersect_rect(in);
 		
-		if (ln == null) return Vector2.zero;
-		
-		Vector2 out = new Vector2();
+		if (ln == null) {
+			if (!this.pol.intersect(in.pos)) return Vector2.zero;
+
+			Vector2 pnt = new Vector2();
+			double dist_closest = 10e10;
+			for (int x = 0; x<this.shape.lines.length; x++) {
+				Vector2 temp = Line.find_node_on_line(this.shape.lines[x], in.pos);
+				double dist = Vector2.dist(temp, in.pos);
+				if (dist < dist_closest) {
+					pnt = temp;
+					dist_closest = dist;
+				}
+			}
+			return Vector2.sub(pnt, in.pos);
+		}
+
+		Vector2 out = Line.disp_rect(ln, in, direction);
 		
 		//if (!Rectangle.intersect(in, this.shape.bounding_box)) return;
-		for (int i = 0; i < 1; i++) {
-			Line l = this.shape.intersect_rect(in);
-			if (in instanceof Enemy) System.out.println(in + " " + l);
-			if (l == null) continue;
+		// for (int i = 0; i < 1; i++) {
+		// 	Line l = this.shape.intersect_rect(in);
+		// 	if (in instanceof Enemy) System.out.println(in + " " + l);
+		// 	if (l == null) continue;
 			
-			out.add(Line.disp_rect(ln, in, direction));
-		}
+		// 	out.add(Line.disp_rect(ln, in, direction));
+		// }
 		
 		Vector2 out_F = Vector2.add(out, Vector2.sub(this.pos, this.last_pos));
-		System.out.println("OUT: " + out + " vel: " + Vector2.sub(this.pos, this.last_pos) + " OUTF: " + out_F + " ID: " + this.id);
+		// System.out.println("OUT: " + out + " vel: " + Vector2.sub(this.pos, this.last_pos) + " OUTF: " + out_F + " ID: " + this.id);
 		return out_F;//Vector2.add(out, Vector2.sub(this.pos, this.last_pos));
 		
 
@@ -333,7 +347,7 @@ public class BezierTerrain extends GameObject{
 	
 	public static void write_image(String FILE, BufferedImage img) {
 		
-		System.out.println("WRITING IMAGE");
+		// System.out.println("WRITING IMAGE");
 		try {
 			File out = new File(FILE);
 			ImageIO.write(img, "png", out);

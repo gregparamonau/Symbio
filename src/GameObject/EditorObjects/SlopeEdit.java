@@ -17,7 +17,7 @@ public class SlopeEdit extends Slope{
 	public SlopeEdit(double a, double b, double c, double d, double e, String sprite, int id) {
 		super(a, b, c, d, e, sprite, id);
 		
-		System.out.println("A: " + this.a + "B: " + this.b);
+		// System.out.println("A: " + this.a + "B: " + this.b);
 	}
 	
 	public void update_nodes(Vector2 in, int place, int grid_size) {

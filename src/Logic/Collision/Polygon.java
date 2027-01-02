@@ -73,10 +73,10 @@ public class Polygon {
 		int count = 0;
 		
 		while(!done) {
-			System.out.println(index + " out: " + temp_indices.length);// + " vecs: " + vecs.length);
+			// System.out.println(index + " out: " + temp_indices.length);// + " vecs: " + vecs.length);
 			
 			//check if points are wound CW
-			System.out.println((index - 1 + temp_indices.length) % temp_indices.length + " " + index);
+			// System.out.println((index - 1 + temp_indices.length) % temp_indices.length + " " + index);
 			Vector2 a = Vector2.sub(this.pnts[temp_indices[(index - 1 + temp_indices.length) % temp_indices.length]], this.pnts[temp_indices[index]]);
 			Vector2 b = Vector2.sub(this.pnts[temp_indices[(index + 1) % temp_indices.length]], this.pnts[temp_indices[index]]);
 			
@@ -123,7 +123,7 @@ public class Polygon {
 		
 		long end = System.nanoTime();
 		
-		System.out.println("TRIANGULATE: " + (double)(end - start) / 1000000);
+		// System.out.println("TRIANGULATE: " + (double)(end - start) / 1000000);
 		return out;
 	}
 

@@ -27,7 +27,7 @@ public class SBTerrain extends GameObject{
 				new Vector2(this.pos.x + radius, this.pos.y)
 		};
 		
-		System.out.println("STARTING SB");
+		// System.out.println("STARTING SB");
 		// this.sb = new SoftBody(new Vector2(this.pos), sb_folder + "/sb_test.txt", id);
 		//this.sb = new SoftBody(new Vector2(x, y), r, id);
 		

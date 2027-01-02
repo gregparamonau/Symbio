@@ -83,7 +83,7 @@ public class EnemySpawner extends GameObject{
 			Object temp = cons.newInstance(arglist);
 			
 			//rpint out object
-			System.out.println(temp.toString());*/
+			// System.out.println(temp.toString());*/
 		//TODO: write code here (using reflection)
 		try {
 			Class c = Class.forName(this.enemy_type);

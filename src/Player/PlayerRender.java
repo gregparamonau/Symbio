@@ -49,7 +49,7 @@ public class PlayerRender {
 		}
 		
 		if (this.interrupt && (this.anim.interrupt() || this.current_state.equals("slash") || this.current_state.equals("slash_down") || this.current_state.equals("slash_up"))) {
-		    this.anim = new Animation(anim_name(), this.player.pos, true, true);
+		    this.anim = new Animation(anim_name(), this.player.pos, true);
 		    this.anim.start();
 		    this.interrupt = false;
 		}
@@ -106,7 +106,7 @@ public class PlayerRender {
 		return "idle";
 	}
 	public void start_animations() {
-		this.anim = new Animation(this.anim_name(), this.player.pos, true, true);
+		this.anim = new Animation(this.anim_name(), this.player.pos, true);
 		this.anim.start();
 	}
 	
